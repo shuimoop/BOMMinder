@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOMGuard · Open-World BOM Selection & OOV Interception</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+
+      --green: #059669;
+      --green-dark: #065f46;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+
+      --replace: #0284c7;
+      --replace-dark: #075985;
+      --replace-soft: #e0f2fe;
+      --replace-border: #7dd3fc;
+
+      --yellow: #d97706;
+      --yellow-dark: #92400e;
+      --yellow-soft: #fffbeb;
+      --yellow-border: #fcd34d;
+
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --red-soft: #fef2f2;
+      --red-border: #fca5a5;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- HEADER ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(30, 64, 175, 0.25);
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .demo-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .engine-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #334155;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+      flex-shrink: 0;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .order-select {
+      height: 34px;
+      padding: 0 26px 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      width: 385px;
+      max-width: 390px;
+      cursor: pointer;
+      outline: none;
+    }
+    .order-select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14); }
+
+    .btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-primary {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .btn-primary:hover { background: #1e293b; border-color: #1e293b; }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover { background: #1d4ed8; }
+    .btn-sm { height: 26px; padding: 0 9px; font-size: 11px; }
+    .btn-danger-outline {
+      color: var(--red-dark);
+      border-color: var(--red-border);
+      background: var(--red-soft);
+    }
+    .btn-danger-outline:hover { background: #fee2e2; border-color: var(--red); }
+    .btn-green-outline {
+      color: var(--green-dark);
+      border-color: var(--green-border);
+      background: var(--green-soft);
+    }
+    .btn-green-outline:hover { background: #d1fae5; border-color: var(--green); }
+
+    .lang-toggle {
+      display: inline-flex;
+      height: 34px;
+      padding: 2px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ---------- MAIN CONTAINER ---------- */
+    .shell {
+      max-width: 1920px;
+      margin: 0 auto;
+      padding: 12px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ---------- KPI CARDS ---------- */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.14s, box-shadow 0.14s, transform 0.12s;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: #64748b;
+    }
+    .kpi-card.kpi-green::before { background: var(--green); }
+    .kpi-card.kpi-yellow::before { background: var(--yellow); }
+    .kpi-card.kpi-red::before { background: var(--red); }
+    .kpi-card:hover { border-color: #94a3b8; box-shadow: var(--shadow-md); }
+    .kpi-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+    .kpi-hint {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+    .kpi-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .kpi-green .kpi-value { color: var(--green-dark); }
+    .kpi-yellow .kpi-value { color: var(--yellow-dark); }
+    .kpi-red .kpi-value { color: var(--red-dark); }
+    .kpi-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .sub-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .sub-pill.keep { background: var(--green-soft); color: var(--green-dark); border: 1px solid var(--green-border); }
+    .sub-pill.replace { background: var(--replace-soft); color: var(--replace-dark); border: 1px solid var(--replace-border); }
+    .sub-pill.audit { background: var(--yellow-soft); color: var(--yellow-dark); border: 1px solid var(--yellow-border); }
+    .sub-pill.miss { background: var(--red-soft); color: var(--red-dark); border: 1px solid var(--red-border); }
+
+    /* ---------- SPLIT WORKSPACE (62% / 38%) ---------- */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 62%) minmax(0, 38%);
+      gap: 12px;
+      align-items: start;
+    }
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    /* ---------- ORDER REQUIREMENTS CARD ---------- */
+    .req-header {
+      padding: 9px 14px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .req-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .req-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .meta-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: #334155;
+      white-space: nowrap;
+    }
+    .meta-chip strong { color: var(--text); }
+    .req-body {
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .req-body.collapsed { display: none; }
+    .kw-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .kw-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .req-text {
+      font-size: 12.5px;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    .req-text mark {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    .zh-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      padding-left: 8px;
+      border-left: 2px solid var(--border-strong);
+    }
+
+    /* ---------- BOM DECISION TABLE ---------- */
+    .table-toolbar {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .ftab {
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .ftab:hover { background: #f1f5f9; }
+    .ftab.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .search-box {
+      height: 28px;
+      width: 195px;
+      padding: 0 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 12px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    .table-wrap {
+      max-height: calc(100vh - 305px);
+      min-height: 430px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    table.bom-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .bom-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-strong);
+      padding: 7px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      text-align: left;
+      white-space: nowrap;
+    }
+    .bom-table tbody tr {
+      border-bottom: 1px solid #eef2f7;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .bom-table tbody tr:hover { background: #f8fafc; }
+    .bom-table tbody tr.row-selected {
+      background: #eff6ff !important;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .bom-table tbody tr.row-red { background: #fffafa; }
+    .bom-table tbody tr.row-yellow { background: #fffdf5; }
+    .bom-table td {
+      padding: 7px 8px;
+      vertical-align: middle;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+    .col-line { width: 50px; font-family: var(--font-mono); font-weight: 700; color: var(--text-secondary); }
+    .col-part { width: 17%; }
+    .col-spec { width: 13%; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+    .col-ref  { width: 15%; font-family: var(--font-mono); font-size: 11px; color: #334155; }
+    .col-dec  { width: 17%; }
+    .col-rec  { width: 15%; font-family: var(--font-mono); font-size: 11px; }
+    .col-pm   { width: 8.5%; font-family: var(--font-mono); font-size: 11px; text-align: right !important; }
+    .col-conf { width: 8.5%; font-family: var(--font-mono); font-size: 11px; text-align: right !important; }
+
+    .part-en { font-weight: 600; color: var(--text); display: block; overflow: hidden; text-overflow: ellipsis; }
+    .part-zh { font-size: 10.5px; color: var(--text-muted); display: block; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Decision Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .b-keep { background: var(--green-soft); color: var(--green-dark); border: 1px solid var(--green-border); }
+    .b-keep .badge-dot { background: var(--green); }
+    .b-replace { background: var(--replace-soft); color: var(--replace-dark); border: 1px solid var(--replace-border); }
+    .b-replace .badge-dot { background: var(--replace); }
+    .b-verified { background: #d1fae5; color: #064e3b; border: 1px solid #34d399; }
+    .b-verified .badge-dot { background: #059669; }
+    .b-yellow { background: var(--yellow-soft); color: var(--yellow-dark); border: 1px solid var(--yellow-border); }
+    .b-yellow .badge-dot { background: var(--yellow); }
+    .b-red { background: var(--red-soft); color: var(--red-dark); border: 1px solid var(--red-border); }
+    .b-red .badge-dot { background: var(--red); }
+
+    .code-changed { color: var(--replace-dark); font-weight: 700; }
+    .code-missing { color: var(--red-dark); font-weight: 700; font-size: 10.5px; }
+    .num-high { color: var(--red-dark); font-weight: 700; }
+    .num-mid  { color: var(--yellow-dark); font-weight: 700; }
+    .num-ok   { color: var(--text-secondary); }
+
+    /* ---------- RIGHT INSPECTOR DRAWER (38%) ---------- */
+    .inspector {
+      position: sticky;
+      top: 68px;
+      max-height: calc(100vh - 82px);
+      display: flex;
+      flex-direction: column;
+    }
+    .insp-head {
+      padding: 11px 14px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .insp-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .insp-part-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .insp-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .insp-scroll {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+    .section-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ---------- DUAL-AXIS GAUGES ---------- */
+    .gauge-block { margin-bottom: 12px; }
+    .gauge-block:last-child { margin-bottom: 0; }
+    .gauge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+      font-size: 11.5px;
+    }
+    .gauge-name { font-weight: 700; color: var(--text); }
+    .gauge-val { font-family: var(--font-mono); font-weight: 700; font-size: 12px; }
+    .gauge-track {
+      position: relative;
+      height: 11px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: visible;
+    }
+    .gauge-zones {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+    .gz-green { background: rgba(16, 185, 129, 0.22); height: 100%; }
+    .gz-yellow { background: rgba(245, 158, 11, 0.25); height: 100%; }
+    .gz-red { background: rgba(239, 68, 68, 0.25); height: 100%; }
+    .gauge-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .fill-green { background: linear-gradient(90deg, #10b981, #059669); }
+    .fill-yellow { background: linear-gradient(90deg, #fbbf24, #d97706); }
+    .fill-red { background: linear-gradient(90deg, #f87171, #dc2626); }
+
+    .thr-marker {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 2px;
+      background: #0f172a;
+      z-index: 3;
+    }
+    .thr-marker.thr-amber { background: #b45309; }
+    .thr-marker.thr-crimson { background: #991b1b; }
+    .gauge-legend {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    /* ---------- GUARDRAIL & RATIONALE ---------- */
+    .guard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .guard-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+    }
+    .guard-pill.alert { background: var(--red-soft); border: 1px solid var(--red-border); color: var(--red-dark); }
+    .guard-pill.shield { background: var(--accent-soft); border: 1px solid var(--accent-border); color: #1e40af; }
+    .guard-pill.ok { background: var(--green-soft); border: 1px solid var(--green-border); color: var(--green-dark); }
+    .guard-pill strong { display: block; font-size: 11.5px; }
+    .guard-pill span { font-size: 11px; opacity: 0.92; }
+
+    .rationale-box {
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: #1e293b;
+    }
+    .human-banner {
+      margin-top: 7px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* ---------- CANDIDATE POOL DIFF VIEWER ---------- */
+    .ref-baseline {
+      padding: 7px 9px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px dashed var(--border-strong);
+      margin-bottom: 8px;
+      font-size: 11.5px;
+    }
+    .ref-baseline-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+    .cand-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cand-item {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #ffffff;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .cand-item.is-picked {
+      border-color: var(--green);
+      background: #f6fef9;
+    }
+    .cand-item.is-suggest {
+      border-color: var(--yellow);
+      background: #fffdf5;
+    }
+    .cand-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .cand-id-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .cand-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .cand-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .role-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .rt-ref { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .rt-pick { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .rt-sug { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+    .cand-note {
+      font-size: 11.5px;
+      color: #334155;
+      line-height: 1.4;
+    }
+    .diff-tags {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+    .dtag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .dtag.match { background: #dcfce7; color: #166534; }
+    .dtag.conflict { background: #fee2e2; color: #991b1b; text-decoration: line-through; }
+    .dtag.neutral { background: #f1f5f9; color: #475569; }
+
+    .k0-empty-box {
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red-dark);
+      font-size: 12px;
+    }
+    .k0-empty-box strong { display: block; font-size: 12.5px; margin-bottom: 4px; }
+
+    .action-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* ---------- TOAST ---------- */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-logo">
+        <div class="logo-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            <span id="appName">BOMGuard</span>
+            <span class="demo-tag">System Demo</span>
+          </div>
+        </div>
+      </div>
+      <div class="engine-pill" title="Active Local Inference Engine">
+        <span class="live-dot"></span>
+        <span id="modelBadge">Local Qwen3.5-9B (SFT+GRPO) · Single-GPU · Avg 2.45s/order</span>
+      </div>
+    </div>
+
+    <div class="controls-group">
+      <select id="orderSelect" class="order-select" aria-label="Select preset order"></select>
+
+      <input type="file" id="uploadInput" accept=".xlsx,.json" style="display:none" />
+      <button class="btn" id="uploadBtn" title="Upload custom .xlsx or .json BOM order">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        Upload Order
+      </button>
+
+      <div class="lang-toggle" role="group" aria-label="Language mode">
+        <button class="lang-btn active" id="langEnBtn" data-lang="en">EN</button>
+        <button class="lang-btn" id="langBiBtn" data-lang="bi">EN+ZH</button>
+      </div>
+
+      <button class="btn" id="resetBtn" title="Reset all engineer overrides on this order">Reset</button>
+
+      <button class="btn btn-primary" id="exportBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export Verified BOM (.xlsx)
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- 4 KPI SUMMARY CARDS -->
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card active" data-filter="all" id="kpiAll">
+        <div class="kpi-top">
+          <span class="kpi-label">Total BOM Rows</span>
+          <span class="kpi-hint" id="kpiScenario">Walkthrough</span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-value" id="valTotal">0</span>
+          <div class="kpi-pills">
+            <span class="sub-pill" id="subLatency">2.45s/order</span>
+            <span class="sub-pill">Val 10% Policy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-green" data-filter="green" id="kpiGreen">
+        <div class="kpi-top">
+          <span class="kpi-label">Auto-Pass (Green)</span>
+          <span class="kpi-hint" id="kpiGreenPct">0%</span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-value" id="valGreen">0</span>
+          <div class="kpi-pills" id="greenBreakdown"></div>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-yellow" data-filter="yellow" id="kpiYellow">
+        <div class="kpi-top">
+          <span class="kpi-label">Human Audit (Yellow)</span>
+          <span class="kpi-hint" id="kpiYellowPct">0% audit</span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-value" id="valYellow">0</span>
+          <div class="kpi-pills">
+            <span class="sub-pill audit" id="subAuditNote">Dual-Axis Gray Zone</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-red" data-filter="red" id="kpiRed">
+        <div class="kpi-top">
+          <span class="kpi-label">Missing / OOV Alert (Red)</span>
+          <span class="kpi-hint" id="kpiRedHint">Zero-Leak Gate</span>
+        </div>
+        <div class="kpi-main">
+          <span class="kpi-value" id="valRed">0</span>
+          <div class="kpi-pills" id="redBreakdown"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN SPLIT WORKSPACE -->
+    <section class="workspace">
+      <!-- LEFT / CENTER (62%) -->
+      <div class="left-col">
+        <!-- COLLAPSIBLE ORDER REQUIREMENTS CARD -->
+        <div class="card">
+          <div class="req-header" id="reqToggle">
+            <div class="req-header-left">
+              <span class="req-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                Order Technical Requirements
+              </span>
+              <span class="meta-chip"><strong id="metaModel">-</strong></span>
+              <span class="meta-chip" id="metaCustomer">-</span>
+              <span class="meta-chip" id="metaCoating">-</span>
+            </div>
+            <span id="reqChevron" style="font-size:11px; color:var(--text-muted); font-weight:700;">Hide ▲</span>
+          </div>
+          <div class="req-body" id="reqBody">
+            <div class="kw-strip" id="kwStrip"></div>
+            <div class="req-text" id="reqTextEn"></div>
+            <div class="zh-sub" id="reqTextZh" style="display:none"></div>
+          </div>
+        </div>
+
+        <!-- FOUR-STATE BOM DECISION TABLE -->
+        <div class="card">
+          <div class="table-toolbar">
+            <div class="filter-tabs" id="filterTabs">
+              <button class="ftab active" data-filter="all">All Rows</button>
+              <button class="ftab" data-filter="keep">Green Keep</button>
+              <button class="ftab" data-filter="replace">Green Replace</button>
+              <button class="ftab" data-filter="yellow">Yellow Audit</button>
+              <button class="ftab" data-filter="red">Red Missing</button>
+            </div>
+            <input type="text" class="search-box" id="searchInput" placeholder="Filter part, spec, code..." />
+          </div>
+          <div class="table-wrap">
+            <table class="bom-table">
+              <thead>
+                <tr>
+                  <th class="col-line">Line</th>
+                  <th class="col-part">Part Name</th>
+                  <th class="col-spec">Spec</th>
+                  <th class="col-ref">Ref Code</th>
+                  <th class="col-dec">Decision</th>
+                  <th class="col-rec">Recommended</th>
+                  <th class="col-pm">p_miss</th>
+                  <th class="col-conf">pick_conf</th>
+                </tr>
+              </thead>
+              <tbody id="bomTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT INSPECTOR DRAWER (38%) -->
+      <aside class="card inspector" id="inspector">
+        <div class="insp-head">
+          <div class="insp-title-row">
+            <div>
+              <div class="insp-part-title" id="inspTitle">Select a BOM row</div>
+              <div class="zh-sub" id="inspPartZh" style="display:none; margin-top:2px;"></div>
+            </div>
+            <span id="inspBadge"></span>
+          </div>
+          <div class="insp-meta-row" id="inspMeta"></div>
+        </div>
+
+        <div class="insp-scroll">
+          <!-- DUAL-AXIS UNCERTAINTY GAUGES -->
+          <div class="section-box">
+            <div class="section-title">
+              <span>Dual-Axis Uncertainty Gauges</span>
+              <span style="font-family:var(--font-mono); font-weight:600;" id="thrSummary">Val 10% Frozen</span>
+            </div>
+
+            <div class="gauge-block">
+              <div class="gauge-row">
+                <span class="gauge-name">Axis 1 · OOD Risk (<code style="font-family:var(--font-mono)">p_missing</code>)</span>
+                <span class="gauge-val" id="gPmVal">0.0000</span>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-zones">
+                  <div class="gz-green" id="gzPmGreen"></div>
+                  <div class="gz-yellow" id="gzPmYellow"></div>
+                  <div class="gz-red" id="gzPmRed"></div>
+                </div>
+                <div class="gauge-fill" id="gPmFill" style="width:0%"></div>
+                <div class="thr-marker thr-amber" id="mkTauLow" title="tau_low (Val 10%)"></div>
+                <div class="thr-marker thr-crimson" id="mkTauMiss" title="tau* (Val F1-optimal)"></div>
+              </div>
+              <div class="gauge-legend">
+                <span>0.00</span>
+                <span id="lblTauLow">τ_low=0.010</span>
+                <span id="lblTauMiss">τ*=0.818</span>
+                <span>1.00</span>
+              </div>
+            </div>
+
+            <div class="gauge-block">
+              <div class="gauge-row">
+                <span class="gauge-name">Axis 2 · Selection Uncertainty (<code style="font-family:var(--font-mono)">1 - pick_p_max</code>)</span>
+                <span class="gauge-val" id="gSuVal">0.0000</span>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-zones">
+                  <div class="gz-green" id="gzSuGreen"></div>
+                  <div class="gz-yellow" id="gzSuYellow"></div>
+                </div>
+                <div class="gauge-fill" id="gSuFill" style="width:0%"></div>
+                <div class="thr-marker thr-amber" id="mkTauPick" title="tau_pick (Val 10%)"></div>
+              </div>
+              <div class="gauge-legend">
+                <span>0.00 (Confident)</span>
+                <span id="lblTauPick">τ_pick=0.087</span>
+                <span>1.00 (Uncertain)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- GUARDRAIL & MODEL RATIONALE -->
+          <div class="section-box">
+            <div class="section-title">
+              <span>Guardrail &amp; Model Rationale</span>
+              <span id="inspSourceTag" style="font-weight:600; color:var(--accent);"></span>
+            </div>
+            <div class="guard-list" id="guardList"></div>
+            <div class="rationale-box">
+              <div id="rationaleEn"></div>
+              <div class="zh-sub" id="rationaleZh" style="display:none; margin-top:4px;"></div>
+            </div>
+            <div id="humanBannerWrap"></div>
+          </div>
+
+          <!-- CANDIDATE POOL DIFF VIEWER -->
+          <div class="section-box">
+            <div class="section-title">
+              <span>Candidate Pool Diff Viewer</span>
+              <span id="poolCountLabel" style="font-family:var(--font-mono);">K = 0</span>
+            </div>
+            <div class="ref-baseline" id="refBaseline"></div>
+            <div id="candList" class="cand-list"></div>
+            <div class="action-footer" id="actionFooter"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const state = {
+      config: null,
+      ordersList: [],
+      currentOrder: null,
+      selectedLine: null,
+      filter: "all",
+      search: "",
+      bilingual: false,
+      reqCollapsed: false,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function highlightKeywords(text, keywords) {
+      let out = escapeHtml(text);
+      for (const kw of keywords || []) {
+        const clean = kw.split("/")[0].trim();
+        if (clean.length < 3) continue;
+        const re = new RegExp(`(${clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+        out = out.replace(re, "<mark>$1</mark>");
+      }
+      return out;
+    }
+
+    function badgeClassForRow(r) {
+      if (r.state === "green") {
+        if (r.sub_state === "verified_human") return "b-verified";
+        return r.sub_state === "active_replace" ? "b-replace" : "b-keep";
+      }
+      if (r.state === "yellow") return "b-yellow";
+      return "b-red";
+    }
+
+    function renderBadgeHtml(r) {
+      const cls = badgeClassForRow(r);
+      const text = state.bilingual ? `${r.badge_en} / ${r.badge_zh}` : r.badge_en;
+      return `<span class="badge ${cls}"><span class="badge-dot"></span>${escapeHtml(text)}</span>`;
+    }
+
+    async function fetchJson(url, opts = {}) {
+      const res = await fetch(url, opts);
+      if (!res.ok) {
+        const err = await res.text();
+        throw new Error(err || `HTTP ${res.status}`);
+      }
+      return res.json();
+    }
+
+    async function init() {
+      state.config = await fetchJson("/api/config");
+      $("appName").textContent = state.config.app_name || "BOMGuard";
+      $("modelBadge").textContent = state.config.model_badge || "";
+      document.title = `${state.config.app_name} · Open-World BOM Workbench`;
+
+      const th = state.config.thresholds;
+      const tLowPct = Math.max(2, th.tau_low * 100);
+      const tMissPct = th.tau_miss * 100;
+      const tPickPct = th.tau_pick * 100;
+
+      $("gzPmGreen").style.width = `${tLowPct}%`;
+      $("gzPmYellow").style.width = `${tMissPct - tLowPct}%`;
+      $("gzPmRed").style.width = `${100 - tMissPct}%`;
+      $("mkTauLow").style.left = `${tLowPct}%`;
+      $("mkTauMiss").style.left = `${tMissPct}%`;
+      $("lblTauLow").textContent = `τ_low=${th.tau_low.toFixed(3)}`;
+      $("lblTauMiss").textContent = `τ*=${th.tau_miss.toFixed(3)}`;
+
+      $("gzSuGreen").style.width = `${tPickPct}%`;
+      $("gzSuYellow").style.width = `${100 - tPickPct}%`;
+      $("mkTauPick").style.left = `${tPickPct}%`;
+      $("lblTauPick").textContent = `τ_pick=${th.tau_pick.toFixed(3)}`;
+
+      await loadOrdersList();
+      if (state.ordersList.length > 0) {
+        const params = new URLSearchParams(window.location.search);
+        const qOrder = params.get("order");
+        const qLine = params.get("line");
+        const targetOrder = state.ordersList.some((o) => o.order_id === qOrder)
+          ? qOrder
+          : state.ordersList[0].order_id;
+        await selectOrder(targetOrder, qLine);
+      }
+    }
+
+    async function loadOrdersList() {
+      const data = await fetchJson("/api/orders");
+      state.ordersList = data.orders;
+      const sel = $("orderSelect");
+      sel.innerHTML = "";
+      for (const o of state.ordersList) {
+        const opt = document.createElement("option");
+        opt.value = o.order_id;
+        opt.textContent = state.bilingual ? `${o.order_id} · ${o.title_zh}` : `${o.title_en}`;
+        sel.appendChild(opt);
+      }
+      if (state.currentOrder) sel.value = state.currentOrder.order_id;
+    }
+
+    async function selectOrder(orderId, overrideLine = null) {
+      state.currentOrder = await fetchJson(`/api/orders/${encodeURIComponent(orderId)}`);
+      $("orderSelect").value = orderId;
+      state.filter = "all";
+      state.search = "";
+      $("searchInput").value = "";
+      const hasOverride = overrideLine && state.currentOrder.rows.some((r) => r.line_no === overrideLine);
+      state.selectedLine = hasOverride
+        ? overrideLine
+        : (state.currentOrder.default_selected_line || (state.currentOrder.rows[0]?.line_no ?? null));
+      renderAll();
+    }
+
+    function renderAll() {
+      if (!state.currentOrder) return;
+      renderKpis();
+      renderOrderReqs();
+      renderFilterState();
+      renderTable();
+      renderInspector();
+    }
+
+    function renderKpis() {
+      const o = state.currentOrder;
+      const s = o.summary;
+      $("valTotal").textContent = s.total_rows;
+      $("kpiScenario").textContent = o.scenario_badge || "Order";
+      $("subLatency").textContent = `${o.latency_sec.toFixed(2)}s / order`;
+
+      $("valGreen").textContent = s.green_total;
+      $("kpiGreenPct").textContent = `${Math.round((100 * s.green_total) / Math.max(1, s.total_rows))}% auto`;
+      let gHtml = `<span class="sub-pill keep">Keep ${s.green_keep}</span><span class="sub-pill replace">Replace ${s.green_replace}</span>`;
+      if (s.green_verified > 0) {
+        gHtml += `<span class="sub-pill keep">Verified +${s.green_verified}</span>`;
+      }
+      $("greenBreakdown").innerHTML = gHtml;
+
+      $("valYellow").textContent = s.yellow_total;
+      $("kpiYellowPct").textContent = `${s.yellow_pct}% audit`;
+      $("subAuditNote").textContent = s.yellow_total === 0 ? "All Audited ✓" : "Dual-Axis Gray Zone";
+
+      $("valRed").textContent = s.red_total;
+      $("kpiRedHint").textContent = s.confirmed_new_parts > 0 ? `${s.confirmed_new_parts}/${s.red_total} confirmed` : "Zero-Leak Gate";
+      $("redBreakdown").innerHTML =
+        `<span class="sub-pill miss">K=0 Stop: ${s.red_k0}</span>` +
+        `<span class="sub-pill miss">K≥1 Semantic: ${s.red_kge1}</span>`;
+    }
+
+    function renderOrderReqs() {
+      const o = state.currentOrder;
+      const oi = o.order_info;
+      $("metaModel").textContent = oi.motor_model;
+      $("metaCustomer").textContent = state.bilingual ? `${o.customer_en} / ${o.customer_zh}` : o.customer_en;
+      $("metaCoating").textContent = state.bilingual ? `${oi.coating_en} (${oi.coating_zh})` : oi.coating_en;
+
+      $("kwStrip").innerHTML = (oi.highlight_keywords || [])
+        .map((k) => `<span class="kw-chip">${escapeHtml(k)}</span>`)
+        .join("");
+
+      $("reqTextEn").innerHTML = highlightKeywords(oi.tech_en, oi.highlight_keywords);
+      if (state.bilingual && oi.tech_zh) {
+        $("reqTextZh").style.display = "block";
+        $("reqTextZh").textContent = `原文：${oi.tech_zh}`;
+      } else {
+        $("reqTextZh").style.display = "none";
+      }
+    }
+
+    function renderFilterState() {
+      document.querySelectorAll(".kpi-card").forEach((c) => {
+        const f = c.dataset.filter;
+        const isAct =
+          state.filter === f ||
+          (f === "green" && (state.filter === "keep" || state.filter === "replace"));
+        c.classList.toggle("active", isAct);
+      });
+      document.querySelectorAll(".ftab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.filter === state.filter);
+      });
+    }
+
+    function filteredRows() {
+      const q = state.search.trim().toLowerCase();
+      return state.currentOrder.rows.filter((r) => {
+        if (state.filter === "green" && r.state !== "green") return false;
+        if (state.filter === "keep" && !(r.state === "green" && r.sub_state === "keep_original")) return false;
+        if (state.filter === "replace" && !(r.state === "green" && (r.sub_state === "active_replace" || r.sub_state === "verified_human"))) return false;
+        if (state.filter === "yellow" && r.state !== "yellow") return false;
+        if (state.filter === "red" && r.state !== "red") return false;
+        if (q) {
+          const hay = `${r.line_no} ${r.part_name_en} ${r.part_name_zh} ${r.spec} ${r.ref_code} ${r.recommended_code || ""} ${r.ref_note_en}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderTable() {
+      const rows = filteredRows();
+      const tbody = $("bomTbody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:26px; color:var(--text-muted);">No BOM lines match the current filter.</td></tr>`;
+        return;
+      }
+      const th = state.config.thresholds;
+      tbody.innerHTML = rows
+        .map((r) => {
+          const selCls = r.line_no === state.selectedLine ? "row-selected" : "";
+          const stateCls = r.state === "red" ? "row-red" : r.state === "yellow" ? "row-yellow" : "";
+
+          let recCell = "";
+          if (r.state === "red") {
+            const sub = r.suggest_code ? ` <span style="color:var(--text-muted); font-weight:500;">(Ref #${r.suggest_pick})</span>` : "";
+            recCell = `<span class="code-missing">NEW PART</span>${sub}`;
+          } else {
+            const changed = r.recommended_code && r.recommended_code !== r.ref_code;
+            recCell = `<span class="${changed ? "code-changed" : ""}">${escapeHtml(r.recommended_code || r.ref_code)}</span>`;
+          }
+
+          const pmCls = r.p_missing >= th.tau_miss ? "num-high" : r.p_missing >= th.tau_low ? "num-mid" : "num-ok";
+          const confVal = r.pool_size === 0 ? "—" : `${(r.pick_p_max * 100).toFixed(1)}%`;
+          const confCls = r.pool_size > 1 && r.sel_uncertainty >= th.tau_pick ? "num-mid" : "num-ok";
+
+          return `
+            <tr class="${stateCls} ${selCls}" data-line="${escapeHtml(r.line_no)}">
+              <td class="col-line">${escapeHtml(r.line_no)}</td>
+              <td class="col-part" title="${escapeHtml(r.part_name_en)}">
+                <span class="part-en">${escapeHtml(r.part_name_en)}</span>
+                ${state.bilingual ? `<span class="part-zh">${escapeHtml(r.part_name_zh)}</span>` : ""}
+              </td>
+              <td class="col-spec" title="${escapeHtml(r.spec)}">${escapeHtml(r.spec)}</td>
+              <td class="col-ref" title="${escapeHtml(r.ref_code)}">${escapeHtml(r.ref_code)}</td>
+              <td class="col-dec">${renderBadgeHtml(r)}</td>
+              <td class="col-rec" title="${escapeHtml(r.recommended_code || r.suggest_code || "NEW PART")}">${recCell}</td>
+              <td class="col-pm ${pmCls}">${r.p_missing.toFixed(3)}</td>
+              <td class="col-conf ${confCls}">${confVal}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      tbody.querySelectorAll("tr[data-line]").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          state.selectedLine = tr.dataset.line;
+          renderTable();
+          renderInspector();
+        });
+      });
+    }
+
+    function renderInspector() {
+      const r = state.currentOrder.rows.find((x) => x.line_no === state.selectedLine) || state.currentOrder.rows[0];
+      if (!r) return;
+      state.selectedLine = r.line_no;
+      const th = state.config.thresholds;
+
+      $("inspTitle").textContent = `Line ${r.line_no} · ${r.part_name_en}`;
+      if (state.bilingual) {
+        $("inspPartZh").style.display = "block";
+        $("inspPartZh").textContent = `${r.part_name_zh} · ${r.hard_status_zh}`;
+      } else {
+        $("inspPartZh").style.display = "none";
+      }
+      $("inspBadge").innerHTML = renderBadgeHtml(r);
+      $("inspMeta").innerHTML = `
+        <span class="meta-chip">Spec: <strong>${escapeHtml(r.spec)}</strong></span>
+        <span class="meta-chip">Mat: <strong>${escapeHtml(r.material_en)}</strong></span>
+        <span class="meta-chip">Style: <strong>${escapeHtml(r.style_en)}</strong></span>
+        <span class="meta-chip">${escapeHtml(r.hard_status_en)}</span>
+      `;
+
+      // Axis 1 Gauge
+      const pmPct = Math.min(100, Math.max(0, r.p_missing * 100));
+      $("gPmVal").textContent = `${r.p_missing.toFixed(4)} ${r.p_missing >= th.tau_miss ? "(≥ τ*)" : r.p_missing >= th.tau_low ? "(Gray Zone)" : "(Safe)"}`;
+      $("gPmVal").style.color = r.p_missing >= th.tau_miss ? "var(--red-dark)" : r.p_missing >= th.tau_low ? "var(--yellow-dark)" : "var(--green-dark)";
+      const pmFill = $("gPmFill");
+      pmFill.style.width = `${pmPct}%`;
+      pmFill.className = `gauge-fill ${r.p_missing >= th.tau_miss ? "fill-red" : r.p_missing >= th.tau_low ? "fill-yellow" : "fill-green"}`;
+
+      // Axis 2 Gauge
+      const suPct = Math.min(100, Math.max(0, r.sel_uncertainty * 100));
+      $("gSuVal").textContent =
+        r.pool_size === 0
+          ? "N/A (K=0)"
+          : `${r.sel_uncertainty.toFixed(4)} (pick_conf ${(r.pick_p_max * 100).toFixed(1)}%)`;
+      $("gSuVal").style.color = r.pool_size > 1 && r.sel_uncertainty >= th.tau_pick ? "var(--yellow-dark)" : "var(--green-dark)";
+      const suFill = $("gSuFill");
+      suFill.style.width = `${r.pool_size === 0 ? 0 : suPct}%`;
+      suFill.className = `gauge-fill ${r.pool_size > 1 && r.sel_uncertainty >= th.tau_pick ? "fill-yellow" : "fill-green"}`;
+
+      // Guardrail & Rationale
+      $("inspSourceTag").textContent = r.source_tag || "";
+      $("guardList").innerHTML = (r.guard_badges || [])
+        .map(
+          (g) => `
+            <div class="guard-pill ${g.kind}">
+              <div>
+                <strong>${escapeHtml(g.label)}</strong>
+                <span>${escapeHtml(g.desc)}</span>
+              </div>
+            </div>
+          `
+        )
+        .join("");
+
+      $("rationaleEn").textContent = r.model_reason_en;
+      if (state.bilingual && r.model_reason_zh) {
+        $("rationaleZh").style.display = "block";
+        $("rationaleZh").textContent = `模型理由：${r.model_reason_zh}`;
+      } else {
+        $("rationaleZh").style.display = "none";
+      }
+
+      if (r.human_verified) {
+        $("humanBannerWrap").innerHTML = `
+          <div class="human-banner">
+            <span>✓ ${escapeHtml(r.human_note || "Verified by engineer")}</span>
+            <button class="btn btn-sm" id="resetRowBtn">Undo</button>
+          </div>
+        `;
+        $("resetRowBtn").addEventListener("click", () => submitOverride(r.line_no, "reset", null));
+      } else {
+        $("humanBannerWrap").innerHTML = "";
+      }
+
+      // Candidate Pool Diff Viewer
+      $("poolCountLabel").textContent = `K = ${r.pool_size}`;
+      $("refBaseline").innerHTML = `
+        <div class="ref-baseline-top">
+          <strong style="font-size:11px; color:var(--text-secondary);">HISTORICAL REFERENCE BASELINE</strong>
+          <span style="font-family:var(--font-mono); font-weight:700;">${escapeHtml(r.ref_code)}</span>
+        </div>
+        <div>${escapeHtml(r.ref_note_en)}</div>
+        ${state.bilingual ? `<div class="zh-sub">${escapeHtml(r.ref_note_zh)}</div>` : ""}
+      `;
+
+      const candList = $("candList");
+      if (r.pool_size === 0) {
+        candList.innerHTML = `
+          <div class="k0-empty-box">
+            <strong>K = 0 Deterministic Hard Stop (Empty Pool)</strong>
+            Zero ERP catalog parts match all 10 structured hard fields in the frozen library.
+            Deterministic program guard blocked auto-pass with 0% leakage; initiate new ERP part creation.
+          </div>
+        `;
+      } else {
+        candList.innerHTML = r.candidates
+          .map((c) => {
+            const isPicked = r.state !== "red" && r.recommended_pick === c.idx;
+            const isSug = r.state === "red" && r.suggest_pick === c.idx;
+            const itemCls = isPicked ? "is-picked" : isSug ? "is-suggest" : "";
+            const roles = [];
+            if (c.is_ref) roles.push(`<span class="role-tag rt-ref">REF</span>`);
+            if (isPicked) roles.push(`<span class="role-tag rt-pick">${r.human_verified ? "APPROVED" : "AI PICK"}</span>`);
+            if (isSug) roles.push(`<span class="role-tag rt-sug">CLOSEST REF (suggest_pick)</span>`);
+
+            const tagsHtml = (c.diff_tags || [])
+              .map((t) => `<span class="dtag ${t.kind}">${escapeHtml(t.label)}</span>`)
+              .join("");
+
+            const actionLabel = isPicked && !r.human_verified
+              ? "Accept Pick"
+              : (isPicked && r.human_verified ? "Selected ✓" : "Override Pick");
+            const actionType = isPicked ? "accept_pick" : "override_pick";
+            const btnCls = isPicked ? "btn btn-sm btn-green-outline" : "btn btn-sm";
+
+            return `
+              <div class="cand-item ${itemCls}">
+                <div class="cand-head">
+                  <div class="cand-id-group">
+                    <span class="cand-idx">#${c.idx}</span>
+                    <span class="cand-code">${escapeHtml(c.code)}</span>
+                    ${roles.join("")}
+                  </div>
+                  <button class="${btnCls} pick-btn" data-idx="${c.idx}" data-act="${actionType}">
+                    ${actionLabel}
+                  </button>
+                </div>
+                <div class="cand-note">${escapeHtml(c.note_en)}</div>
+                ${state.bilingual ? `<div class="zh-sub">${escapeHtml(c.note_zh)}</div>` : ""}
+                ${tagsHtml ? `<div class="diff-tags">${tagsHtml}</div>` : ""}
+              </div>
+            `;
+          })
+          .join("");
+
+        candList.querySelectorAll(".pick-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.dataset.idx, 10);
+            submitOverride(r.line_no, btn.dataset.act, idx);
+          });
+        });
+      }
+
+      // Action Footer
+      const footer = $("actionFooter");
+      const canConfirmMissing = r.state === "red" || r.state === "yellow";
+      footer.innerHTML = `
+        <span style="font-size:11px; color:var(--text-muted);">
+          ${r.state === "yellow" ? "Approve or override candidate to clear audit queue." : r.state === "red" ? "Confirm OOV request to export on Sheet 2." : "Auto-verified by neuro-symbolic policy."}
+        </span>
+        <div style="display:flex; gap:6px;">
+          ${canConfirmMissing ? `<button class="btn btn-sm btn-danger-outline" id="confirmMissBtn">${r.human_action === "confirm_missing" ? "New Part Confirmed ✓" : "Confirm New Part Request"}</button>` : ""}
+        </div>
+      `;
+      if (canConfirmMissing) {
+        $("confirmMissBtn").addEventListener("click", () => submitOverride(r.line_no, "confirm_missing", null));
+      }
+    }
+
+    async function submitOverride(lineNo, action, pickIdx) {
+      try {
+        const oid = state.currentOrder.order_id;
+        const res = await fetchJson(`/api/orders/${encodeURIComponent(oid)}/rows/${encodeURIComponent(lineNo)}/override`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action, pick_idx: pickIdx }),
+        });
+        const idx = state.currentOrder.rows.findIndex((r) => r.line_no === lineNo);
+        if (idx >= 0) state.currentOrder.rows[idx] = res.row;
+        state.currentOrder.summary = res.summary;
+        renderAll();
+        if (action === "reset") showToast(`Line ${lineNo} restored to model decision.`);
+        else if (action === "confirm_missing") showToast(`Line ${lineNo} confirmed for ERP New-Part Request.`);
+        else showToast(`Line ${lineNo} verified (Green) with Candidate #${pickIdx}.`);
+      } catch (err) {
+        showToast(`Error: ${err.message}`);
+      }
+    }
+
+    // ---------- EVENT BINDINGS ----------
+    $("orderSelect").addEventListener("change", (e) => selectOrder(e.target.value));
+
+    $("reqToggle").addEventListener("click", () => {
+      state.reqCollapsed = !state.reqCollapsed;
+      $("reqBody").classList.toggle("collapsed", state.reqCollapsed);
+      $("reqChevron").textContent = state.reqCollapsed ? "Show ▼" : "Hide ▲";
+    });
+
+    document.querySelectorAll(".kpi-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const f = card.dataset.filter;
+        state.filter = state.filter === f ? "all" : f;
+        renderFilterState();
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll(".ftab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.filter = tab.dataset.filter;
+        renderFilterState();
+        renderTable();
+      });
+    });
+
+    $("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderTable();
+    });
+
+    $("langEnBtn").addEventListener("click", () => {
+      state.bilingual = false;
+      $("langEnBtn").classList.add("active");
+      $("langBiBtn").classList.remove("active");
+      loadOrdersList();
+      renderAll();
+    });
+    $("langBiBtn").addEventListener("click", () => {
+      state.bilingual = true;
+      $("langBiBtn").classList.add("active");
+      $("langEnBtn").classList.remove("active");
+      loadOrdersList();
+      renderAll();
+    });
+
+    $("resetBtn").addEventListener("click", async () => {
+      if (!state.currentOrder) return;
+      const oid = state.currentOrder.order_id;
+      const res = await fetchJson(`/api/orders/${encodeURIComponent(oid)}/reset`, { method: "POST" });
+      state.currentOrder = res.order;
+      renderAll();
+      showToast(`Reset ${oid} to original model predictions.`);
+    });
+
+    $("exportBtn").addEventListener("click", () => {
+      if (!state.currentOrder) return;
+      const oid = state.currentOrder.order_id;
+      window.location.href = `/api/orders/${encodeURIComponent(oid)}/export`;
+      showToast(`Exporting Verified BOM Excel for ${oid}...`);
+    });
+
+    $("uploadBtn").addEventListener("click", () => $("uploadInput").click());
+    $("uploadInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append("file", file);
+      try {
+        const res = await fetchJson("/api/upload", { method: "POST", body: fd });
+        await loadOrdersList();
+        await selectOrder(res.order_id);
+        showToast(`Loaded uploaded order ${res.order_id} (${res.summary.total_rows} rows).`);
+      } catch (err) {
+        showToast(`Upload failed: ${err.message}`);
+      } finally {
+        e.target.value = "";
+      }
+    });
+
+    init().catch((err) => {
+      console.error(err);
+      showToast(`Init error: ${err.message}`);
+    });
+  </script>
+</body>
+</html>

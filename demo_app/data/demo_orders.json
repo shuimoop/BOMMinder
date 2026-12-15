@@ -1,0 +1,4751 @@
+{
+  "system_config": {
+    "app_name": "BOMGuard",
+    "tagline_en": "Neuro-Symbolic Open-World BOM Part Selection & OOV Interception Workbench",
+    "tagline_zh": "神经符号开放世界电机 BOM 选料与缺料拦截工作台",
+    "model_badge": "Local Qwen3.5-9B (SFT+GRPO) · Single-GPU · Avg 2.45s/order",
+    "thresholds": {
+      "tau_miss": 0.8176,
+      "tau_low": 0.0097,
+      "tau_pick": 0.0873,
+      "calibration_split": "ow_val (37 Jul orders, Val 10% budget)"
+    }
+  },
+  "orders": [
+    {
+      "order_id": "ORD-2026-0801",
+      "title_en": "Case 1 · All-in-One Walkthrough (YE4-112M-4-4)",
+      "title_zh": "案例 1 · 主力全状态走查单（YE4-112M-4-4）",
+      "subtitle_en": "IE4 VFD Aluminum Motor · RAL7030 Powder Coating + 3PTC-150 + 72–120h Salt Spray",
+      "subtitle_zh": "IE4 铝壳变频电机 · RAL7030 喷塑 + 3PTC-150 热保护 + 72–120h 盐雾防腐",
+      "scenario_badge": "All-in-One Walkthrough",
+      "customer_en": "Customer-A (HVAC Systems)",
+      "customer_zh": "客户A（暖通空调制造）",
+      "latency_sec": 2.31,
+      "default_selected_line": "1.9",
+      "order_info": {
+        "motor_model": "YE4-112M-4-4 (4 kW · 4-Pole · IE4)",
+        "shell_type_en": "Aluminum Frame",
+        "shell_type_zh": "铝壳",
+        "nameplate_en": "Bilingual (EN/ZH) · Customer-A VFD",
+        "nameplate_zh": "中英文",
+        "coating_en": "RAL7030 Powder Coating",
+        "coating_zh": "RAL7030喷塑",
+        "tech_en": "SKU: SKU-A-0001. Winding equipped with 3PTC-150 thermistors. IE4, IC411 fixed-frequency motor for VFD duty with Customer-A dedicated VFD nameplate. Supplied with cooling fan & fan cover, black UL94-V0 flame-retardant cable glands, front/rear water slingers, RAL7030 powder coating, pink barcode label marked 'IE4-IC411' affixed on fan cover. Exposed fasteners require 72-120h salt spray & ROHS compliance.",
+        "tech_zh": "货号: SKU-A-0001  绕组安装3PTC-150 IE4, IC411系列定频电机变频使用，配客户A专用变频铭牌，电机带风叶风罩，用黑色防阻燃的螺母套，前后配甩水环，RAL7030喷塑，用粉色条码，条码备注IE4-IC411”，风罩上贴客户A专用条形码条码备注“IE4-IC411”",
+        "highlight_keywords": [
+          "RAL7030 Powder Coating",
+          "3PTC-150",
+          "IE4 / IC411 VFD",
+          "UL94-V0 Flame-Retardant",
+          "72-120h Salt Spray",
+          "ROHS"
+        ]
+      },
+      "summary": {
+        "total_rows": 17,
+        "green_total": 13,
+        "green_keep": 11,
+        "green_replace": 2,
+        "yellow_total": 2,
+        "yellow_pct": 11.8,
+        "red_total": 2,
+        "red_k0": 0,
+        "red_kge1": 2
+      },
+      "rows": [
+        {
+          "row_uid": "ORD-2026-0801#1.1",
+          "line_no": "1.1",
+          "part_name_en": "Endshield",
+          "part_name_zh": "端盖",
+          "spec": "IE3-112",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "B3 Drive-End",
+          "style_zh": "B3前",
+          "hard_changed": true,
+          "hard_status_en": "Hard Fields Updated",
+          "hard_status_zh": "硬字段已按新单更新",
+          "pool_size": 1,
+          "ref_code": "M02.013L.112.D722",
+          "ref_note_en": "Machined height, powder-ring groove / RAL7030 Powder Coating",
+          "ref_note_zh": "车高度，粉末圈/塑粉7030",
+          "state": "green",
+          "sub_state": "active_replace",
+          "badge_en": "Green · Replace",
+          "badge_zh": "绿灯·精准换料",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M02.013L.112.A591",
+          "recommended_note_en": "Powder-ring groove / RAL7030 Powder Coating",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0086,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique candidate; matches reference specification.",
+          "model_reason_zh": "唯一候选，备注与原参考行一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.013L.112.A591",
+              "is_ref": false,
+              "note_en": "Powder-ring groove / RAL7030 Powder Coating",
+              "note_zh": "粉末圈/塑粉7030",
+              "diff_tags": [
+                {
+                  "label": "RAL7030 Powder",
+                  "kind": "match"
+                },
+                {
+                  "label": "Powder-Ring Groove",
+                  "kind": "neutral"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.2",
+          "line_no": "1.2",
+          "part_name_en": "Endshield",
+          "part_name_zh": "端盖",
+          "spec": "IE3-112",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "B3 Non-Drive-End",
+          "style_zh": "B3后",
+          "hard_changed": true,
+          "hard_status_en": "Hard Fields Updated",
+          "hard_status_zh": "硬字段已按新单更新",
+          "pool_size": 1,
+          "ref_code": "M02.013L.112.5277",
+          "ref_note_en": "Machined height, powder-ring groove / RAL7030 Powder Coating",
+          "ref_note_zh": "车高度，粉末圈/塑粉7030",
+          "state": "green",
+          "sub_state": "active_replace",
+          "badge_en": "Green · Replace",
+          "badge_zh": "绿灯·精准换料",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M02.013L.112.4610",
+          "recommended_note_en": "Powder-ring groove / RAL7030 Powder Coating",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0086,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique candidate; matches reference specification.",
+          "model_reason_zh": "唯一候选，备注与原参考行一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.013L.112.4610",
+              "is_ref": false,
+              "note_en": "Powder-ring groove / RAL7030 Powder Coating",
+              "note_zh": "粉末圈/塑粉7030",
+              "diff_tags": [
+                {
+                  "label": "RAL7030 Powder",
+                  "kind": "match"
+                },
+                {
+                  "label": "Powder-Ring Groove",
+                  "kind": "neutral"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.3",
+          "line_no": "1.3",
+          "part_name_en": "Cooling Fan",
+          "part_name_zh": "风扇",
+          "spec": "FAN-90-2",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "White",
+          "style_zh": "白色",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M03.435.090.4132",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M03.435.090.4132",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0001,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M03.435.090.4132",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.4",
+          "line_no": "1.4",
+          "part_name_en": "Fan Cover",
+          "part_name_zh": "风罩",
+          "spec": "IE3-112",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 7,
+          "ref_code": "M02.306Y.112.4122",
+          "ref_note_en": "4-hole mount / RAL7030 Powder Coating",
+          "ref_note_zh": "四孔/塑粉7030",
+          "state": "yellow",
+          "sub_state": "audit_axis2",
+          "badge_en": "Yellow · Audit",
+          "badge_zh": "黄灯·人工复核",
+          "audit_axis": "Selection Uncertainty (1 - pick_p_max)",
+          "recommended_pick": 5,
+          "recommended_code": "M02.306Y.112.4122",
+          "recommended_note_en": "4-hole mount / RAL7030 Powder Coating",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 0.7536,
+          "sel_uncertainty": 0.2464,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Order requires RAL7030 powder coating; Candidate #5 (4-hole/RAL7030) matches.",
+          "model_reason_zh": "订单7030喷塑，候选5备注四孔/塑粉7030一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.306Y.112.4786",
+              "is_ref": false,
+              "note_en": "New, Rev-B / RAL5010 Powder Coating",
+              "note_zh": "新改型B/塑粉5010",
+              "diff_tags": [
+                {
+                  "label": "RAL5010 Powder",
+                  "kind": "conflict"
+                }
+              ]
+            },
+            {
+              "idx": 2,
+              "code": "M02.306Y.112.1821",
+              "is_ref": false,
+              "note_en": "New, Rev-B / RAL7030 Powder Coating",
+              "note_zh": "新改型B/塑粉7030",
+              "diff_tags": [
+                {
+                  "label": "RAL7030 Powder",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 3,
+              "code": "M02.306Y.112.2728",
+              "is_ref": false,
+              "note_en": "New, Rev-B / RAL7031 Powder Coating",
+              "note_zh": "新改型B/塑粉7031",
+              "diff_tags": [
+                {
+                  "label": "RAL7031 Powder",
+                  "kind": "conflict"
+                }
+              ]
+            },
+            {
+              "idx": 4,
+              "code": "M02.306Y.112.3209",
+              "is_ref": false,
+              "note_en": "4-hole mount / Black Electrophoresis",
+              "note_zh": "四孔/黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "conflict"
+                }
+              ]
+            },
+            {
+              "idx": 5,
+              "code": "M02.306Y.112.4122",
+              "is_ref": true,
+              "note_en": "4-hole mount / RAL7030 Powder Coating",
+              "note_zh": "四孔/塑粉7030",
+              "diff_tags": [
+                {
+                  "label": "RAL7030 Powder",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 6,
+              "code": "M02.306Y.112.E225",
+              "is_ref": false,
+              "note_en": "4-hole mount / RAL9006 Powder Coating",
+              "note_zh": "四孔/塑粉9006",
+              "diff_tags": [
+                {
+                  "label": "RAL9006 Powder",
+                  "kind": "conflict"
+                }
+              ]
+            },
+            {
+              "idx": 7,
+              "code": "M02.306Y.112.1657",
+              "is_ref": false,
+              "note_en": "Fits IE3-112 frame (L=225), YE4-90 fan, motor L<=380 / RAL7004 Powder (Vendor-V11)",
+              "note_zh": "配IE3-112机座(长225),配YE4-90风扇,适用于电机长度不超过380的电机/塑粉厂商V11专用7004",
+              "diff_tags": [
+                {
+                  "label": "RAL7004 Powder",
+                  "kind": "conflict"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.5",
+          "line_no": "1.5",
+          "part_name_en": "Key (Type A w/ Extractor Hole)",
+          "part_name_zh": "A键带起键螺孔",
+          "spec": "A8*50",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.05.04.F783",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.05.04.F783",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0004,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.05.04.F783",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.6",
+          "line_no": "1.6",
+          "part_name_en": "Water Slinger",
+          "part_name_zh": "甩水圈",
+          "spec": "F100-112",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.07.02.D936",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.07.02.D936",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0006,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.07.02.D936",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.7",
+          "line_no": "1.7",
+          "part_name_en": "Deep Groove Ball Bearing",
+          "part_name_zh": "深沟轴承",
+          "spec": "6306-C3-2Z",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.06.03.9223",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.06.03.9223",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0004,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.06.03.9223",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.8",
+          "line_no": "1.8",
+          "part_name_en": "Final Assembly Hardware Kit",
+          "part_name_zh": "总装标准件包",
+          "spec": "IE4-112",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M02.999.01.112.7195",
+          "ref_note_en": "Customer-A, FAN-90-2 fan, 6306-C3-2Z bearings, Q235-A zinc-plated 72-120h salt-spray cover & endshield fasteners",
+          "ref_note_zh": "客户A，风扇配FAN-90-2，轴承配6306-C3-2Z，客户A要求：风罩固定螺钉、平垫片和弹簧垫片Q235-A镀锌72-120小时盐雾试验无红锈、端盖固定螺栓Q235-A镀锌72-120小时盐雾试验无红锈",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M02.999.01.112.7195",
+          "recommended_note_en": "Customer-A, FAN-90-2 fan, 6306-C3-2Z bearings, Q235-A zinc-plated 72-120h salt-spray cover & endshield fasteners",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0025,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique candidate; matches reference specification.",
+          "model_reason_zh": "唯一候选，备注与原参考行一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.999.01.112.7195",
+              "is_ref": true,
+              "note_en": "Customer-A, FAN-90-2 fan, 6306-C3-2Z bearings, Q235-A zinc-plated 72-120h salt-spray cover & endshield fasteners",
+              "note_zh": "客户A，风扇配FAN-90-2，轴承配6306-C3-2Z，客户A要求：风罩固定螺钉、平垫片和弹簧垫片Q235-A镀锌72-120小时盐雾试验无红锈、端盖固定螺栓Q235-A镀锌72-120小时盐雾试验无红锈",
+              "diff_tags": [
+                {
+                  "label": "72-120h Salt Spray",
+                  "kind": "neutral"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.9",
+          "line_no": "1.9",
+          "part_name_en": "Motor Frame",
+          "part_name_zh": "机座",
+          "spec": "IE3-112M",
+          "material_en": "Aluminum",
+          "material_zh": "铝制",
+          "style_en": "B3 Top Terminal Box",
+          "style_zh": "B3顶出线",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 4,
+          "ref_code": "M02.034L.112.A944",
+          "ref_note_en": "RAL7030 Powder Coating",
+          "ref_note_zh": "塑粉7030",
+          "state": "red",
+          "sub_state": "missing_kge1",
+          "badge_en": "Red · Missing",
+          "badge_zh": "红灯·语义缺料",
+          "audit_axis": null,
+          "recommended_pick": null,
+          "recommended_code": null,
+          "recommended_note_en": "",
+          "suggest_pick": 3,
+          "suggest_code": "M02.034L.112.C893",
+          "p_missing": 1.0,
+          "pick_p_max": 0.0,
+          "sel_uncertainty": 1.0,
+          "guard_badges": [
+            {
+              "code": "PAINT_GAP",
+              "label": "ow_guard_v2 · PAINT_GAP",
+              "desc": "Order specifies powder coating with 0 compatible pool variants.",
+              "kind": "alert"
+            }
+          ],
+          "model_reason_en": "Order requires RAL7030 powder coating; candidate pool has zero compatible RAL7030 variants.",
+          "model_reason_zh": "订单要求漆色「RAL7030喷塑」，候选池均无兼容漆色",
+          "source_tag": "Semantic OOV · Coating Gap (RAL7030)",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.034L.112.5323",
+              "is_ref": false,
+              "note_en": "Black Electrophoresis",
+              "note_zh": "黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "conflict"
+                }
+              ]
+            },
+            {
+              "idx": 2,
+              "code": "M02.034L.112.E423",
+              "is_ref": false,
+              "note_en": "RAL9006 Powder Coating",
+              "note_zh": "塑粉9006",
+              "diff_tags": [
+                {
+                  "label": "RAL9006 Powder",
+                  "kind": "conflict"
+                }
+              ]
+            },
+            {
+              "idx": 3,
+              "code": "M02.034L.112.C893",
+              "is_ref": false,
+              "note_en": "RAL7031 Powder Coating",
+              "note_zh": "塑粉7031",
+              "diff_tags": [
+                {
+                  "label": "RAL7031 Powder",
+                  "kind": "conflict"
+                }
+              ]
+            },
+            {
+              "idx": 4,
+              "code": "M02.034L.112.6312",
+              "is_ref": false,
+              "note_en": "RAL5010 Powder Coating",
+              "note_zh": "塑粉5010",
+              "diff_tags": [
+                {
+                  "label": "RAL5010 Powder",
+                  "kind": "conflict"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.10",
+          "line_no": "1.10",
+          "part_name_en": "Cable Lug / Terminal",
+          "part_name_zh": "接线头",
+          "spec": "2.5-5",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "OT",
+          "style_zh": "OT",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.10.01.0483",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.10.01.0483",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0006,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.10.01.0483",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.12",
+          "line_no": "1.12",
+          "part_name_en": "Rotor Assembly",
+          "part_name_zh": "成品转子",
+          "spec": "IE4-112M-4",
+          "material_en": "470",
+          "material_zh": "470",
+          "style_en": "Series-E4 Shaft Key-A",
+          "style_zh": "Series-E4轴A键",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M02.674.112.2460",
+          "ref_note_en": "Shaft DWG-101 / fits IE3-112 frame, FAN-90 fan",
+          "ref_note_zh": "轴图 DWG-101/配IE3-112机座,FAN-90风扇",
+          "state": "yellow",
+          "sub_state": "audit_axis1",
+          "badge_en": "Yellow · Audit",
+          "badge_zh": "黄灯·人工复核",
+          "audit_axis": "OOD Risk (p_missing)",
+          "recommended_pick": 1,
+          "recommended_code": "M02.674.112.2460",
+          "recommended_note_en": "Shaft DWG-101 / fits IE3-112 frame, FAN-90 fan",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.018,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Shaft DWG-101 for IE3-112 frame matches reference remark.",
+          "model_reason_zh": "轴图 DWG-101配IE3-112机座，与原备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.674.112.2460",
+              "is_ref": true,
+              "note_en": "Shaft DWG-101 / fits IE3-112 frame, FAN-90 fan",
+              "note_zh": "轴图 DWG-101/配IE3-112机座,FAN-90风扇",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.13",
+          "line_no": "1.13",
+          "part_name_en": "Terminal Box Cover",
+          "part_name_zh": "接线盒盖",
+          "spec": "F112-132",
+          "material_en": "Aluminum",
+          "material_zh": "铝",
+          "style_en": "Box-Type-A Style",
+          "style_zh": "A型款式",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 5,
+          "ref_code": "M02.355.01.4496",
+          "ref_note_en": "RAL7030 Powder Coating",
+          "ref_note_zh": "塑粉7030",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 4,
+          "recommended_code": "M02.355.01.4496",
+          "recommended_note_en": "RAL7030 Powder Coating",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 0.996,
+          "sel_uncertainty": 0.004,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Order requires RAL7030 powder coating; Candidate #4 matches exactly.",
+          "model_reason_zh": "订单7030喷塑，候选4备注塑粉7030一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.355.01.A213",
+              "is_ref": false,
+              "note_en": "No extra machining",
+              "note_zh": "无需加工",
+              "diff_tags": []
+            },
+            {
+              "idx": 2,
+              "code": "M02.355.01.0517",
+              "is_ref": false,
+              "note_en": "RAL9006 Powder Coating",
+              "note_zh": "塑粉9006",
+              "diff_tags": [
+                {
+                  "label": "RAL9006 Powder",
+                  "kind": "conflict"
+                }
+              ]
+            },
+            {
+              "idx": 3,
+              "code": "M02.355.01.6566",
+              "is_ref": false,
+              "note_en": "Black Electrophoresis",
+              "note_zh": "黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "conflict"
+                }
+              ]
+            },
+            {
+              "idx": 4,
+              "code": "M02.355.01.4496",
+              "is_ref": true,
+              "note_en": "RAL7030 Powder Coating",
+              "note_zh": "塑粉7030",
+              "diff_tags": [
+                {
+                  "label": "RAL7030 Powder",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 5,
+              "code": "M02.355.01.C493",
+              "is_ref": false,
+              "note_en": "RAL7004 Powder Coating (Vendor-V11)",
+              "note_zh": "塑粉厂商V11专用7004",
+              "diff_tags": [
+                {
+                  "label": "RAL7004 Powder",
+                  "kind": "conflict"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.14",
+          "line_no": "1.14",
+          "part_name_en": "Terminal Box Base",
+          "part_name_zh": "接线盒座",
+          "spec": "F112-132",
+          "material_en": "Aluminum",
+          "material_zh": "铝",
+          "style_en": "Box-Type-A Style",
+          "style_zh": "A型款式",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 4,
+          "ref_code": "M02.354.01.3883",
+          "ref_note_en": "RAL7030 Powder Coating",
+          "ref_note_zh": "塑粉7030",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 4,
+          "recommended_code": "M02.354.01.3883",
+          "recommended_note_en": "RAL7030 Powder Coating",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 0.9697,
+          "sel_uncertainty": 0.0303,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Order requires RAL7030 powder coating; Candidate #4 matches exactly.",
+          "model_reason_zh": "订单7030喷塑，候选4备注塑粉7030一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.354.01.5984",
+              "is_ref": false,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            },
+            {
+              "idx": 2,
+              "code": "M02.354.01.1375",
+              "is_ref": false,
+              "note_en": "Black Electrophoresis",
+              "note_zh": "黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "conflict"
+                }
+              ]
+            },
+            {
+              "idx": 3,
+              "code": "M02.354.01.6412",
+              "is_ref": false,
+              "note_en": "RAL9006 Powder Coating",
+              "note_zh": "塑粉9006",
+              "diff_tags": [
+                {
+                  "label": "RAL9006 Powder",
+                  "kind": "conflict"
+                }
+              ]
+            },
+            {
+              "idx": 4,
+              "code": "M02.354.01.3883",
+              "is_ref": true,
+              "note_en": "RAL7030 Powder Coating",
+              "note_zh": "塑粉7030",
+              "diff_tags": [
+                {
+                  "label": "RAL7030 Powder",
+                  "kind": "match"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.15",
+          "line_no": "1.15",
+          "part_name_en": "Terminal Box Cover Gasket",
+          "part_name_zh": "盒盖密封垫",
+          "spec": "F112-132",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 3,
+          "ref_code": "M04.08.01.F862",
+          "ref_note_en": "ROHS-compliant material",
+          "ref_note_zh": "符合ROHS要求材料",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 3,
+          "recommended_code": "M04.08.01.F862",
+          "recommended_note_en": "ROHS-compliant material",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0006,
+          "pick_p_max": 0.9338,
+          "sel_uncertainty": 0.0662,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "ROHS-compliant material matches reference and order.",
+          "model_reason_zh": "符合ROHS要求材料与原备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.08.01.6857",
+              "is_ref": false,
+              "note_en": "Type-S1 Standard",
+              "note_zh": "S1标准",
+              "diff_tags": []
+            },
+            {
+              "idx": 2,
+              "code": "M04.08.01.3993",
+              "is_ref": false,
+              "note_en": "Type-A terminal box cover gasket",
+              "note_zh": "A型接线盒盖密封垫",
+              "diff_tags": []
+            },
+            {
+              "idx": 3,
+              "code": "M04.08.01.F862",
+              "is_ref": true,
+              "note_en": "ROHS-compliant material",
+              "note_zh": "符合ROHS要求材料",
+              "diff_tags": [
+                {
+                  "label": "ROHS",
+                  "kind": "match"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.16",
+          "line_no": "1.16",
+          "part_name_en": "Terminal Box Hardware Kit",
+          "part_name_zh": "接线盒标准件包",
+          "spec": "F112-132",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M02.999.02.112.4740",
+          "ref_note_en": "Customer-A, TB-A/F10 box, 6-post block (no PTC/PTO), Q235-A zinc-plated 72-120h salt-spray screws, ROHS gasket & block",
+          "ref_note_zh": "客户A，TB-A/F10式样接线盒，不带PTCPTO的接线板（6根柱），客户A要求：接线盒盖固定螺钉Q235-A镀锌72-120小时盐雾试验无红锈，接线盒密封垫和接线板符合ROHS要求材料",
+          "state": "red",
+          "sub_state": "missing_kge1",
+          "badge_en": "Red · Missing",
+          "badge_zh": "红灯·语义缺料",
+          "audit_axis": null,
+          "recommended_pick": null,
+          "recommended_code": null,
+          "recommended_note_en": "",
+          "suggest_pick": 1,
+          "suggest_code": "M02.999.02.112.6380",
+          "p_missing": 0.9995,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PTC_GAP",
+              "label": "ow_guard_v2 · PTC_GAP",
+              "desc": "Order specifies PTC/PTO protection; all pool kits are 6-post (no PTC).",
+              "kind": "alert"
+            }
+          ],
+          "model_reason_en": "Order explicitly requires 3PTC-150 thermal protection; all pool candidates lack PTC/8-post kit.",
+          "model_reason_zh": "订单明确要求「PTC」，候选池均缺失该特征",
+          "source_tag": "Semantic OOV · Thermal Gap (3PTC-150)",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.999.02.112.6380",
+              "is_ref": false,
+              "note_en": "Client-V1, TB-A/F10 terminal box, all external nuts/bolts/rivets/washers in stainless steel",
+              "note_zh": "客户V1，TB-A/F10式样接线盒，电机所有外接螺母、螺栓、铆钉、垫圈等用不锈钢",
+              "diff_tags": [
+                {
+                  "label": "Stainless Steel",
+                  "kind": "neutral"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.17",
+          "line_no": "1.17",
+          "part_name_en": "Cable Gland (Small)",
+          "part_name_zh": "螺母螺套(小)",
+          "spec": "M32*1.5",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Black Polymer",
+          "style_zh": "黑色塑料",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.02.01.F891",
+          "ref_note_en": "UL94-V0 flame-retardant, Customer-A spec",
+          "ref_note_zh": "V0级别防阻燃，客户A专用",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.02.01.F891",
+          "recommended_note_en": "UL94-V0 flame-retardant, Customer-A spec",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0006,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Matches Customer-A UL94-V0 flame-retardant gland requirement.",
+          "model_reason_zh": "V0防阻燃客户A专用一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.02.01.F891",
+              "is_ref": true,
+              "note_en": "UL94-V0 flame-retardant, Customer-A spec",
+              "note_zh": "V0级别防阻燃，客户A专用",
+              "diff_tags": [
+                {
+                  "label": "UL94-V0 FR",
+                  "kind": "match"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.18",
+          "line_no": "1.18",
+          "part_name_en": "Shaft Sleeve",
+          "part_name_zh": "轴套",
+          "spec": "Y-100-112",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.210.1651",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.210.1651",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0001,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.210.1651",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        }
+      ]
+    },
+    {
+      "order_id": "ORD-2026-0802",
+      "title_en": "Case 2 · Multi-Spec Protection & RTD Order (YE3-355L-8-185)",
+      "title_zh": "案例 2 · 高防护多非标与测温改型单（YE3-355L-8-185）",
+      "subtitle_en": "185 kW Cast-Iron Motor · H-Class 280°C/2h + IP55 + 5×PT100 + Tropicalized TH",
+      "subtitle_zh": "185 kW 铸铁电机 · H 级 280℃/2h + IP55 密底无后轴 + 5×PT100 + TH 湿热型",
+      "scenario_badge": "Multi-Spec & RTD Interception",
+      "customer_en": "Customer-B (Rail Transit OEM)",
+      "customer_zh": "客户B（轨道交通装备）",
+      "latency_sec": 2.68,
+      "default_selected_line": "1.5",
+      "order_info": {
+        "motor_model": "YE3-355L-8-185 (185 kW · 8-Pole · IE3)",
+        "shell_type_en": "Cast Iron Frame",
+        "shell_type_zh": "铁壳",
+        "nameplate_en": "Bilingual (EN/ZH) · Dual Nameplates (NSK)",
+        "nameplate_zh": "中英文",
+        "coating_en": "Signal Red Liquid Paint",
+        "coating_zh": "大红漆",
+        "tech_en": "Right-side terminal outlet, IC410, NSK bearings, Class-H 280°C/2h high-temp rating with high-temp grease, closed non-drive end IP55, tropicalized TH protection, 5xPT100 RTD sensors (winding + bearings), anti-condensation heater, 1.5 m direct lead exit, Signal Red paint. External 400 cast-iron terminal box & auxiliary 160 PT100 box packed separately for Metro Project Phase-I (Customer-B); dual nameplates stamped 'NSK'.",
+        "tech_zh": "右出线，IC410，NSK,H级280℃/2h，高温油脂，密底无后轴IP55，TH湿热型，绕组和轴承配5*PT100，设防潮加热带，引线1.5M直接引出，大红漆，外配400铸铁接线盒整套及355接线柱整套，外配PT100辅助接线盒160全套，要求接线盒接线柱装袋子里挂在电机吊环上打包入库，某轨交项目一期（客户B），一台电机配2张铭牌（铭牌打上NSK)",
+        "highlight_keywords": [
+          "5xPT100",
+          "IP55",
+          "Class-H 280°C/2h",
+          "Tropicalized TH",
+          "Signal Red Paint",
+          "NSK Bearings",
+          "Anti-Condensation Heater"
+        ]
+      },
+      "summary": {
+        "total_rows": 35,
+        "green_total": 32,
+        "green_keep": 25,
+        "green_replace": 7,
+        "yellow_total": 2,
+        "yellow_pct": 5.7,
+        "red_total": 1,
+        "red_k0": 0,
+        "red_kge1": 1
+      },
+      "rows": [
+        {
+          "row_uid": "ORD-2026-0802#1.3",
+          "line_no": "1.3",
+          "part_name_en": "Bearing Inner Cap",
+          "part_name_zh": "轴承内盖",
+          "spec": "F355-4.6.8.10",
+          "material_en": "Cast Iron",
+          "material_zh": "铸铁",
+          "style_en": "Drive-End 4.5",
+          "style_zh": "前盖4.5",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 2,
+          "ref_code": "M02.317.355.8113",
+          "ref_note_en": "Non-Drive-End bearing locked",
+          "ref_note_zh": "非轴伸端锁定",
+          "state": "green",
+          "sub_state": "active_replace",
+          "badge_en": "Green · Replace",
+          "badge_zh": "绿灯·精准换料",
+          "audit_axis": null,
+          "recommended_pick": 2,
+          "recommended_code": "M02.317.355.F159",
+          "recommended_note_en": "Non-Drive-End bearing locked, PT100 RTD port",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0041,
+          "pick_p_max": 0.9241,
+          "sel_uncertainty": 0.0759,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Order requires 5xPT100 RTD sensors; actively replace with PT100 variant.",
+          "model_reason_zh": "订单要求绕组轴承配PT100，选带PT100候选",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.317.355.8113",
+              "is_ref": true,
+              "note_en": "Non-Drive-End bearing locked",
+              "note_zh": "非轴伸端锁定",
+              "diff_tags": []
+            },
+            {
+              "idx": 2,
+              "code": "M02.317.355.F159",
+              "is_ref": false,
+              "note_en": "Non-Drive-End bearing locked, PT100 RTD port",
+              "note_zh": "非轴伸端锁定,PT100",
+              "diff_tags": [
+                {
+                  "label": "PT100 RTD",
+                  "kind": "match"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.4",
+          "line_no": "1.4",
+          "part_name_en": "Bearing Inner Cap",
+          "part_name_zh": "轴承内盖",
+          "spec": "F355-4.6.8.10",
+          "material_en": "Cast Iron",
+          "material_zh": "铸铁",
+          "style_en": "Drive-End 6.5",
+          "style_zh": "前盖6.5",
+          "hard_changed": true,
+          "hard_status_en": "Hard Fields Updated",
+          "hard_status_zh": "硬字段已按新单更新",
+          "pool_size": 1,
+          "ref_code": "M02.317.355.7557",
+          "ref_note_en": "Non-Drive-End bearing locked",
+          "ref_note_zh": "非轴伸端锁定",
+          "state": "green",
+          "sub_state": "active_replace",
+          "badge_en": "Green · Replace",
+          "badge_zh": "绿灯·精准换料",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M02.317.355.8359",
+          "recommended_note_en": "Non-Drive-End bearing locked, PT100 RTD port",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0067,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Order specifies 5xPT100 RTD monitoring; select candidate with PT100 port.",
+          "model_reason_zh": "订单要求绕组轴承配PT100，候选含PT100",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.317.355.8359",
+              "is_ref": false,
+              "note_en": "Non-Drive-End bearing locked, PT100 RTD port",
+              "note_zh": "非轴伸端锁定,PT100",
+              "diff_tags": [
+                {
+                  "label": "PT100 RTD",
+                  "kind": "match"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.5",
+          "line_no": "1.5",
+          "part_name_en": "Endshield",
+          "part_name_zh": "端盖",
+          "spec": "F355-4.6.8.10",
+          "material_en": "Cast Iron",
+          "material_zh": "铸铁",
+          "style_en": "B3 Drive-End",
+          "style_zh": "B3前",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M02.013.355.6589",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "red",
+          "sub_state": "missing_kge1",
+          "badge_en": "Red · Missing",
+          "badge_zh": "红灯·语义缺料",
+          "audit_axis": null,
+          "recommended_pick": null,
+          "recommended_code": null,
+          "recommended_note_en": "",
+          "suggest_pick": 1,
+          "suggest_code": "M02.013.355.6589",
+          "p_missing": 0.9972,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PT100_GAP",
+              "label": "ow_guard_v2 · PT100_GAP",
+              "desc": "Order specifies PT100 RTD sensors; all candidate endshields lack PT100 port.",
+              "kind": "alert"
+            }
+          ],
+          "model_reason_en": "Order requires 5xPT100 RTD sensors; all candidate endshields lack PT100 machining port.",
+          "model_reason_zh": "订单明确要求「绕组和轴承配5*PT100」，候选池均缺失PT100孔/配置",
+          "source_tag": "Semantic OOV · RTD Gap (5xPT100)",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.013.355.6589",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.6",
+          "line_no": "1.6",
+          "part_name_en": "Endshield",
+          "part_name_zh": "端盖",
+          "spec": "F355-4.6.8.10",
+          "material_en": "Cast Iron",
+          "material_zh": "铸铁",
+          "style_en": "B3 Non-Drive-End",
+          "style_zh": "B3后",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 3,
+          "ref_code": "M02.013.355.9989",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "yellow",
+          "sub_state": "audit_axis2",
+          "badge_en": "Yellow · Audit",
+          "badge_zh": "黄灯·人工复核",
+          "audit_axis": "Selection Uncertainty (1 - pick_p_max)",
+          "recommended_pick": 2,
+          "recommended_code": "M02.013.355.8898",
+          "recommended_note_en": "PT100 bearing/winding RTD port",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0028,
+          "pick_p_max": 0.5062,
+          "sel_uncertainty": 0.4938,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Order requires 5xPT100 RTD sensors; switch to PT100-equipped inner cap.",
+          "model_reason_zh": "订单明确要求绕组配PT100，选带PT100备注",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.013.355.9989",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            },
+            {
+              "idx": 2,
+              "code": "M02.013.355.8898",
+              "is_ref": false,
+              "note_en": "PT100 bearing/winding RTD port",
+              "note_zh": "PT100",
+              "diff_tags": [
+                {
+                  "label": "PT100 RTD",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 3,
+              "code": "M02.013.355.1146",
+              "is_ref": false,
+              "note_en": "PT100 RTD port, w/ resolver, Client-V2",
+              "note_zh": "PT100,配旋转变压器,客户V2",
+              "diff_tags": [
+                {
+                  "label": "PT100 RTD",
+                  "kind": "match"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.7",
+          "line_no": "1.7",
+          "part_name_en": "Key (Type A w/ Extractor Hole)",
+          "part_name_zh": "A键带起键螺孔",
+          "spec": "A28*180",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.05.04.C895",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.05.04.C895",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0004,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.05.04.C895",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.9",
+          "line_no": "1.9",
+          "part_name_en": "Oil Flinger Disc",
+          "part_name_zh": "甩油盘",
+          "spec": "F355-4",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.17.A676",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.17.A676",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0001,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.17.A676",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.12",
+          "line_no": "1.12",
+          "part_name_en": "Flat Washer",
+          "part_name_zh": "平垫圈",
+          "spec": "10",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Stainless Steel",
+          "style_zh": "不锈钢",
+          "hard_changed": true,
+          "hard_status_en": "Hard Fields Updated",
+          "hard_status_zh": "硬字段已按新单更新",
+          "pool_size": 1,
+          "ref_code": "M05.04.02.7511",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "active_replace",
+          "badge_en": "Green · Replace",
+          "badge_zh": "绿灯·精准换料",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.04.02.F742",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.04.02.F742",
+              "is_ref": false,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.13",
+          "line_no": "1.13",
+          "part_name_en": "Red Fiber Gasket",
+          "part_name_zh": "红纸帕",
+          "spec": "φ10",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": true,
+          "hard_status_en": "Hard Fields Updated",
+          "hard_status_zh": "硬字段已按新单更新",
+          "pool_size": 1,
+          "ref_code": "M04.04.05.9703",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "active_replace",
+          "badge_en": "Green · Replace",
+          "badge_zh": "绿灯·精准换料",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.04.05.E961",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0002,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.04.05.E961",
+              "is_ref": false,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.14",
+          "line_no": "1.14",
+          "part_name_en": "Hex Bolt",
+          "part_name_zh": "螺栓",
+          "spec": "M10*90",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Stainless Steel",
+          "style_zh": "不锈钢",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.01.01.1285",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.01.01.1285",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.01.01.1285",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.15",
+          "line_no": "1.15",
+          "part_name_en": "Grease Nipple",
+          "part_name_zh": "油杯",
+          "spec": "M10*1",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.04.01.9335",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.04.01.9335",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0001,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.04.01.9335",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.16",
+          "line_no": "1.16",
+          "part_name_en": "Grease Cap (Red)",
+          "part_name_zh": "油杯小红帽",
+          "spec": "Thickened Nylon (M8/M10 Universal)",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.04.01.F178",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.04.01.F178",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0002,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.04.01.F178",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.17",
+          "line_no": "1.17",
+          "part_name_en": "Cable Clamp",
+          "part_name_zh": "线夹",
+          "spec": "F315-355",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 2,
+          "ref_code": "M04.50.6968",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.50.6968",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 0.9873,
+          "sel_uncertainty": 0.0127,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Retain standard cable clamp per reference BOM.",
+          "model_reason_zh": "沿用原备注，选常规线夹",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.50.6968",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            },
+            {
+              "idx": 2,
+              "code": "M04.50.7434",
+              "is_ref": false,
+              "note_en": "316 Stainless Steel",
+              "note_zh": "316不锈钢",
+              "diff_tags": [
+                {
+                  "label": "Stainless Steel",
+                  "kind": "neutral"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.18",
+          "line_no": "1.18",
+          "part_name_en": "Flat Washer",
+          "part_name_zh": "平垫圈",
+          "spec": "10",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "H62 Brass",
+          "style_zh": "H62黄铜",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.04.02.8650",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.04.02.8650",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.04.02.8650",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.19",
+          "line_no": "1.19",
+          "part_name_en": "Spring Lock Washer",
+          "part_name_zh": "弹簧垫圈",
+          "spec": "10",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "65Mn Zinc-Plated",
+          "style_zh": "65MN镀锌",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.04.01.5421",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.04.01.5421",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.04.01.5421",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.20",
+          "line_no": "1.20",
+          "part_name_en": "Hex Bolt",
+          "part_name_zh": "螺栓",
+          "spec": "M10*25",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Brass",
+          "style_zh": "黄铜",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.01.01.9756",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.01.01.9756",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.01.01.9756",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.21",
+          "line_no": "1.21",
+          "part_name_en": "Grease Tube",
+          "part_name_zh": "油管",
+          "spec": "F355-4.6.8.10",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.04.02.B840",
+          "ref_note_en": "L=240 mm, for Frame-355 4/6/8/10P Non-Drive End",
+          "ref_note_zh": "L=240,用于355-4.6.8.10P非轴伸端",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.04.02.B840",
+          "recommended_note_en": "L=240 mm, for Frame-355 4/6/8/10P Non-Drive End",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0041,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Candidate remark matches reference BOM line.",
+          "model_reason_zh": "备注与原参考行一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.04.02.B840",
+              "is_ref": true,
+              "note_en": "L=240 mm, for Frame-355 4/6/8/10P Non-Drive End",
+              "note_zh": "L=240,用于355-4.6.8.10P非轴伸端",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.25",
+          "line_no": "1.25",
+          "part_name_en": "Rivet",
+          "part_name_zh": "铆钉",
+          "spec": "2*6",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Aluminum",
+          "style_zh": "铝",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.02.05.5751",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.02.05.5751",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0001,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.02.05.5751",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.26",
+          "line_no": "1.26",
+          "part_name_en": "Lifting Eyebolt",
+          "part_name_zh": "吊环螺钉",
+          "spec": "M36",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.07.01.2426",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.07.01.2426",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0002,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.07.01.2426",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.27",
+          "line_no": "1.27",
+          "part_name_en": "Set Screw",
+          "part_name_zh": "紧定螺钉",
+          "spec": "M12*20",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Black Oxide",
+          "style_zh": "发黑处理",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.02.04.A680",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.02.04.A680",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.02.04.A680",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.34",
+          "line_no": "1.34",
+          "part_name_en": "Hex Bolt",
+          "part_name_zh": "螺栓",
+          "spec": "M10*20",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Brass",
+          "style_zh": "黄铜",
+          "hard_changed": true,
+          "hard_status_en": "Hard Fields Updated",
+          "hard_status_zh": "硬字段已按新单更新",
+          "pool_size": 1,
+          "ref_code": "M05.01.01.7583",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "active_replace",
+          "badge_en": "Green · Replace",
+          "badge_zh": "绿灯·精准换料",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.01.01.1824",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.01.01.1824",
+              "is_ref": false,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.35",
+          "line_no": "1.35",
+          "part_name_en": "Hex Bolt",
+          "part_name_zh": "螺栓",
+          "spec": "M12*25",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Stainless Steel",
+          "style_zh": "不锈钢",
+          "hard_changed": true,
+          "hard_status_en": "Hard Fields Updated",
+          "hard_status_zh": "硬字段已按新单更新",
+          "pool_size": 1,
+          "ref_code": "M05.01.01.1751",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "active_replace",
+          "badge_en": "Green · Replace",
+          "badge_zh": "绿灯·精准换料",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.01.01.7583",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0001,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.01.01.7583",
+              "is_ref": false,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.36",
+          "line_no": "1.36",
+          "part_name_en": "Hex Bolt",
+          "part_name_zh": "螺栓",
+          "spec": "M12*30",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "8.8",
+          "style_zh": "8.8",
+          "hard_changed": true,
+          "hard_status_en": "Hard Fields Updated",
+          "hard_status_zh": "硬字段已按新单更新",
+          "pool_size": 1,
+          "ref_code": "M05.01.01.1824",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "active_replace",
+          "badge_en": "Green · Replace",
+          "badge_zh": "绿灯·精准换料",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.01.01.1751",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0001,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.01.01.1751",
+              "is_ref": false,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.37",
+          "line_no": "1.37",
+          "part_name_en": "Flat Washer",
+          "part_name_zh": "平垫圈",
+          "spec": "5",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Brass",
+          "style_zh": "黄铜",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.04.02.7976",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.04.02.7976",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.04.02.7976",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.38",
+          "line_no": "1.38",
+          "part_name_en": "Hex Nut",
+          "part_name_zh": "螺母",
+          "spec": "M5",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Q235-A Zinc-Plated",
+          "style_zh": "Q235-A镀锌",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.03.01.6447",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.03.01.6447",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0004,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.03.01.6447",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.39",
+          "line_no": "1.39",
+          "part_name_en": "Hex Bolt",
+          "part_name_zh": "螺栓",
+          "spec": "M12*75",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "8.8",
+          "style_zh": "8.8",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.01.01.8634",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.01.01.8634",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0001,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.01.01.8634",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.40",
+          "line_no": "1.40",
+          "part_name_en": "Spring Lock Washer",
+          "part_name_zh": "弹簧垫圈",
+          "spec": "12",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "65Mn Zinc-Plated",
+          "style_zh": "65MN镀锌",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.04.01.D555",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.04.01.D555",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique candidate compliant with order constraints.",
+          "model_reason_zh": "唯一候选，符合",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.04.01.D555",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.42",
+          "line_no": "1.42",
+          "part_name_en": "Terminal Box Cover Gasket",
+          "part_name_zh": "盒盖密封垫",
+          "spec": "F400",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.08.01.1605",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.08.01.1605",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0003,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.08.01.1605",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.43",
+          "line_no": "1.43",
+          "part_name_en": "Terminal Box Base Gasket",
+          "part_name_zh": "盒座密封垫",
+          "spec": "F400",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.08.02.C550",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.08.02.C550",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0003,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.08.02.C550",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.45",
+          "line_no": "1.45",
+          "part_name_en": "Terminal Block",
+          "part_name_zh": "接线板",
+          "spec": "F355",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.064.4205",
+          "ref_note_en": "Steel bolts, M16 terminal studs",
+          "ref_note_zh": "铁螺栓，M16接线柱",
+          "state": "yellow",
+          "sub_state": "audit_axis1",
+          "badge_en": "Yellow · Audit",
+          "badge_zh": "黄灯·人工复核",
+          "audit_axis": "OOD Risk (p_missing)",
+          "recommended_pick": 1,
+          "recommended_code": "M04.064.4205",
+          "recommended_note_en": "Steel bolts, M16 terminal studs",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.023,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique candidate: steel bolts with M16 terminal studs.",
+          "model_reason_zh": "唯一候选，铁螺栓M16接线柱",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.064.4205",
+              "is_ref": true,
+              "note_en": "Steel bolts, M16 terminal studs",
+              "note_zh": "铁螺栓，M16接线柱",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.46",
+          "line_no": "1.46",
+          "part_name_en": "Flat Washer",
+          "part_name_zh": "平垫圈",
+          "spec": "16",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Copper-Plated",
+          "style_zh": "镀铜",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.04.02.1860",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.04.02.1860",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.04.02.1860",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.47",
+          "line_no": "1.47",
+          "part_name_en": "Thin Hex Nut",
+          "part_name_zh": "螺母(薄)",
+          "spec": "M16",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "H62 Brass",
+          "style_zh": "H62黄铜",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.03.01.E417",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.03.01.E417",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0001,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.03.01.E417",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.48",
+          "line_no": "1.48",
+          "part_name_en": "Link Bar",
+          "part_name_zh": "连接片",
+          "spec": "F355",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 2,
+          "ref_code": "M04.09.3217",
+          "ref_note_en": "Fits M16 stud terminal block",
+          "ref_note_zh": "配M16接线柱接线板",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 2,
+          "recommended_code": "M04.09.3217",
+          "recommended_note_en": "Fits M16 stud terminal block",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0022,
+          "pick_p_max": 0.9796,
+          "sel_uncertainty": 0.0204,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Retain reference M16 terminal stud configuration.",
+          "model_reason_zh": "沿用原备注配M16接线柱",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.09.5849",
+              "is_ref": false,
+              "note_en": "Fits M20 stud terminal block",
+              "note_zh": "配M20接线柱接线板",
+              "diff_tags": []
+            },
+            {
+              "idx": 2,
+              "code": "M04.09.3217",
+              "is_ref": true,
+              "note_en": "Fits M16 stud terminal block",
+              "note_zh": "配M16接线柱接线板",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.49",
+          "line_no": "1.49",
+          "part_name_en": "Hex Nut",
+          "part_name_zh": "螺母",
+          "spec": "M16",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Q235-A Zinc-Plated",
+          "style_zh": "Q235-A镀锌",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.03.01.B543",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.03.01.B543",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0004,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.03.01.B543",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.51",
+          "line_no": "1.51",
+          "part_name_en": "Terminal Box Cover Gasket",
+          "part_name_zh": "盒盖密封垫",
+          "spec": "F355",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.08.01.F135",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.08.01.F135",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0006,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.08.01.F135",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0802#1.53",
+          "line_no": "1.53",
+          "part_name_en": "Shaft Sleeve",
+          "part_name_zh": "轴套",
+          "spec": "F355-4",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.210.1822",
+          "ref_note_en": "OD 95 x 170 x 25 mm",
+          "ref_note_zh": "φ95*170*25",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.210.1822",
+          "recommended_note_en": "OD 95 x 170 x 25 mm",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique candidate; dimensions match specification.",
+          "model_reason_zh": "唯一候选，尺寸一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.210.1822",
+              "is_ref": true,
+              "note_en": "OD 95 x 170 x 25 mm",
+              "note_zh": "φ95*170*25",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        }
+      ]
+    },
+    {
+      "order_id": "ORD-2026-0803",
+      "title_en": "Case 3 · OOV New-Part Anti-Leakage (PM-132S-11-30)",
+      "title_zh": "案例 3 · 真实 7-31 时间冻结库外新料防漏单（PM-132S-11-30）",
+      "subtitle_en": "PM Synchronous Motor · Real Jul-31 Frozen ERP (K=0 Hard Stop + K>=1 Semantic OOV)",
+      "subtitle_zh": "永磁一体机 · 真实 7-31 冻结库（K=0 零误差硬拦截 + K≥1 语义缺料推荐参考码）",
+      "scenario_badge": "Real Temporal Freeze OOV",
+      "customer_en": "Customer-C (Compressor OEM)",
+      "customer_zh": "客户C（永磁空压机主机厂）",
+      "latency_sec": 2.36,
+      "default_selected_line": "1.1",
+      "order_info": {
+        "motor_model": "PM-132S-11-30 (11 kW · PM Sync)",
+        "shell_type_en": "Aluminum Frame",
+        "shell_type_zh": "铝壳",
+        "nameplate_en": "Full English",
+        "nameplate_zh": "全英文",
+        "coating_en": "Black Electrophoresis",
+        "coating_zh": "黑色电泳",
+        "tech_en": "Permanent-magnet integrated motor, matched to OEM-Host-C direct-shaft IF-C1-B flange interface, Service Factor SF 1.2, Black Electrophoresis finish. Evaluated strictly against the 2026-07-31 frozen ERP catalog.",
+        "tech_zh": "永磁一体机，配主机厂C直轴IF-C1-B面，SF1.2, 黑色电泳漆",
+        "highlight_keywords": [
+          "OEM-Host-C",
+          "IF-C1-B",
+          "Black Electrophoresis",
+          "PM Synchronous",
+          "SF 1.2",
+          "Jul-31 Frozen ERP"
+        ]
+      },
+      "summary": {
+        "total_rows": 20,
+        "green_total": 17,
+        "green_keep": 17,
+        "green_replace": 0,
+        "yellow_total": 1,
+        "yellow_pct": 5.0,
+        "red_total": 2,
+        "red_k0": 1,
+        "red_kge1": 1
+      },
+      "rows": [
+        {
+          "row_uid": "ORD-2026-0803#1.1",
+          "line_no": "1.1",
+          "part_name_en": "Rotor Assembly",
+          "part_name_zh": "成品转子",
+          "spec": "PM-132S-15-36",
+          "material_en": "600/N35SH",
+          "material_zh": "600/N35SH",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": true,
+          "hard_status_en": "Hard Fields Updated",
+          "hard_status_zh": "硬字段已按新单更新",
+          "pool_size": 3,
+          "ref_code": "M02.674.132.5417",
+          "ref_note_en": "Sleeve DWG-210 / OEM-Host-C direct-shaft IF-C1",
+          "ref_note_zh": "轴套图 DWG-210/主机厂C直轴IF-C1",
+          "state": "red",
+          "sub_state": "missing_kge1",
+          "badge_en": "Red · Missing",
+          "badge_zh": "红灯·语义缺料",
+          "audit_axis": null,
+          "recommended_pick": null,
+          "recommended_code": null,
+          "recommended_note_en": "",
+          "suggest_pick": 1,
+          "suggest_code": "M02.674.132.4808",
+          "p_missing": 0.9859,
+          "pick_p_max": 0.0,
+          "sel_uncertainty": 1.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Order requires OEM-Host-C IF-C1-B shaft interface; all frozen candidates mismatch (recommend closest sleeve Dwg).",
+          "model_reason_zh": "订单明确要求「主机厂C直轴IF-C1-B面」，候选池均缺失该特征",
+          "source_tag": "Real Temporal Freeze (K>=1 Semantic OOV)",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.674.132.4808",
+              "is_ref": false,
+              "note_en": "Sleeve DWG-209 / OEM-Host-C IF-C5",
+              "note_zh": "轴套图 DWG-209/配主机厂CIF-C5",
+              "diff_tags": [
+                {
+                  "label": "OEM-Host-C",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 2,
+              "code": "M02.674.132.F214",
+              "is_ref": false,
+              "note_en": "Sleeve DWG-203 / OEM-V3 IF-V3A",
+              "note_zh": "轴套图 DWG-203/主机厂V3IF-V3A",
+              "diff_tags": []
+            },
+            {
+              "idx": 3,
+              "code": "M02.674.132.1372",
+              "is_ref": false,
+              "note_en": "Sleeve DWG-217 / OEM-V9 IF-V9A",
+              "note_zh": "轴套图 DWG-217/配主机厂V9IF-V9A",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.2",
+          "line_no": "1.2",
+          "part_name_en": "Sems Screw (3-Piece)",
+          "part_name_zh": "三组合螺钉",
+          "spec": "M10*30",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Black Oxide",
+          "style_zh": "发黑",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.02.17.A667",
+          "ref_note_en": "Grade 8.8 high-tensile",
+          "ref_note_zh": "8.8级",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.02.17.A667",
+          "recommended_note_en": "Grade 8.8 high-tensile",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Grade 8.8 matches reference remark.",
+          "model_reason_zh": "8.8级与原备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.02.17.A667",
+              "is_ref": true,
+              "note_en": "Grade 8.8 high-tensile",
+              "note_zh": "8.8级",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.3",
+          "line_no": "1.3",
+          "part_name_en": "Flat Washer",
+          "part_name_zh": "平垫圈",
+          "spec": "10",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Q235-A Zinc-Plated",
+          "style_zh": "Q235-A镀锌",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.04.02.C290",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.04.02.C290",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0001,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.04.02.C290",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.4",
+          "line_no": "1.4",
+          "part_name_en": "Spring Lock Washer",
+          "part_name_zh": "弹簧垫圈",
+          "spec": "10",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "65Mn Zinc-Plated",
+          "style_zh": "65MN镀锌",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.04.01.5421",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.04.01.5421",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.04.01.5421",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.5",
+          "line_no": "1.5",
+          "part_name_en": "Hex Socket Cap Screw",
+          "part_name_zh": "内六角圆柱头螺钉",
+          "spec": "M8*20",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Black Oxide",
+          "style_zh": "发黑处理",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.02.03.B961",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.02.03.B961",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.02.03.B961",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.6",
+          "line_no": "1.6",
+          "part_name_en": "Spring Lock Washer",
+          "part_name_zh": "弹簧垫圈",
+          "spec": "8",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "65Mn Zinc-Plated",
+          "style_zh": "65MN镀锌",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 2,
+          "ref_code": "M05.04.01.0162",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.04.01.0162",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 0.9859,
+          "sel_uncertainty": 0.0141,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "No salt-spray requirement specified; select standard component.",
+          "model_reason_zh": "订单无盐雾要求，选常规件",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.04.01.0162",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            },
+            {
+              "idx": 2,
+              "code": "M05.04.01.5871",
+              "is_ref": false,
+              "note_en": "72-120h salt-spray resistant (no red rust)",
+              "note_zh": "72-120小时盐雾试验无红锈",
+              "diff_tags": [
+                {
+                  "label": "72-120h Salt Spray",
+                  "kind": "neutral"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.7",
+          "line_no": "1.7",
+          "part_name_en": "Coupling Flange",
+          "part_name_zh": "连接盘",
+          "spec": "PM-132S",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 13,
+          "ref_code": "M02.062.9301",
+          "ref_note_en": "DWG-206, OEM-Host-C IF-C2/IF-C3 / Black Electrophoresis",
+          "ref_note_zh": "图号 DWG-206,配主机厂CIF-C2/IF-C3/黑色电泳",
+          "state": "yellow",
+          "sub_state": "audit_both",
+          "badge_en": "Yellow · Audit",
+          "badge_zh": "黄灯·人工复核",
+          "audit_axis": "Dual-Axis (OOD + Pick)",
+          "recommended_pick": 5,
+          "recommended_code": "M02.062.9301",
+          "recommended_note_en": "DWG-206, OEM-Host-C IF-C2/IF-C3 / Black Electrophoresis",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.133,
+          "pick_p_max": 0.8197,
+          "sel_uncertainty": 0.1803,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "DWG-206 for OEM-Host-C IF-C2 matches reference remark.",
+          "model_reason_zh": "图号 DWG-206配主机厂CIF-C2与原备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.062.0451",
+              "is_ref": false,
+              "note_en": "DWG-202, OEM-V4 direct-shaft / Black Electrophoresis",
+              "note_zh": "图号 DWG-202,配主机厂V4直轴/黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 2,
+              "code": "M02.062.3252",
+              "is_ref": false,
+              "note_en": "DWG-202B, OEM-V4 direct-shaft IF-V4A",
+              "note_zh": "图号 DWG-202B,配主机厂V4直轴IF-V4A",
+              "diff_tags": []
+            },
+            {
+              "idx": 3,
+              "code": "M02.062.3542",
+              "is_ref": false,
+              "note_en": "DWG-204, OEM-V5 direct-shaft / Semi-Gloss Grey Powder",
+              "note_zh": "图号 DWG-204,配主机厂V5直轴/塑粉半光灰",
+              "diff_tags": []
+            },
+            {
+              "idx": 4,
+              "code": "M02.062.4195",
+              "is_ref": false,
+              "note_en": "DWG-205, OEM-Host-C IF-C4 / Black Electrophoresis",
+              "note_zh": "图号 DWG-205,配主机厂CIF-C4/黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "match"
+                },
+                {
+                  "label": "OEM-Host-C",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 5,
+              "code": "M02.062.9301",
+              "is_ref": true,
+              "note_en": "DWG-206, OEM-Host-C IF-C2/IF-C3 / Black Electrophoresis",
+              "note_zh": "图号 DWG-206,配主机厂CIF-C2/IF-C3/黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "match"
+                },
+                {
+                  "label": "OEM-Host-C",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 6,
+              "code": "M02.062.D128",
+              "is_ref": false,
+              "note_en": "DWG-208, OEM-V8 IF-V8A / Black Electrophoresis",
+              "note_zh": "图号 DWG-208,配主机厂V8IF-V8A/黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 7,
+              "code": "M02.062.1761",
+              "is_ref": false,
+              "note_en": "DWG-201, OEM-V3 direct-shaft IF-V3A/V3B / Vendor-V10 Grey Powder",
+              "note_zh": "图号 DWG-201,配主机厂V3直轴,主机厂V3机头IF-V3A/V3B/塑粉厂商V10灰",
+              "diff_tags": []
+            },
+            {
+              "idx": 8,
+              "code": "M02.062.B275",
+              "is_ref": false,
+              "note_en": "DWG-213, OEM-V3 IF-V3B",
+              "note_zh": "图号 DWG-213,配主机厂V3IF-V3B",
+              "diff_tags": []
+            },
+            {
+              "idx": 9,
+              "code": "M02.062.D953",
+              "is_ref": false,
+              "note_en": "DWG-214, IF-V5A / Black Electrophoresis",
+              "note_zh": "图号 DWG-214,配IF-V5A,黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 10,
+              "code": "M02.062.E499",
+              "is_ref": false,
+              "note_en": "DWG-206, OEM-Host-C IF-C2/IF-C3 / Vendor-V6 Beige Powder",
+              "note_zh": "图号 DWG-206,配主机厂CIF-C2/IF-C3,塑粉厂商V6专用米色",
+              "diff_tags": [
+                {
+                  "label": "OEM-Host-C",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 11,
+              "code": "M02.062.B995",
+              "is_ref": false,
+              "note_en": "DWG-215, OEM-V4 IF-V4B / Black Electrophoresis",
+              "note_zh": "图号 DWG-215,配主机厂V4IF-V4B/黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 12,
+              "code": "M02.062.5470",
+              "is_ref": false,
+              "note_en": "DWG-207, Vendor-V7 IF-V7A / Vendor-V7 Grey Powder",
+              "note_zh": "图号 DWG-207,配厂商V7IF-V7A/塑粉厂商V7专用灰",
+              "diff_tags": []
+            },
+            {
+              "idx": 13,
+              "code": "M02.062.7499",
+              "is_ref": false,
+              "note_en": "DWG-216, OEM-V9 IF-V9A, through-hole flange / Black Electrophoresis",
+              "note_zh": "图号 DWG-216,配主机厂V9IF-V9A,法兰安装孔为通孔/黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "match"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.8",
+          "line_no": "1.8",
+          "part_name_en": "Motor Frame",
+          "part_name_zh": "机座",
+          "spec": "PM-132S-STD",
+          "material_en": "Aluminum",
+          "material_zh": "铝制",
+          "style_en": "B3 Top Terminal Box",
+          "style_zh": "B3顶出线",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 6,
+          "ref_code": "M02.034L.132.5901",
+          "ref_note_en": "Frame L=200 mm, fits core H<=80 / Black Electrophoresis",
+          "ref_note_zh": "机座总长200,适配铁芯高度≤80/黑色电泳",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 2,
+          "recommended_code": "M02.034L.132.5901",
+          "recommended_note_en": "Frame L=200 mm, fits core H<=80 / Black Electrophoresis",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0002,
+          "pick_p_max": 0.992,
+          "sel_uncertainty": 0.008,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Frame L=200 (core<=80) with Black Electrophoresis matches reference.",
+          "model_reason_zh": "总长200适配≤80黑色电泳一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.034L.132.B865",
+              "is_ref": false,
+              "note_en": "Frame L=200 mm / Semi-Gloss Grey Powder",
+              "note_zh": "机座总长200/塑粉半光灰",
+              "diff_tags": []
+            },
+            {
+              "idx": 2,
+              "code": "M02.034L.132.5901",
+              "is_ref": true,
+              "note_en": "Frame L=200 mm, fits core H<=80 / Black Electrophoresis",
+              "note_zh": "机座总长200,适配铁芯高度≤80/黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 3,
+              "code": "M02.034L.132.3361",
+              "is_ref": false,
+              "note_en": "Frame L=200 mm / Vendor-V10 Grey Powder",
+              "note_zh": "机座总长200/塑粉厂商V10灰",
+              "diff_tags": []
+            },
+            {
+              "idx": 4,
+              "code": "M02.034L.132.B459",
+              "is_ref": false,
+              "note_en": "Frame L=200 mm, fits core 80<H<=120 / Black Electrophoresis",
+              "note_zh": "机座总长200,80＜适配铁芯高度≤120/黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 5,
+              "code": "M02.034L.132.D942",
+              "is_ref": false,
+              "note_en": "Square profile, Black Electrophoresis",
+              "note_zh": "方形,黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 6,
+              "code": "M02.034L.132.E217",
+              "is_ref": false,
+              "note_en": "Frame L=200 mm / Vendor-V6 Beige Powder",
+              "note_zh": "机座总长200/塑粉厂商V6专用米色",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.9",
+          "line_no": "1.9",
+          "part_name_en": "Wound Stator Core",
+          "part_name_zh": "有绕组定子铁心",
+          "spec": "PM-132S-15-36",
+          "material_en": "600/Class-F Magnet Wire/Class-F Insulation",
+          "material_zh": "600/F级漆包线/F级绝缘纸",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": true,
+          "hard_status_en": "Hard Fields Updated",
+          "hard_status_zh": "硬字段已按新单更新",
+          "pool_size": 0,
+          "ref_code": "M02.680.132.03.7823",
+          "ref_note_en": "Lead extension 0.8 m beyond outlet",
+          "ref_note_zh": "伸出出线口线长0.8M",
+          "state": "red",
+          "sub_state": "missing_k0",
+          "badge_en": "Red · K=0 Block",
+          "badge_zh": "红灯·K=0硬拦截",
+          "audit_axis": null,
+          "recommended_pick": null,
+          "recommended_code": null,
+          "recommended_note_en": "",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 1.0,
+          "pick_p_max": 0.0,
+          "sel_uncertainty": 1.0,
+          "guard_badges": [
+            {
+              "code": "K0_EMPTY_POOL",
+              "label": "K=0 Hard Stop",
+              "desc": "Deterministic 10-field retrieval found 0 catalog matches.",
+              "kind": "alert"
+            }
+          ],
+          "model_reason_en": "Deterministic 10-field ERP retrieval returned K=0 candidates in the Jul-31 frozen catalog; hard-blocked with zero leakage to trigger new-part creation.",
+          "model_reason_zh": "按10项结构化硬字段在2026-07-31冻结库检索返回空池（K=0），程序100%确定性硬拦截并触发新料建码。",
+          "source_tag": "Real Temporal Freeze (K=0 Hard Stop)",
+          "candidates": [],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.10",
+          "line_no": "1.10",
+          "part_name_en": "Flexible Conduit",
+          "part_name_zh": "塑料软管",
+          "spec": "φ34.5",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.01.02.3639",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.01.02.3639",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.01.02.3639",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.11",
+          "line_no": "1.11",
+          "part_name_en": "Conduit Connector",
+          "part_name_zh": "塑料软管接头",
+          "spec": "φ34.5-M32*1.5",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "90° Elbow (No Nut)",
+          "style_zh": "直角90度弯头（不带螺母）",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.01.04.6561",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.01.04.6561",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.01.04.6561",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.12",
+          "line_no": "1.12",
+          "part_name_en": "Conduit Connector",
+          "part_name_zh": "塑料软管接头",
+          "spec": "φ34.5-M32*1.5",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M04.01.04.B774",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M04.01.04.B774",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M04.01.04.B774",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.13",
+          "line_no": "1.13",
+          "part_name_en": "Cable Lug / Terminal",
+          "part_name_zh": "接线头",
+          "spec": "2.5-5",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "OT",
+          "style_zh": "OT",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.10.01.0483",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.10.01.0483",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.10.01.0483",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.14",
+          "line_no": "1.14",
+          "part_name_en": "Cable Lug / Terminal",
+          "part_name_zh": "接线头",
+          "spec": "6-5",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Fork / UT",
+          "style_zh": "分叉,UT",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.10.03.2243",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.10.03.2243",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.10.03.2243",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.15",
+          "line_no": "1.15",
+          "part_name_en": "Lead Wire (Stranded)",
+          "part_name_zh": "引接线（多股线）",
+          "spec": "2.5",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M03.08.13.5250",
+          "ref_note_en": "Yellow-Green (grounding)",
+          "ref_note_zh": "黄绿色",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M03.08.13.5250",
+          "recommended_note_en": "Yellow-Green (grounding)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Yellow-green grounding wire matches reference remark.",
+          "model_reason_zh": "黄绿色与原备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M03.08.13.5250",
+              "is_ref": true,
+              "note_en": "Yellow-Green (grounding)",
+              "note_zh": "黄绿色",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.16",
+          "line_no": "1.16",
+          "part_name_en": "Set Screw",
+          "part_name_zh": "紧定螺钉",
+          "spec": "M8*10",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Black Oxide",
+          "style_zh": "发黑处理",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.02.04.2550",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.02.04.2550",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.02.04.2550",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.17",
+          "line_no": "1.17",
+          "part_name_en": "Fan Cover",
+          "part_name_zh": "风罩",
+          "spec": "PM-132S",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 7,
+          "ref_code": "M02.306Y.132.8613",
+          "ref_note_en": "DWG-212 / Black Electrophoresis",
+          "ref_note_zh": "图号 DWG-212/黑色电泳",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 2,
+          "recommended_code": "M02.306Y.132.8613",
+          "recommended_note_en": "DWG-212 / Black Electrophoresis",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 0.9972,
+          "sel_uncertainty": 0.0028,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "DWG-212 with Black Electrophoresis matches order coating.",
+          "model_reason_zh": "图号 DWG-212黑色电泳一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M02.306Y.132.4579",
+              "is_ref": false,
+              "note_en": "DWG-212 / Semi-Gloss Grey Powder",
+              "note_zh": "图号 DWG-212/塑粉半光灰",
+              "diff_tags": []
+            },
+            {
+              "idx": 2,
+              "code": "M02.306Y.132.8613",
+              "is_ref": true,
+              "note_en": "DWG-212 / Black Electrophoresis",
+              "note_zh": "图号 DWG-212/黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 3,
+              "code": "M02.306Y.132.3659",
+              "is_ref": false,
+              "note_en": "DWG-211 / Black Electrophoresis",
+              "note_zh": "图号 DWG-211/黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 4,
+              "code": "M02.306Y.132.1169",
+              "is_ref": false,
+              "note_en": "DWG-212 / Vendor-V10 Grey Powder",
+              "note_zh": "图号 DWG-212/塑粉厂商V10灰",
+              "diff_tags": []
+            },
+            {
+              "idx": 5,
+              "code": "M02.306Y.132.1303",
+              "is_ref": false,
+              "note_en": "DWG-218 / Black Electrophoresis",
+              "note_zh": "图号 DWG-218/黑色电泳",
+              "diff_tags": [
+                {
+                  "label": "Black Electrophoresis",
+                  "kind": "match"
+                }
+              ]
+            },
+            {
+              "idx": 6,
+              "code": "M02.306Y.132.B872",
+              "is_ref": false,
+              "note_en": "DWG-212 / Vendor-V6 Beige Powder",
+              "note_zh": "图号 DWG-212/塑粉厂商V6专用米色",
+              "diff_tags": []
+            },
+            {
+              "idx": 7,
+              "code": "M02.306Y.132.5276",
+              "is_ref": false,
+              "note_en": "DWG-212 / Vendor-V7 Grey Powder",
+              "note_zh": "图号 DWG-212/塑粉厂商V7专用灰",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.20",
+          "line_no": "1.20",
+          "part_name_en": "Machine Screw",
+          "part_name_zh": "螺钉",
+          "spec": "M5*8",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Pan Head",
+          "style_zh": "盘头",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.02.01.4306",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.02.01.4306",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "Unique hard-field candidate; remark consistent with order.",
+          "model_reason_zh": "唯一候选，备注一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.02.01.4306",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.21",
+          "line_no": "1.21",
+          "part_name_en": "Flat Washer",
+          "part_name_zh": "平垫圈",
+          "spec": "5",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Q235-A Zinc-Plated",
+          "style_zh": "Q235-A镀锌",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 2,
+          "ref_code": "M05.04.02.F807",
+          "ref_note_en": "(Standard / No Special Remark)",
+          "ref_note_zh": "（无）",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.04.02.F807",
+          "recommended_note_en": "(Standard / No Special Remark)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0003,
+          "pick_p_max": 0.9796,
+          "sel_uncertainty": 0.0204,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "No conflicting custom requirement; retain standard blank-remark part.",
+          "model_reason_zh": "沿用原备注空",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.04.02.F807",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Remark)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            },
+            {
+              "idx": 2,
+              "code": "M05.04.02.7532",
+              "is_ref": false,
+              "note_en": "72-120h salt-spray resistant (no red rust)",
+              "note_zh": "72-120小时盐雾试验无红锈",
+              "diff_tags": [
+                {
+                  "label": "72-120h Salt Spray",
+                  "kind": "neutral"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0803#1.23",
+          "line_no": "1.23",
+          "part_name_en": "Lifting Eyebolt",
+          "part_name_zh": "吊环螺钉",
+          "spec": "M8",
+          "material_en": "-",
+          "material_zh": "-",
+          "style_en": "Steel-25 Zinc-Plated",
+          "style_zh": "钢25镀锌",
+          "hard_changed": false,
+          "hard_status_en": "Aligned w/ Reference",
+          "hard_status_zh": "硬字段与原参考一致",
+          "pool_size": 1,
+          "ref_code": "M05.07.01.9346",
+          "ref_note_en": "72-120h salt-spray resistant (no red rust)",
+          "ref_note_zh": "72-120小时盐雾试验无红锈",
+          "state": "green",
+          "sub_state": "keep_original",
+          "badge_en": "Green · Keep",
+          "badge_zh": "绿灯·原码保留",
+          "audit_axis": null,
+          "recommended_pick": 1,
+          "recommended_code": "M05.07.01.9346",
+          "recommended_note_en": "72-120h salt-spray resistant (no red rust)",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_missing": 0.0,
+          "pick_p_max": 1.0,
+          "sel_uncertainty": 0.0,
+          "guard_badges": [
+            {
+              "code": "PASS",
+              "label": "ow_guard_v2 · Verified Clean",
+              "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
+              "kind": "ok"
+            }
+          ],
+          "model_reason_en": "72-120h salt-spray spec consistent with reference BOM.",
+          "model_reason_zh": "盐雾备注与原参考一致",
+          "source_tag": "August In-Library Test",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "M05.07.01.9346",
+              "is_ref": true,
+              "note_en": "72-120h salt-spray resistant (no red rust)",
+              "note_zh": "72-120小时盐雾试验无红锈",
+              "diff_tags": [
+                {
+                  "label": "72-120h Salt Spray",
+                  "kind": "neutral"
+                }
+              ]
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        }
+      ]
+    }
+  ]
+}

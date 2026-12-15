@@ -1,0 +1,7 @@
+{
+  "app_name": "BOMGuard",
+  "app_subtitle": "Open-World Industrial BOM Selection & OOV Interception Workbench",
+  "model_badge": "Local Qwen3.5-9B (SFT+GRPO) · Single-GPU · Avg 2.45s/order",
+  "engine_details": "Qwen3.5-9B Row SFT+GRPO (P2-FS) + ow_guard_v2 + Val 10% Dual-Axis Routing",
+  "port": 8088
+}
