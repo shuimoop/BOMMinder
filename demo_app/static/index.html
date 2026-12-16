@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BOMMinder · Open-World BOM Selection & OOV Interception</title>
+  <title>BOMMinder · Industrial BOM Selection & Missing-Part Detection</title>
   <style>
     :root {
       --bg: #f3f5f9;
@@ -922,7 +922,7 @@
       <div class="kpi-card active" data-filter="all" id="kpiAll">
         <div class="kpi-top">
           <span class="kpi-label">Total BOM Rows</span>
-          <span class="kpi-hint" id="kpiScenario">Walkthrough</span>
+          <span class="kpi-hint" id="kpiScenario">Case Study</span>
         </div>
         <div class="kpi-main">
           <span class="kpi-value" id="valTotal">0</span>
@@ -959,7 +959,7 @@
 
       <div class="kpi-card kpi-red" data-filter="red" id="kpiRed">
         <div class="kpi-top">
-          <span class="kpi-label">Missing / OOV Alert (Red)</span>
+          <span class="kpi-label">Missing Alert (Red)</span>
           <span class="kpi-hint" id="kpiRedHint">Zero-Leak Gate</span>
         </div>
         <div class="kpi-main">
@@ -1051,7 +1051,7 @@
 
             <div class="gauge-block">
               <div class="gauge-row">
-                <span class="gauge-name">Axis 1 · OOD Risk (<code style="font-family:var(--font-mono)">p_missing</code>)</span>
+                <span class="gauge-name">Axis 1 · Missing Risk (<code style="font-family:var(--font-mono)">p_missing</code>)</span>
                 <span class="gauge-val" id="gPmVal">0.0000</span>
               </div>
               <div class="gauge-track">
@@ -1193,7 +1193,7 @@
       state.config = await fetchJson("/api/config");
       $("appName").textContent = state.config.app_name || "BOMMinder";
       $("modelBadge").textContent = state.config.model_badge || "";
-      document.title = `${state.config.app_name} · Open-World BOM Workbench`;
+      document.title = `${state.config.app_name} · Industrial BOM Review Dashboard`;
 
       const th = state.config.thresholds;
       const tLowPct = Math.max(2, th.tau_low * 100);
@@ -1538,7 +1538,7 @@
       const canConfirmMissing = r.state === "red" || r.state === "yellow";
       footer.innerHTML = `
         <span style="font-size:11px; color:var(--text-muted);">
-          ${r.state === "yellow" ? "Approve or override candidate to clear audit queue." : r.state === "red" ? "Confirm OOV request to export on Sheet 2." : "Auto-verified by neuro-symbolic policy."}
+          ${r.state === "yellow" ? "Approve or override candidate to clear audit queue." : r.state === "red" ? "Confirm missing-part request to commit or export." : "Auto-verified by domain rule guardrail."}
         </span>
         <div style="display:flex; gap:6px;">
           ${canConfirmMissing ? `<button class="btn btn-sm btn-danger-outline" id="confirmMissBtn">${r.human_action === "confirm_missing" ? "New Part Confirmed ✓" : "Confirm New Part Request"}</button>` : ""}

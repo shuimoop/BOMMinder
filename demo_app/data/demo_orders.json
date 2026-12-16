@@ -1,7 +1,7 @@
 {
   "system_config": {
     "app_name": "BOMMinder",
-    "tagline_en": "Neuro-Symbolic Open-World BOM Part Selection & OOV Interception Workbench",
+    "tagline_en": "On-Premise Human-in-the-Loop BOM Part Selection & Missing-Part Detection",
     "tagline_zh": "神经符号开放世界电机 BOM 选料与缺料拦截工作台",
     "model_badge": "Local Qwen3.5-9B (SFT+GRPO) · Single-GPU · Avg 2.45s/order",
     "thresholds": {
@@ -14,11 +14,11 @@
   "orders": [
     {
       "order_id": "ORD-2026-0801",
-      "title_en": "Case 1 · All-in-One Walkthrough (YE4-112M-4-4)",
+      "title_en": "Case 1 · Semantic Missing & Audit (YE4-112M-4-4)",
       "title_zh": "案例 1 · 主力全状态走查单（YE4-112M-4-4）",
       "subtitle_en": "IE4 VFD Aluminum Motor · RAL7030 Powder Coating + 3PTC-150 + 72–120h Salt Spray",
       "subtitle_zh": "IE4 铝壳变频电机 · RAL7030 喷塑 + 3PTC-150 热保护 + 72–120h 盐雾防腐",
-      "scenario_badge": "All-in-One Walkthrough",
+      "scenario_badge": "All-in-One Case",
       "customer_en": "Customer-A (HVAC Systems)",
       "customer_zh": "客户A（暖通空调制造）",
       "latency_sec": 2.31,
@@ -87,7 +87,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -151,7 +151,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -215,7 +215,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -270,7 +270,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -408,7 +408,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -463,7 +463,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -518,7 +518,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -573,7 +573,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -633,14 +633,14 @@
           "guard_badges": [
             {
               "code": "PAINT_GAP",
-              "label": "ow_guard_v2 · PAINT_GAP",
+              "label": "Rule Guardrail · PAINT_GAP",
               "desc": "Order specifies powder coating with 0 compatible pool variants.",
               "kind": "alert"
             }
           ],
           "model_reason_en": "Order requires RAL7030 powder coating; candidate pool has zero compatible RAL7030 variants.",
           "model_reason_zh": "订单要求漆色「RAL7030喷塑」，候选池均无兼容漆色",
-          "source_tag": "Semantic OOV · Coating Gap (RAL7030)",
+          "source_tag": "Semantic Missing · Coating Gap (RAL7030)",
           "candidates": [
             {
               "idx": 1,
@@ -732,7 +732,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -775,7 +775,7 @@
           "sub_state": "audit_axis1",
           "badge_en": "Yellow · Audit",
           "badge_zh": "黄灯·人工复核",
-          "audit_axis": "OOD Risk (p_missing)",
+          "audit_axis": "Missing Risk (p_missing)",
           "recommended_pick": 1,
           "recommended_code": "M02.674.112.2460",
           "recommended_note_en": "Shaft DWG-101 / fits IE3-112 frame, FAN-90 fan",
@@ -787,7 +787,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -842,7 +842,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -949,7 +949,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1043,7 +1043,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1119,14 +1119,14 @@
           "guard_badges": [
             {
               "code": "PTC_GAP",
-              "label": "ow_guard_v2 · PTC_GAP",
+              "label": "Rule Guardrail · PTC_GAP",
               "desc": "Order specifies PTC/PTO protection; all pool kits are 6-post (no PTC).",
               "kind": "alert"
             }
           ],
           "model_reason_en": "Order explicitly requires 3PTC-150 thermal protection; all pool candidates lack PTC/8-post kit.",
           "model_reason_zh": "订单明确要求「PTC」，候选池均缺失该特征",
-          "source_tag": "Semantic OOV · Thermal Gap (3PTC-150)",
+          "source_tag": "Semantic Missing · Thermal Gap (3PTC-150)",
           "candidates": [
             {
               "idx": 1,
@@ -1179,7 +1179,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1239,7 +1239,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1339,7 +1339,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1407,7 +1407,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1467,14 +1467,14 @@
           "guard_badges": [
             {
               "code": "PT100_GAP",
-              "label": "ow_guard_v2 · PT100_GAP",
+              "label": "Rule Guardrail · PT100_GAP",
               "desc": "Order specifies PT100 RTD sensors; all candidate endshields lack PT100 port.",
               "kind": "alert"
             }
           ],
           "model_reason_en": "Order requires 5xPT100 RTD sensors; all candidate endshields lack PT100 machining port.",
           "model_reason_zh": "订单明确要求「绕组和轴承配5*PT100」，候选池均缺失PT100孔/配置",
-          "source_tag": "Semantic OOV · RTD Gap (5xPT100)",
+          "source_tag": "Semantic Missing · RTD Gap (5xPT100)",
           "candidates": [
             {
               "idx": 1,
@@ -1522,7 +1522,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1603,7 +1603,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1658,7 +1658,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1713,7 +1713,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1768,7 +1768,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1823,7 +1823,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1878,7 +1878,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1933,7 +1933,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -1988,7 +1988,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2056,7 +2056,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2111,7 +2111,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2166,7 +2166,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2221,7 +2221,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2276,7 +2276,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2331,7 +2331,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2386,7 +2386,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2441,7 +2441,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2496,7 +2496,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2551,7 +2551,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2606,7 +2606,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2661,7 +2661,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2716,7 +2716,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2771,7 +2771,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2826,7 +2826,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2881,7 +2881,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2924,7 +2924,7 @@
           "sub_state": "audit_axis1",
           "badge_en": "Yellow · Audit",
           "badge_zh": "黄灯·人工复核",
-          "audit_axis": "OOD Risk (p_missing)",
+          "audit_axis": "Missing Risk (p_missing)",
           "recommended_pick": 1,
           "recommended_code": "M04.064.4205",
           "recommended_note_en": "Steel bolts, M16 terminal studs",
@@ -2936,7 +2936,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -2991,7 +2991,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -3046,7 +3046,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -3101,7 +3101,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -3164,7 +3164,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -3219,7 +3219,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -3274,7 +3274,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -3300,11 +3300,11 @@
     },
     {
       "order_id": "ORD-2026-0803",
-      "title_en": "Case 3 · OOV New-Part Anti-Leakage (PM-132S-11-30)",
+      "title_en": "Case 3 · Frozen-Catalog Missing Stop (PM-132S-11-30)",
       "title_zh": "案例 3 · 真实 7-31 时间冻结库外新料防漏单（PM-132S-11-30）",
-      "subtitle_en": "PM Synchronous Motor · Real Jul-31 Frozen ERP (K=0 Hard Stop + K>=1 Semantic OOV)",
+      "subtitle_en": "PM Synchronous Motor · Real Jul-31 Frozen ERP (K=0 Hard Stop + K>=1 Missing)",
       "subtitle_zh": "永磁一体机 · 真实 7-31 冻结库（K=0 零误差硬拦截 + K≥1 语义缺料推荐参考码）",
-      "scenario_badge": "Real Temporal Freeze OOV",
+      "scenario_badge": "Frozen-Catalog Missing",
       "customer_en": "Customer-C (Compressor OEM)",
       "customer_zh": "客户C（永磁空压机主机厂）",
       "latency_sec": 2.36,
@@ -3373,14 +3373,14 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
           ],
           "model_reason_en": "Order requires OEM-Host-C IF-C1-B shaft interface; all frozen candidates mismatch (recommend closest sleeve Dwg).",
           "model_reason_zh": "订单明确要求「主机厂C直轴IF-C1-B面」，候选池均缺失该特征",
-          "source_tag": "Real Temporal Freeze (K>=1 Semantic OOV)",
+          "source_tag": "Real Frozen Catalog (K>=1 Semantic Missing)",
           "candidates": [
             {
               "idx": 1,
@@ -3449,7 +3449,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -3504,7 +3504,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -3559,7 +3559,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -3614,7 +3614,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -3669,7 +3669,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -3725,7 +3725,7 @@
           "sub_state": "audit_both",
           "badge_en": "Yellow · Audit",
           "badge_zh": "黄灯·人工复核",
-          "audit_axis": "Dual-Axis (OOD + Pick)",
+          "audit_axis": "Dual-Axis (Missing + Pick)",
           "recommended_pick": 5,
           "recommended_code": "M02.062.9301",
           "recommended_note_en": "DWG-206, OEM-Host-C IF-C2/IF-C3 / Black Electrophoresis",
@@ -3737,7 +3737,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -3936,7 +3936,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -4092,7 +4092,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -4147,7 +4147,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -4202,7 +4202,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -4257,7 +4257,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -4312,7 +4312,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -4367,7 +4367,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -4422,7 +4422,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -4477,7 +4477,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -4595,7 +4595,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -4650,7 +4650,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }
@@ -4718,7 +4718,7 @@
           "guard_badges": [
             {
               "code": "PASS",
-              "label": "ow_guard_v2 · Verified Clean",
+              "label": "Rule Guardrail · Verified Clean",
               "desc": "Passed forward gap checks and 4-rule reverse scope firewall with zero conflicts.",
               "kind": "ok"
             }

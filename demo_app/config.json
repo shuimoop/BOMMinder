@@ -1,7 +1,7 @@
 {
   "app_name": "BOMMinder",
-  "app_subtitle": "Open-World Industrial BOM Selection & OOV Interception Workbench",
+  "app_subtitle": "On-Premise Human-in-the-Loop BOM Selection & Missing-Part Detection",
   "model_badge": "Local Qwen3.5-9B (SFT+GRPO) · Single-GPU · Avg 2.45s/order",
-  "engine_details": "Qwen3.5-9B Row SFT+GRPO (P2-FS) + ow_guard_v2 + Val 10% Dual-Axis Routing",
+  "engine_details": "Qwen3.5-9B Row SFT+GRPO (Few-Shot) + Domain Rule Guardrail + 10% Dual-Axis Routing",
   "port": 8088
 }
