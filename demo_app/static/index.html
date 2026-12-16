@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BOMGuard · Open-World BOM Selection & OOV Interception</title>
+  <title>BOMMinder · Open-World BOM Selection & OOV Interception</title>
   <style>
     :root {
       --bg: #f3f5f9;
@@ -878,7 +878,7 @@
         </div>
         <div>
           <div class="brand-title">
-            <span id="appName">BOMGuard</span>
+            <span id="appName">BOMMinder</span>
             <span class="demo-tag">System Demo</span>
           </div>
         </div>
@@ -1191,7 +1191,7 @@
 
     async function init() {
       state.config = await fetchJson("/api/config");
-      $("appName").textContent = state.config.app_name || "BOMGuard";
+      $("appName").textContent = state.config.app_name || "BOMMinder";
       $("modelBadge").textContent = state.config.model_badge || "";
       document.title = `${state.config.app_name} · Open-World BOM Workbench`;
 

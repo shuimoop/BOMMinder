@@ -1,4 +1,4 @@
-"""Decoupled Dual-Axis Tri-State Router for BOMGuard.
+"""Decoupled Dual-Axis Tri-State Router for BOMMinder.
 
 Routes every BOM row into one of three workbench states using validation-frozen
 thresholds (calibrated on held-out July ow_val orders):
@@ -44,7 +44,7 @@ ROUTER_PRESETS: dict[str, RouterConfig] = {
 
 @dataclass(frozen=True)
 class RouteDecision:
-    """Tri-state routing outcome consumed by the BOMGuard audit workbench."""
+    """Tri-state routing outcome consumed by the BOMMinder audit workbench."""
 
     state: RouteState
     sub_state: str  # keep_original | active_replace | audit_axis1 | audit_axis2 | audit_both | missing_k0 | missing_kge1

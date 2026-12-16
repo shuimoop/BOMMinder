@@ -1,1 +1,1 @@
-"""BOMGuard interactive workbench package."""
+"""BOMMinder interactive workbench package."""

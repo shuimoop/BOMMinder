@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Standalone end-to-end health, zero-leakage, and API self-test for BOMGuard."""
+"""Standalone end-to-end health, zero-leakage, and API self-test for BOMMinder."""
 from __future__ import annotations
 
 import argparse
@@ -39,7 +39,7 @@ def wait_server(base_url: str, timeout: float = 15.0) -> None:
                 return
         except Exception:
             time.sleep(0.25)
-    raise RuntimeError(f"BOMGuard server at {base_url} did not start within timeout")
+    raise RuntimeError(f"BOMMinder server at {base_url} did not start within timeout")
 
 
 def verify_demo_data() -> None:
@@ -71,9 +71,9 @@ def verify_demo_data() -> None:
     print("[PASS] demo_orders.json clean: 0 stray CJK in English fields & 0 spacing glitches")
 
 
-def verify_bomguard_core() -> None:
+def verify_bomminder_core() -> None:
     sys.path.insert(0, str(ROOT))
-    from bomguard import (
+    from bomminder import (
         ROUTER_PRESETS,
         Candidate,
         RowInput,
@@ -128,15 +128,15 @@ def verify_bomguard_core() -> None:
         config=ROUTER_PRESETS["val_10pct"],
     )
     assert rd_yel.state == "yellow" and rd_yel.audit_axis == "axis2_pick"
-    print("[PASS] bomguard core modules (prompts, ow_guard_v2, dual-axis router) verified")
+    print("[PASS] bomminder core modules (prompts, ow_guard_v2, dual-axis router) verified")
 
 
 def verify_api(base_url: str) -> None:
     # 1. HTML + Config + 3 Orders
     c, html, _ = http_req(base_url, "GET", "/")
-    assert c == 200 and b"BOMGuard" in html
+    assert c == 200 and b"BOMMinder" in html
     c, cfg_b, _ = http_req(base_url, "GET", "/api/config")
-    assert c == 200 and json.loads(cfg_b)["app_name"] == "BOMGuard"
+    assert c == 200 and json.loads(cfg_b)["app_name"] == "BOMMinder"
     c, ords_b, _ = http_req(base_url, "GET", "/api/orders")
     ords = json.loads(ords_b)["orders"]
     assert c == 200 and len(ords) == 3
@@ -187,13 +187,13 @@ def verify_api(base_url: str) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="BOMGuard standalone self-test")
+    ap = argparse.ArgumentParser(description="BOMMinder standalone self-test")
     ap.add_argument("--base-url", default="", help="Test an already-running server (e.g. http://127.0.0.1:8089)")
     ap.add_argument("--port", type=int, default=8088, help="Port when auto-spawning uvicorn")
     args = ap.parse_args()
 
     verify_demo_data()
-    verify_bomguard_core()
+    verify_bomminder_core()
 
     if args.base_url:
         base_url = args.base_url.rstrip("/")

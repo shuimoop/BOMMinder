@@ -1,6 +1,6 @@
 {
   "system_config": {
-    "app_name": "BOMGuard",
+    "app_name": "BOMMinder",
     "tagline_en": "Neuro-Symbolic Open-World BOM Part Selection & OOV Interception Workbench",
     "tagline_zh": "神经符号开放世界电机 BOM 选料与缺料拦截工作台",
     "model_badge": "Local Qwen3.5-9B (SFT+GRPO) · Single-GPU · Avg 2.45s/order",

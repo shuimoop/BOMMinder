@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""BOMGuard — FastAPI backend for the COLING 2027 System Demo."""
+"""BOMMinder — FastAPI backend for the COLING 2027 System Demo."""
 from __future__ import annotations
 
 import copy
@@ -22,7 +22,7 @@ CONFIG_PATH = APP_DIR / "config.json"
 DATA_PATH = APP_DIR / "data" / "demo_orders.json"
 STATIC_DIR = APP_DIR / "static"
 
-app = FastAPI(title="BOMGuard Demo API", version="1.0.0")
+app = FastAPI(title="BOMMinder Demo API", version="1.0.0")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
@@ -318,7 +318,7 @@ async def upload_order(file: UploadFile = File(...)):
                 "nameplate_zh": "标准",
                 "coating_en": "Standard",
                 "coating_zh": "标准",
-                "tech_en": f"Uploaded via BOMGuard Excel intake ({filename}).",
+                "tech_en": f"Uploaded via BOMMinder Excel intake ({filename}).",
                 "tech_zh": f"通过工作台上传的 Excel 订单（{filename}）。",
                 "highlight_keywords": ["Excel Upload"],
             },
@@ -506,7 +506,7 @@ def export_order_xlsx(order_id: str):
     buf = io.BytesIO()
     wb.save(buf)
     buf.seek(0)
-    out_name = f"BOMGuard_{order_id}_Verified.xlsx"
+    out_name = f"BOMMinder_{order_id}_Verified.xlsx"
     return StreamingResponse(
         buf,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

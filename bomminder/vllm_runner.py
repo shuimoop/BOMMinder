@@ -1,12 +1,12 @@
-"""Single-GPU vLLM Automatic Prefix Caching batched row-level runner for BOMGuard.
+"""Single-GPU vLLM Automatic Prefix Caching batched row-level runner for BOMMinder.
 
 Reference deployment script demonstrating how an entire order's L1 BOM rows
 (20-50 rows) share the order-level KV-cache prefix and decode in one batch
 (~2.45s/order on a single 48 GB RTX A6000 with vLLM >= 0.28).
 
 Example:
-    python -m bomguard.vllm_runner \
-        --model-path /path/to/qwen3.5-9b-bomguard-merged \
+    python -m bomminder.vllm_runner \
+        --model-path /path/to/qwen3.5-9b-bomminder-merged \
         --orders-jsonl sample_orders.jsonl \
         --out-jsonl predictions.jsonl \
         --budget val_10pct
@@ -203,7 +203,7 @@ def run_batched_inference(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="BOMGuard single-GPU vLLM batched order runner")
+    ap = argparse.ArgumentParser(description="BOMMinder single-GPU vLLM batched order runner")
     ap.add_argument("--model-path", required=True, help="Local path or HuggingFace repo ID for fine-tuned Qwen3.5-9B")
     ap.add_argument("--orders-jsonl", required=True, help="Input orders JSONL file")
     ap.add_argument("--out-jsonl", required=True, help="Output predictions JSONL file")

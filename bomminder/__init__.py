@@ -1,4 +1,4 @@
-"""BOMGuard: On-Premise Neuro-Symbolic Engine for Open-World Industrial BOM Adaptation."""
+"""BOMMinder: On-Premise Neuro-Symbolic Engine for Open-World Industrial BOM Adaptation."""
 from .guardrail import GuardResult, GuardrailConfig, apply_ow_guard_v2
 from .prompts import (
     DEFAULT_PREFIX,
