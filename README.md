@@ -1,9 +1,9 @@
-# BOMMinder: Keep, Replace, or Create — On-Premise Human-in-the-Loop BOM Adaptation
+# BOMMinder: Keep, Replace, or Create? On-Premises Human-in-the-Loop BOM Adaptation
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-059669.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-334155.svg)](#quickstart)
 
-BOMMinder helps engineers adapt a motor's bill of materials (BOM) to a customer order. For each first-level part, an engineer can keep the reference code, replace it with another existing code, or request a new part. The public workbench runs locally with three anonymized orders. **No GPU, model weights or API key are needed to try the offline sandbox.**
+BOMMinder helps engineers decide whether to keep a motor part, replace it with another catalog item, or request a new one. An uncertain choice goes to review. If no candidate meets the order requirements, the engineer can open a new-part request. The system never issues a production part code. **Try all three anonymized orders offline without a GPU, model weights or an API key.**
 
 ## Quickstart
 
@@ -17,8 +17,8 @@ python -m uvicorn demo_app.app:app --host 127.0.0.1 --port 8088
 Open [the local workbench](http://127.0.0.1:8088/). Use **Offline Sandbox** and a **10% Audit Budget** for the walkthrough. The sandbox replays recorded predictions and runs the router locally. The displayed demo times (2.31, 2.36 and 2.68 seconds) are preset examples, not live measurements.
 
 1. **Select Order.** Choose Case 1 (`ORD-2026-0801`) and run the adaptation. Of 18 reference rows, 13 pass automatically (11 keep their codes and two change), three require review and two are flagged as missing. Of the three rows for review, two have uncertain predictions and Line 1.11 has no recorded prediction.
-2. **AI Review & Edit.** Use `Yellow Audit` to inspect the fan cover on Line 1.4. Candidates #2 and #5 match RAL7030, but only #5 also lists the reference four-hole mount. Scroll to #5 and click `Accept Pick`. Confirm #1 for the rotor on Line 1.12. Both checks retain the original codes. Review the wound stator core on Line 1.11 manually: its target was outside the evaluation catalog. The single listed part is the reference, not an AI pick. Check the winding and thermal protection before choosing a part or requesting a new one. `Red Missing` shows two simulated missing parts: we removed matching parts from the motor frame (Line 1.9) and terminal box hardware kit (Line 1.16) pools.
-3. **Final BOM & Commit.** Verify all 18 lines, including your decision on Line 1.11, before committing. `Commit to ERP Database` writes a **local SQLite receipt**, not a production ERP transaction. `View Commit History` lists recent receipts, including past sessions. A reset or server restart restores fresh decisions, not a previously committed BOM. Export the workbook to keep `Final_BOM`, `Override_Log` and `New_Part_Requests`.
+2. **AI Review & Edit.** Use `Yellow Audit` to inspect the fan cover on Line 1.4. Candidates #2 and #5 match RAL7030, but only #5 also lists the reference four-hole mount. Scroll to #5 and click `Accept Pick`. Confirm #1 for the rotor on Line 1.12. Both checks retain the original codes. Review the wound stator core on Line 1.11 manually: its target was outside the evaluation catalog. The single listed part is the reference, not an AI pick. Check the winding and thermal protection before choosing a part or requesting a new one. `Red Missing` initially shows two simulated missing parts: we removed matching parts from the motor frame (Line 1.9) and terminal box hardware kit (Line 1.16) pools.
+3. **Final BOM & Commit.** In the video, the engineer requests a new stator on unscored Line 1.11 and confirms both simulated alerts. The final BOM lists 13 retained codes, two replacements and three new-part requests. `Commit to ERP Database` writes a **local SQLite receipt**, not a production ERP transaction. `View Commit History` lists recent receipts, including past sessions. A reset or server restart restores fresh decisions, not a previously committed BOM. Export the workbook to keep `Final_BOM`, `Override_Log` and `New_Part_Requests`.
 
 ![Case 1: fan cover review](assets/ui_preview_case1.png)
 
@@ -39,7 +39,7 @@ Open [the local workbench](http://127.0.0.1:8088/). Use **Offline Sandbox** and 
 The dashboard shows 18 rows in Case 1, including the unscored stator on Line 1.11. The audit figures below it are for **145 benchmark orders**, not this one case. The rework-free rate assumes engineers correctly resolve the rows sent for review.
 
 - **Stage 1 — Candidate retrieval.** The factory system matches part names and structured attributes in an ERP master database with over 280,000 items. The public workbench reads supplied pools. The Empty-Pool Rule flags `K=0` without an LLM call.
-- **Stage 2 — On-premise prediction, rule checks and audit routing.** The model selects a numbered candidate (`SELECT`) or flags a missing part (`MISSING`) and suggests a reference. The Domain Rule Guardrail checks the decision. The Confidence-Based Audit Router assigns Green (Auto-Pass), Yellow (Human Audit) or Red (Missing Alert). The target budget is not a hard cap. The two presets in [router.py](bomminder/router.py) are calibrated for the reference model, not arbitrary endpoints.
+- **Stage 2 — On-premises prediction, rule checks and audit routing.** The model selects a numbered candidate (`SELECT`) or flags a missing part (`MISSING`) and suggests a reference. The Domain Rule Guardrail checks the decision. The Confidence-Based Audit Router assigns Green (Auto-Pass), Yellow (Human Audit) or Red (Missing Alert). The target budget is not a hard cap. The two presets in [router.py](bomminder/router.py) are calibrated for the reference model, not arbitrary endpoints.
 
 ## Inputs and live inference
 
@@ -67,11 +67,11 @@ The main comparison uses 145 August orders with target structured attributes sup
 | Qwen3.5-9B (SFT + GRPO) | 89.10% | 4 | 72.13% | 75.9% | 11.1% | 0.51% | 89.7% |
 
 - **Missing F1** balances precision and recall for missing parts. False alarms count existing parts incorrectly flagged as missing. **Select F1** measures active changes on rows with at least two candidates. **Order EM** counts orders with all existing-part decisions correct before review, allowing equivalent descriptions. Order EM excludes simulated missing parts.
-- **Audit** is the share of all rows routed to Yellow. **Auto error** is the error rate among automatically selected existing parts. **Rework-free** counts orders with no remaining automated error if engineers correctly resolve Yellow rows (130/145 for the local model).
-- **Paired comparisons** (2,000 order-level bootstrap resamples): the local model gains 6.06 percentage points in Missing F1 (p = 0.009) and 9.0 points in Order EM (p = 0.006). The 3.10-point Select F1 difference is not statistically significant (p = 0.307).
+- **Audit** is the share of rows sent for review: 412 of 3,698 for BOMMinder and 377 for DeepSeek. **Auto error** covers automatic selections of existing parts. **Rework-free** assumes every reviewed row is resolved correctly: 130 of 145 orders for BOMMinder versus 109 for DeepSeek.
+- **What changed?** Of 174 simulated missing parts, the local system detected 143 and DeepSeek detected 142. On 3,524 existing-part rows the systems raised four and 26 false alarms, respectively. For the same 9B model, adding the checks reduced false alarms from 19 to four. With 2,000 paired order-level bootstrap samples, the differences between systems in Missing F1 (p = 0.009) and Order EM (p = 0.006) were significant; Select F1 was not (p = 0.307).
 - **Historical ERP snapshots**: the few-shot supervised variant flagged or referred 336 of 358 genuinely new parts (93.9%). Of these, 264 had no candidates; 72 of the other 94 were flagged or referred.
-- **Enterprise evaluation**: on 957 orders (25,706 rows), filtering by stable reference attributes raised row accuracy from 92.42% to 92.49%. The guardrail reduced false alarms from 59 to 51 while lowering row accuracy to 92.31%. On 150 orders (3,784 rows) with the same filtered pools and no guardrails, the local 9B model and DeepSeek achieved 91.78% and 92.07% row accuracy with 13 and 30 false alarms. The reverse firewall alone brought DeepSeek to 92.10% with 30 false alarms.
-- In a **separate timing study**, the calibrated 9B row adapter with batching and prefix caching averaged 2.45 seconds per order on one RTX A6000, excluding model loading and human review. This is not the runtime of the offline demo or a timing of the main GRPO checkpoint.
+- **Enterprise evaluation**: on the same 150 orders (3,784 rows) without guardrails, the local 9B model and DeepSeek raised 13 and 30 false alarms, respectively, with row accuracies of 91.78% and 92.07%. On 957 orders, filtering candidates by stable reference attributes corrected 19 decisions without introducing errors. The guardrail then cut false alarms from 59 to 51 but reduced row accuracy and missing-part F1. Table 5 in the paper reports all configurations.
+- In a **separate timing study**, the calibrated 9B row adapter with batching and prefix caching averaged 2.45 seconds per order on one RTX A6000 versus 6.34 seconds for concurrent DeepSeek API calls, excluding model loading and human review. This is not the runtime of the offline demo or a timing of the main GRPO checkpoint.
 
 ## Privacy and license
 
@@ -86,7 +86,7 @@ Please cite the project repository until publication details are available:
 ```bibtex
 @misc{bomminder,
   author = {Gong, Jiawei and Wang, Ting and Zhang, Zhifan and Ao, Shuang and Cao, Bin and Fan, Jing},
-  title = {{BOMMinder}: Keep, Replace, or Create --- On-Premise Human-in-the-Loop {BOM} Adaptation},
+  title = {{BOMMinder}: Keep, Replace, or Create? On-Premises Human-in-the-Loop {BOM} Adaptation},
   url = {https://github.com/shuimoop/BOMMinder}
 }
 ```
