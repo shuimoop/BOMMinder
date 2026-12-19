@@ -1,4 +1,4 @@
-# BOMMinder: An On-Premise Human-in-the-Loop System for Industrial BOM Part Selection and Missing-Part Detection
+# BOMMinder: Keep, Replace, or Create — On-Premise Human-in-the-Loop BOM Adaptation
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-059669.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-334155.svg)](#quickstart)
@@ -86,7 +86,7 @@ Please cite the project repository until publication details are available:
 ```bibtex
 @misc{bomminder,
   author = {Gong, Jiawei and Wang, Ting and Zhang, Zhifan and Ao, Shuang and Cao, Bin and Fan, Jing},
-  title = {{BOMMinder}: An On-Premise Human-in-the-Loop System for Industrial {BOM} Part Selection and Missing-Part Detection},
+  title = {{BOMMinder}: Keep, Replace, or Create --- On-Premise Human-in-the-Loop {BOM} Adaptation},
   url = {https://github.com/shuimoop/BOMMinder}
 }
 ```
