@@ -736,9 +736,9 @@ def _run_live_inference(
         if flags:
             flag = flags[-1].removeprefix("FWD_VERIFIER_")
             guard_label = {
-                "FORWARD_COATING_GAP": "Domain Rule Guardrail · Forward Check (Coating Gap)",
-                "FORWARD_PTC_THERMAL_GAP": "Domain Rule Guardrail · Forward Check (Thermal Sensor Gap)",
-                "FORWARD_PT100_THERMAL_GAP": "Domain Rule Guardrail · Forward Check (Thermal Sensor Gap)",
+                "FORWARD_COATING_GAP": "Domain Rule Guardrail · Forward Check (Required Coating Missing)",
+                "FORWARD_PTC_THERMAL_GAP": "Domain Rule Guardrail · Forward Check (Required Sensor Missing)",
+                "FORWARD_PT100_THERMAL_GAP": "Domain Rule Guardrail · Forward Check (Required Sensor Missing)",
             }.get(flag, "Domain Rule Guardrail · Reverse Firewall" if flag.startswith("REV_FW_")
                   else "Domain Rule Guardrail · Missing-Part Threshold")
             r["guard_badges"] = [

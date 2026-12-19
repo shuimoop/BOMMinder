@@ -611,7 +611,7 @@
           "style_en": "B3 Top Terminal Box",
           "style_zh": "B3顶出线",
           "hard_changed": false,
-          "hard_status_en": "Simulated gap · Reference excluded",
+          "hard_status_en": "Simulated missing part · Reference excluded",
           "hard_status_zh": "模拟缺料 · 已从候选池移除参考件",
           "pool_size": 4,
           "ref_code": "ERP-112-MF-05",
@@ -632,8 +632,8 @@
           "sel_uncertainty": 1.0,
           "guard_badges": [
             {
-              "code": "Forward Check · Coating Gap",
-              "label": "Domain Rule Guardrail · Forward Check (Coating Gap)",
+              "code": "Forward Check · Required Coating Missing",
+              "label": "Domain Rule Guardrail · Forward Check (Required Coating Missing)",
               "desc": "Order specifies powder coating with 0 compatible pool variants.",
               "kind": "alert"
             }
@@ -1152,7 +1152,7 @@
           "style_en": "-",
           "style_zh": "-",
           "hard_changed": false,
-          "hard_status_en": "Simulated gap · Reference excluded",
+          "hard_status_en": "Simulated missing part · Reference excluded",
           "hard_status_zh": "模拟缺料 · 已从候选池移除参考件",
           "pool_size": 1,
           "ref_code": "ERP-112-TBH-01",
@@ -1173,8 +1173,8 @@
           "sel_uncertainty": 0.0,
           "guard_badges": [
             {
-              "code": "Forward Check · Thermal Sensor Gap",
-              "label": "Domain Rule Guardrail · Forward Check (Thermal Sensor Gap)",
+              "code": "Forward Check · Required Sensor Missing",
+              "label": "Domain Rule Guardrail · Forward Check (Required Sensor Missing)",
               "desc": "The order requires 3PTC-150 protection. The remaining kit does not specify this feature.",
               "kind": "alert"
             }
@@ -2949,7 +2949,7 @@
           "style_en": "B3 Drive-End",
           "style_zh": "B3前",
           "hard_changed": false,
-          "hard_status_en": "Simulated gap · PT100 option excluded",
+          "hard_status_en": "Simulated missing part · PT100 option excluded",
           "hard_status_zh": "模拟缺料 · 已移除含 PT100 的候选",
           "pool_size": 1,
           "ref_code": "ERP-355-ES-01",
@@ -2970,8 +2970,8 @@
           "sel_uncertainty": 0.0,
           "guard_badges": [
             {
-              "code": "Forward Check · Thermal Sensor Gap",
-              "label": "Domain Rule Guardrail · Forward Check (Thermal Sensor Gap)",
+              "code": "Forward Check · Required Sensor Missing",
+              "label": "Domain Rule Guardrail · Forward Check (Required Sensor Missing)",
               "desc": "Order specifies PT100 RTD sensors; all candidate endshields lack PT100 port.",
               "kind": "alert"
             }

@@ -16,14 +16,14 @@ python -m uvicorn demo_app.app:app --host 127.0.0.1 --port 8088
 
 Open [the local workbench](http://127.0.0.1:8088/). Use **Offline Sandbox** and a **10% Audit Budget** for the walkthrough. The sandbox replays recorded predictions and runs the router locally. The displayed demo times (2.31, 2.36 and 2.68 seconds) are preset examples, not live measurements.
 
-1. **Select Order.** Choose Case 1 (`ORD-2026-0801`) and run the adaptation. Of 18 reference rows, 13 pass automatically (11 keep their codes and two change), three require review and two are flagged as missing. The original walkthrough figures show the 17 rows with recorded predictions. Line 1.11 is also visible in the workbench and has no recorded scores.
-2. **AI Review & Edit.** Use `Yellow Audit` to inspect the fan cover on Line 1.4. Candidates #2 and #5 match RAL7030, but only #5 also lists the reference four-hole mount. Scroll to #5 and click `Accept Pick`. Confirm #1 for the rotor on Line 1.12. Both checks retain the original codes. Review the wound stator core on Line 1.11 manually: its target was outside the evaluation catalog. The single listed part is the reference, not an AI pick. Check the winding and thermal protection before choosing a part or requesting a new one. `Red Missing` shows two simulated gaps: we removed matching parts from the motor frame (Line 1.9) and terminal box hardware kit (Line 1.16) pools.
+1. **Select Order.** Choose Case 1 (`ORD-2026-0801`) and run the adaptation. Of 18 reference rows, 13 pass automatically (11 keep their codes and two change), three require review and two are flagged as missing. Of the three rows for review, two have uncertain predictions and Line 1.11 has no recorded prediction.
+2. **AI Review & Edit.** Use `Yellow Audit` to inspect the fan cover on Line 1.4. Candidates #2 and #5 match RAL7030, but only #5 also lists the reference four-hole mount. Scroll to #5 and click `Accept Pick`. Confirm #1 for the rotor on Line 1.12. Both checks retain the original codes. Review the wound stator core on Line 1.11 manually: its target was outside the evaluation catalog. The single listed part is the reference, not an AI pick. Check the winding and thermal protection before choosing a part or requesting a new one. `Red Missing` shows two simulated missing parts: we removed matching parts from the motor frame (Line 1.9) and terminal box hardware kit (Line 1.16) pools.
 3. **Final BOM & Commit.** Verify all 18 lines, including your decision on Line 1.11, before committing. `Commit to ERP Database` writes a **local SQLite receipt**, not a production ERP transaction. `View Commit History` lists recent receipts, including past sessions. A reset or server restart restores fresh decisions, not a previously committed BOM. Export the workbook to keep `Final_BOM`, `Override_Log` and `New_Part_Requests`.
 
 ![Case 1: fan cover review](assets/ui_preview_case1.png)
 
 - **Case 2** (`ORD-2026-0802`, 20 rows) uses a July 31 ERP master database snapshot. Line 1.1 has three incompatible rotor assemblies. Line 1.9 has no candidates and bypasses the model.
-- **Case 3** (`ORD-2026-0803`, 35 rows) illustrates PT100 options and a simulated gap on Line 1.5.
+- **Case 3** (`ORD-2026-0803`, 35 rows) requires five PT100 temperature sensors for the motor windings and bearings. On Line 1.5 the remaining endshield lacks the required sensor port, so the demo flags a missing part.
 - **Try an override:** choose `Pick / Replace`, `Search ERP Master DB`, a custom code or `Flag as Missing`. Use `Undo Override` to return to the baseline. Change the budget to 5% to see how the review queue changes.
 
 <details>
@@ -36,7 +36,7 @@ Open [the local workbench](http://127.0.0.1:8088/). Use **Offline Sandbox** and 
 
 ![BOMMinder architecture](assets/fig1_architecture.png)
 
-The dashboard illustrates Case 1. The audit figures below it are for **145 benchmark orders**, not this one case. The rework-free rate assumes engineers correctly resolve the rows sent for review.
+The dashboard shows 18 rows in Case 1, including the unscored stator on Line 1.11. The audit figures below it are for **145 benchmark orders**, not this one case. The rework-free rate assumes engineers correctly resolve the rows sent for review.
 
 - **Stage 1 — Candidate retrieval.** The factory system matches part names and structured attributes in an ERP master database with over 280,000 items. The public workbench reads supplied pools. The Empty-Pool Rule flags `K=0` without an LLM call.
 - **Stage 2 — On-premise prediction, rule checks and audit routing.** The model selects a numbered candidate (`SELECT`) or flags a missing part (`MISSING`) and suggests a reference. The Domain Rule Guardrail checks the decision. The Confidence-Based Audit Router assigns Green (Auto-Pass), Yellow (Human Audit) or Red (Missing Alert). The target budget is not a hard cap. The two presets in [router.py](bomminder/router.py) are calibrated for the reference model, not arbitrary endpoints.
@@ -59,18 +59,18 @@ The self-test uses a temporary database and a local mock endpoint. It checks rou
 
 ## Evaluation scope
 
-The main comparison uses 145 August orders with target structured attributes supplied: 3,524 existing-part rows and 174 simulated gaps. We calibrate cutoffs separately on 37 July orders. Both rows below use few-shot prompts and a 10% target review budget.
+The main comparison uses 145 August orders with target structured attributes supplied: 3,524 existing-part rows and 174 simulated missing parts. We calibrate cutoffs separately on 37 July orders. Both rows below use few-shot prompts and a 10% target review budget.
 
 | Model | Missing F1 | False alarms | Select F1 | Order EM | Audit | Auto error | Rework-free |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | DeepSeek-V4.1-Flash | 83.04% | 26 | 69.03% | 66.9% | 10.2% | 0.57% | 75.2% |
 | Qwen3.5-9B (SFT + GRPO) | 89.10% | 4 | 72.13% | 75.9% | 11.1% | 0.51% | 89.7% |
 
-- **Missing F1** balances precision and recall for missing parts. False alarms count existing parts incorrectly flagged as missing. **Select F1** measures active changes on rows with at least two candidates. **Order EM** counts orders with all existing-part decisions correct before review, allowing equivalent descriptions. Simulated gaps are evaluated separately for this metric.
+- **Missing F1** balances precision and recall for missing parts. False alarms count existing parts incorrectly flagged as missing. **Select F1** measures active changes on rows with at least two candidates. **Order EM** counts orders with all existing-part decisions correct before review, allowing equivalent descriptions. Order EM excludes simulated missing parts.
 - **Audit** is the share of all rows routed to Yellow. **Auto error** is the error rate among automatically selected existing parts. **Rework-free** counts orders with no remaining automated error if engineers correctly resolve Yellow rows (130/145 for the local model).
 - **Paired comparisons** (2,000 order-level bootstrap resamples): the local model gains 6.06 percentage points in Missing F1 (p = 0.009) and 9.0 points in Order EM (p = 0.006). The 3.10-point Select F1 difference is not statistically significant (p = 0.307).
 - **Historical ERP snapshots**: the few-shot supervised variant flagged or referred 336 of 358 genuinely new parts (93.9%). Of these, 264 had no candidates; 72 of the other 94 were flagged or referred.
-- **Enterprise evaluation**: across 957 orders (25,706 rows), the attribute-inheritance variant matched the target on 92.49% of rows before guardrails. This retrospective evaluation reused predictions for unchanged pools and ran the remaining batches on four RTX A6000 GPUs.
+- **Enterprise evaluation**: on 957 orders (25,706 rows), filtering by stable reference attributes raised row accuracy from 92.42% to 92.49%. The guardrail reduced false alarms from 59 to 51 while lowering row accuracy to 92.31%. On 150 orders (3,784 rows) with the same filtered pools and no guardrails, the local 9B model and DeepSeek achieved 91.78% and 92.07% row accuracy with 13 and 30 false alarms. The reverse firewall alone brought DeepSeek to 92.10% with 30 false alarms.
 - In a **separate timing study**, the calibrated 9B row adapter with batching and prefix caching averaged 2.45 seconds per order on one RTX A6000, excluding model loading and human review. This is not the runtime of the offline demo or a timing of the main GRPO checkpoint.
 
 ## Privacy and license
