@@ -11,14 +11,14 @@ DEFAULT_PREFIX = '{"action": "'
 SYSTEM_PROMPT_P2 = (
     "You are an industrial electric-motor BOM adaptation specialist. "
     "Given [Order Specs], [Reference Part], and a deduplicated [Candidate Pool] "
-    "aligned on 10 structured hard fields, perform a strict two-step decision:\n"
+    "aligned on structured hard fields, perform a strict two-step decision:\n"
     "1) Existence Verification (OOV Check): Output action=\"MISSING\" ONLY when an "
-    "explicit, part-relevant clause in [Order Specs] conflicts with ALL candidates "
+    "explicit, part-relevant requirement in [Order Specs] conflicts with ALL candidates "
     "in [Candidate Pool]. Always provide the closest engineering reference as "
     "suggest_pick (1..K).\n"
     "2) Candidate Selection: Otherwise output action=\"SELECT\" and pick 1..K. "
     "If [Order Specs] introduces no conflicting requirement for this part, inherit "
-    "the reference remark. Ignore clauses targeting other components.\n"
+    "the reference description. Ignore requirements targeting other components.\n"
     "Return valid JSON only matching one of:\n"
     '  {"action": "SELECT", "pick": <1..K>, "suggest_pick": null, "reason": "<=30 chars"}\n'
     '  {"action": "MISSING", "pick": null, "suggest_pick": <1..K>, "reason": "<=30 chars"}'
@@ -31,7 +31,7 @@ class Candidate:
 
     idx: int
     code: str
-    remark: str
+    description: str
     is_ref: bool = False
 
 
@@ -43,7 +43,7 @@ class RowInput:
     motor_model: str
     part_name: str
     ref_code: str
-    ref_remark: str
+    ref_description: str
     candidates: Sequence[Candidate]
     hard_changed: bool = False
 
@@ -54,7 +54,7 @@ class Exemplar:
 
     order_specs: str
     part_name: str
-    ref_remark: str
+    ref_description: str
     pool_summary: str
     output_json: str
 
@@ -63,8 +63,8 @@ def _format_pool(candidates: Sequence[Candidate]) -> str:
     lines = []
     for c in candidates:
         marker = " [REF]" if c.is_ref else ""
-        remark = c.remark.strip() or "(Standard / No Special Remark)"
-        lines.append(f"  #{c.idx} | {c.code}{marker} | {remark}")
+        description = c.description.strip() or "(Standard / No Special Description)"
+        lines.append(f"  #{c.idx} | {c.code}{marker} | {description}")
     return "\n".join(lines)
 
 
@@ -85,7 +85,7 @@ def build_p2_messages(
         for i, ex in enumerate(exemplars, start=1):
             ex_lines.append(
                 f"Example {i} | Part: {ex.part_name} | Specs: {ex.order_specs} | "
-                f"Ref: {ex.ref_remark} | Pool: {ex.pool_summary}\n"
+                f"Ref: {ex.ref_description} | Pool: {ex.pool_summary}\n"
                 f"Output: {ex.output_json}"
             )
         sections.append("\n".join(ex_lines))
@@ -100,7 +100,7 @@ def build_p2_messages(
         "[Reference Part]\n"
         f"Part Name: {row.part_name}\n"
         f"Ref Code: {row.ref_code} ({hard_tag})\n"
-        f"Ref Remark: {row.ref_remark or '(Standard / No Special Remark)'}"
+        f"Ref Description: {row.ref_description or '(Standard / No Special Description)'}"
     )
     sections.append(f"[Candidate Pool (K={len(row.candidates)})]\n{_format_pool(row.candidates)}")
     sections.append("[Output JSON]")

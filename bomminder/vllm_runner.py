@@ -103,7 +103,7 @@ def run_batched_inference(
                 Candidate(
                     idx=i + 1,
                     code=str(c["code"]),
-                    remark=str(c.get("remark", "")),
+                    description=str(c.get("description", "")),
                     is_ref=bool(c.get("is_ref", False)),
                 )
                 for i, c in enumerate(r.get("candidates", []))
@@ -113,7 +113,7 @@ def run_batched_inference(
                 motor_model=str(order.get("motor_model", "")),
                 part_name=str(r.get("part_name", "")),
                 ref_code=str(r.get("ref_code", "")),
-                ref_remark=str(r.get("ref_remark", "")),
+                ref_description=str(r.get("ref_description", "")),
                 candidates=cands,
                 hard_changed=bool(r.get("hard_changed", False)),
             )
@@ -135,14 +135,14 @@ def run_batched_inference(
         row_decisions: list[dict[str, Any]] = []
         for idx, row_in in enumerate(row_objs):
             if not row_in.candidates:
-                rd = route_row(pool_size=0, guarded_action="MISSING", p_missing=1.0, p_pick=0.0, config=router_cfg)
+                rd = route_row(pool_size=0, guarded_action="MISSING", p_miss=1.0, p_pick=0.0, config=router_cfg)
                 row_decisions.append(
                     {
                         "line_no": order_rows[idx].get("line_no", f"1.{idx+1}"),
                         "action": "MISSING",
                         "state": rd.state,
                         "sub_state": rd.sub_state,
-                        "p_missing": 1.0,
+                        "p_miss": 1.0,
                         "p_pick": 0.0,
                         "flags": ["K0_HARD_STOP"],
                     }
@@ -160,7 +160,7 @@ def run_batched_inference(
                 raw_action=parsed["action"],
                 raw_pick=parsed["pick"],
                 raw_suggest_pick=parsed["suggest_pick"],
-                p_missing=p_miss,
+                p_miss=p_miss,
                 config=guard_cfg,
             )
             is_ref = bool(
@@ -170,7 +170,7 @@ def run_batched_inference(
             rd = route_row(
                 pool_size=len(row_in.candidates),
                 guarded_action=guarded.action,
-                p_missing=guarded.p_missing,
+                p_miss=guarded.p_miss,
                 p_pick=p_pick,
                 is_ref_pick=is_ref,
                 config=router_cfg,
@@ -184,7 +184,7 @@ def run_batched_inference(
                     "state": rd.state,
                     "sub_state": rd.sub_state,
                     "audit_axis": rd.audit_axis,
-                    "p_missing": round(rd.p_missing, 4),
+                    "p_miss": round(rd.p_miss, 4),
                     "p_pick": round(rd.p_pick, 4),
                     "flags": guarded.flags,
                     "reason": parsed["reason"],

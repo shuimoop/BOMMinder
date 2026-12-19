@@ -1,50 +1,230 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Standalone end-to-end health, zero-leakage, and API self-test for BOMMinder."""
+"""End-to-end self-test for pure-local honest dual-mode BOMMinder Workbench."""
 from __future__ import annotations
 
 import argparse
 import io
 import json
+import os
 import re
+import socket
+import sqlite3
 import subprocess
 import sys
+import tempfile
+import threading
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
+from contextlib import closing
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
+BASE_URL = ""
+CHROME_PATHS = [
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+]
+
+# Sensitive patterns: internal LAN IPs, local private machine paths, raw un-anonymized K3 codes, API keys
+_SENSITIVE_TOKENS = ["materials" + "_reallib", "dbo." + "documents", "Moba" + "SSH", "10." + "100.0.5"]
+SENSITIVE_PATTERNS = [
+    (r"(?<![0-9.])(10\.100\.\d+\.\d+|10\.12\.\d+\.\d+)(?![0-9.])", "internal LAN IP"),
+    (r"(?<![0-9.])192\.168\.\d+\.\d+(?![0-9.])", "private 192.168 IP"),
+    (r"(?<![0-9.])172\.(1[6-9]|2\d|3[01])\.\d+\.\d+(?![0-9.])", "private 172.16-31 IP"),
+    (r"D:[\\/]Desktop|C:[\\/]Users[\\/]admin", "local personal path"),
+    (r"(?<![A-Za-z0-9.])(01|02|05)\.\d{2,3}\.\d{2,4}", "raw un-anonymized K3 code"),
+    (r"sk-[A-Za-z0-9]{16,}", "hardcoded API key"),
+    (r"|".join(_SENSITIVE_TOKENS), "internal dataset or tunnel reference"),
+]
 
 
-def http_req(
-    base_url: str,
-    method: str,
-    path: str,
-    body: bytes | None = None,
-    headers: dict[str, str] | None = None,
-):
-    req = urllib.request.Request(base_url + path, data=body, method=method, headers=headers or {})
-    with urllib.request.urlopen(req, timeout=10) as resp:
+def http_req(method: str, path: str, body: bytes | None = None, headers: dict | None = None):
+    req = urllib.request.Request(BASE_URL + path, data=body, method=method, headers=headers or {})
+    with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.status, resp.read(), dict(resp.headers)
 
 
-def wait_server(base_url: str, timeout: float = 15.0) -> None:
+def post_json(path: str, payload: dict):
+    return http_req(
+        "POST",
+        path,
+        body=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+    )
+
+
+def upload_multipart(path: str, filename: str, raw: bytes):
+    boundary = "----BOMMinderSelfTestBoundary"
+    ctype = (
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        if filename.endswith(".xlsx")
+        else "application/json"
+    )
+    body = (
+        f"--{boundary}\r\n"
+        f'Content-Disposition: form-data; name="file"; filename="{filename}"\r\n'
+        f"Content-Type: {ctype}\r\n\r\n"
+    ).encode("utf-8") + raw + f"\r\n--{boundary}--\r\n".encode("utf-8")
+    return http_req(
+        "POST",
+        path,
+        body=body,
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+    )
+
+
+def wait_server(timeout: float = 15.0):
     t0 = time.time()
     while time.time() - t0 < timeout:
         try:
-            code, _, _ = http_req(base_url, "GET", "/api/config")
+            code, _, _ = http_req("GET", "/api/config")
             if code == 200:
                 return
         except Exception:
-            time.sleep(0.25)
-    raise RuntimeError(f"BOMMinder server at {base_url} did not start within timeout")
+            threading.Event().wait(0.25)
+    raise RuntimeError("BOMMinder server did not start within timeout")
 
 
-def verify_demo_data() -> None:
-    data_path = ROOT / "demo_app" / "data" / "demo_orders.json"
-    data = json.loads(data_path.read_text(encoding="utf-8"))
+def start_server(db_path: Path):
+    global BASE_URL
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+    BASE_URL = f"http://127.0.0.1:{port}"
+    env = {k: v for k, v in os.environ.items() if not k.startswith("BOMMINDER_LLM_")}
+    env["BOMMINDER_DEMO_DB"] = str(db_path)
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "demo_app.app:app", "--host", "127.0.0.1", "--port", str(port)],
+        env=env,
+        cwd=str(ROOT),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    wait_server()
+    return proc
+
+
+def stop_server(proc):
+    proc.terminate()
+    try:
+        proc.wait(timeout=5)
+    except Exception:
+        proc.kill()
+
+
+class _MockLLMHandler(BaseHTTPRequestHandler):
+    calls: list[dict] = []
+
+    def log_message(self, format, *args):  # noqa: A002
+        return
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", "0"))
+        body = json.loads(self.rfile.read(length).decode("utf-8"))
+        _MockLLMHandler.calls.append({"path": self.path, "model": body.get("model"), "messages": body.get("messages")})
+        resp = {
+            "choices": [
+                {
+                    "message": {
+                        "role": "assistant",
+                        "content": '{"action": "SELECT", "pick": 1, "suggest_pick": null, "reason": "mock llm select"}',
+                    },
+                    "logprobs": {
+                        "content": [
+                            {
+                                "token": "SELECT",
+                                "logprob": -0.05,
+                                "top_logprobs": [
+                                    {"token": "SELECT", "logprob": -0.05},
+                                    {"token": "MISSING", "logprob": -5.0},
+                                ],
+                            },
+                            {
+                                "token": '", "pick": "',
+                                "logprob": -0.01,
+                                "top_logprobs": [{"token": '", "pick": "', "logprob": -0.01}],
+                            },
+                            {
+                                "token": "1",
+                                "logprob": -0.02,
+                                "top_logprobs": [{"token": "1", "logprob": -0.02}],
+                            },
+                        ]
+                    },
+                }
+            ]
+        }
+        if body.get("model") == "mock-text-only":
+            resp["choices"][0].pop("logprobs")
+        raw = json.dumps(resp).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+
+def run_sensitive_sleep_scan() -> tuple[int, int]:
+    app_src = (ROOT / "demo_app/app.py").read_text(encoding="utf-8")
+    html_src = (ROOT / "demo_app/static/index.html").read_text(encoding="utf-8")
+    test_src = (ROOT / "demo_app/self_test.py").read_text(encoding="utf-8")
+    assert "sleep(" not in app_src, "Fabricated sleep() found in demo_app/app.py"
+    assert "setTimeout" not in html_src, "setTimeout found in demo_app/static/index.html"
+    assert "setInterval" not in html_src, "setInterval found in demo_app/static/index.html"
+    assert "wait(" not in html_src, "wait() pacing helper found in demo_app/static/index.html"
+    assert re.search(r"\btime\.sleep\b|\basyncio\.sleep\b", test_src) is None, "sleep() call found in self_test.py"
+
+    # Sensitive scan across text files + sample upload workbook cell contents
+    text_files = [
+        ROOT / "demo_app/app.py",
+        ROOT / "demo_app/config.json",
+        ROOT / "demo_app/static/index.html",
+        ROOT / "demo_app/data/demo_orders.json",
+        ROOT / "demo_app/self_test.py",
+    ]
+    leaks: list[str] = []
+    for fp in text_files:
+        txt = fp.read_text(encoding="utf-8")
+        for pat, label in SENSITIVE_PATTERNS:
+            for m in re.finditer(pat, txt, flags=re.IGNORECASE):
+                leaks.append(f"{fp.name}: {label} -> {m.group(0)!r}")
+    # Also scan sample xlsx cell contents (excluding our own self_test patterns)
+    for fname in ["sample_case1_YE4_112M_4_4.xlsx", "sample_case2_132S_4P_snapshot.xlsx"]:
+        sp = ROOT / "demo_app/sample_uploads" / fname
+        assert sp.is_file(), f"Missing sample upload file: {sp}"
+        wb = load_workbook(sp, data_only=True)
+        assert wb.sheetnames == ["Order_Specs", "Ref_BOM"], wb.sheetnames
+        for ws in wb.worksheets:
+            for row in ws.iter_rows(values_only=True):
+                for cell in row:
+                    if cell is None:
+                        continue
+                    s = str(cell)
+                    # Allow anonymized codes beginning with ERP-; scan others for raw K3 or leaks; scan others for raw K3 or leaks
+                    for pat, label in SENSITIVE_PATTERNS[:5]:
+                        for m in re.finditer(pat, s, flags=re.IGNORECASE):
+                            leaks.append(f"{fname}: {label} -> {m.group(0)!r}")
+    assert not leaks, f"Sensitive leak scan failed: {leaks[:5]}"
+    return len(leaks), 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="BOMMinder honest dual-mode self-test")
+    parser.add_argument("--shot-dir", type=str, default="", help="Optional directory to save 2880x1920 preview PNGs")
+    args = parser.parse_args()
+
+    # 1. Static honesty + sensitive scan
+    n_leaks, _ = run_sensitive_sleep_scan()
+    print("[PASS] Zero-sleep honesty + sensitive word/IP/raw-K3/key scan passed (0 leaks, 0 fake timers)")
+
+    # 2. Verify zero stray Chinese in non-_zh fields and zero missing spaces in style_en
+    data = json.loads((ROOT / "demo_app/data/demo_orders.json").read_text(encoding="utf-8"))
     stray, bad_sp = [], []
 
     def _walk(obj, p=""):
@@ -55,8 +235,7 @@ def verify_demo_data() -> None:
                 if isinstance(v, str) and re.search(r"[\u4e00-\u9fff]", v):
                     stray.append((p + "." + k, v))
                 elif k == "style_en" and isinstance(v, str) and re.search(
-                    r"[A-Za-z0-9](Top|Shaft|Drive-End|Non-Drive-End)|(Drive-End|Non-Drive-End)[0-9]",
-                    v,
+                    r"[A-Za-z0-9](Top|Shaft|Drive-End|Non-Drive-End)|(Drive-End|Non-Drive-End)[0-9]", v
                 ):
                     bad_sp.append((p + "." + k, v))
                 else:
@@ -66,158 +245,305 @@ def verify_demo_data() -> None:
                 _walk(v, f"{p}[{i}]")
 
     _walk(data)
-    assert not stray, f"Stray CJK in English/neutral fields: {stray[:5]}"
+    assert not stray, f"Stray Chinese in non-_zh fields: {stray[:5]}"
     assert not bad_sp, f"Missing spaces in style_en: {bad_sp[:5]}"
-    print("[PASS] demo_orders.json clean: 0 stray CJK in English fields & 0 spacing glitches")
+    print("[PASS] 0 stray Chinese in all English/neutral fields & 0 missing spaces in style_en")
+
+    with tempfile.TemporaryDirectory(prefix="bomminder-test-") as tmp:
+        return run_server_checks(args, data, Path(tmp) / "erp_commits.db")
 
 
-def verify_bomminder_core() -> None:
-    sys.path.insert(0, str(ROOT))
-    from bomminder import (
-        ROUTER_PRESETS,
-        Candidate,
-        RowInput,
-        apply_ow_guard_v2,
-        build_p2_messages,
-        compute_action_posterior,
-        parse_decision_json,
-        route_row,
-    )
-
-    cands = [
-        Candidate(1, "M02.034.112.A001", "RAL7031 Powder Coating", is_ref=True),
-        Candidate(2, "M02.034.112.A002", "RAL9006 Powder Coating", is_ref=False),
-    ]
-    row = RowInput(
-        order_specs="RAL7030 Powder Coating; 3PTC-150; IP55",
-        motor_model="YE4-112M-4-4",
-        part_name="Motor Frame",
-        ref_code="M02.034.112.A001",
-        ref_remark="RAL7031 Powder Coating",
-        candidates=cands,
-    )
-    msgs = build_p2_messages(row)
-    assert len(msgs) == 2 and "[Candidate Pool (K=2)]" in msgs[1]["content"]
-
-    parsed = parse_decision_json('{"action": "SELECT", "pick": 1, "suggest_pick": null, "reason": "keep ref"}', 2)
-    assert parsed["action"] == "SELECT" and parsed["pick"] == 1
-
-    p_miss, p_pick, u_sel = compute_action_posterior({"MISS": -0.05, "SELECT": -4.0}, pick_token_logprob=-0.02)
-    assert p_miss > 0.95 and p_pick > 0.95 and u_sel < 0.05
-
-    guarded = apply_ow_guard_v2(
-        part_name=row.part_name,
-        order_specs=row.order_specs,
-        candidates=cands,
-        raw_action="SELECT",
-        raw_pick=1,
-        raw_suggest_pick=None,
-        p_missing=0.10,
-    )
-    assert guarded.action == "MISSING" and any("PAINT_GAP" in f for f in guarded.flags)
-
-    rd_red = route_row(pool_size=2, guarded_action=guarded.action, p_missing=guarded.p_missing, p_pick=0.95)
-    assert rd_red.state == "red" and rd_red.sub_state == "missing_kge1"
-    rd_k0 = route_row(pool_size=0, guarded_action="MISSING", p_missing=1.0, p_pick=0.0)
-    assert rd_k0.state == "red" and rd_k0.sub_state == "missing_k0"
-    rd_yel = route_row(
-        pool_size=4,
-        guarded_action="SELECT",
-        p_missing=0.002,
-        p_pick=0.80,
-        config=ROUTER_PRESETS["val_10pct"],
-    )
-    assert rd_yel.state == "yellow" and rd_yel.audit_axis == "axis2_pick"
-    print("[PASS] bomminder core modules (prompts, ow_guard_v2, dual-axis router) verified")
-
-
-def verify_api(base_url: str) -> None:
-    # 1. HTML + Config + 3 Orders
-    c, html, _ = http_req(base_url, "GET", "/")
-    assert c == 200 and b"BOMMinder" in html
-    c, cfg_b, _ = http_req(base_url, "GET", "/api/config")
-    assert c == 200 and json.loads(cfg_b)["app_name"] == "BOMMinder"
-    c, ords_b, _ = http_req(base_url, "GET", "/api/orders")
-    ords = json.loads(ords_b)["orders"]
-    assert c == 200 and len(ords) == 3
-    for o in ords:
-        c2, ob, _ = http_req(base_url, "GET", f"/api/orders/{o['order_id']}")
-        assert c2 == 200 and len(json.loads(ob)["rows"]) == o["summary"]["total_rows"]
-    print("[PASS] Index, /api/config, and all 3 preset orders loaded (200 OK)")
-
-    # 2. Human Override (Yellow 1.4 -> Verified Green) & Confirm Missing (Red 1.16)
-    payload = json.dumps({"action": "accept_pick", "pick_idx": 5}).encode("utf-8")
-    c, rb, _ = http_req(
-        base_url,
-        "POST",
-        "/api/orders/ORD-2026-0801/rows/1.4/override",
-        body=payload,
-        headers={"Content-Type": "application/json"},
-    )
-    rj = json.loads(rb)
-    assert c == 200 and rj["row"]["state"] == "green" and rj["row"]["human_verified"] is True
-    assert rj["summary"]["yellow_total"] == 1 and rj["summary"]["green_total"] == 14
-
-    payload2 = json.dumps({"action": "confirm_missing"}).encode("utf-8")
-    c, rb2, _ = http_req(
-        base_url,
-        "POST",
-        "/api/orders/ORD-2026-0801/rows/1.16/override",
-        body=payload2,
-        headers={"Content-Type": "application/json"},
-    )
-    rj2 = json.loads(rb2)
-    assert c == 200 and rj2["row"]["human_action"] == "confirm_missing"
-    assert rj2["summary"]["confirmed_new_parts"] == 1
-    print("[PASS] Human override (Yellow -> Green) & Confirm New Part verified (200 OK)")
-
-    # 3. 3-Sheet Excel Export (.xlsx)
-    c, xlsx_bytes, _ = http_req(base_url, "GET", "/api/orders/ORD-2026-0801/export")
-    assert c == 200 and len(xlsx_bytes) > 5000
-    wb = load_workbook(io.BytesIO(xlsx_bytes))
-    assert wb.sheetnames == ["Verified_BOM", "New_Part_Requests", "Order_Metadata"], wb.sheetnames
-    assert wb["Verified_BOM"].max_row == 18
-    assert wb["New_Part_Requests"].max_row == 3
-    print(f"[PASS] 3-sheet Excel export verified: {len(xlsx_bytes):,} bytes, sheets={wb.sheetnames}")
-
-    # 4. Reset Order
-    c, rsb, _ = http_req(base_url, "POST", "/api/orders/ORD-2026-0801/reset")
-    assert c == 200 and json.loads(rsb)["order"]["summary"]["yellow_total"] == 2
-    print("[PASS] Reset order restored initial tri-state counts (200 OK)")
-
-
-def main() -> int:
-    ap = argparse.ArgumentParser(description="BOMMinder standalone self-test")
-    ap.add_argument("--base-url", default="", help="Test an already-running server (e.g. http://127.0.0.1:8089)")
-    ap.add_argument("--port", type=int, default=8088, help="Port when auto-spawning uvicorn")
-    args = ap.parse_args()
-
-    verify_demo_data()
-    verify_bomminder_core()
-
-    if args.base_url:
-        base_url = args.base_url.rstrip("/")
-        wait_server(base_url)
-        verify_api(base_url)
-        return 0
-
-    base_url = f"http://127.0.0.1:{args.port}"
-    proc = subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", "demo_app.app:app", "--host", "127.0.0.1", "--port", str(args.port)],
-        cwd=str(ROOT),
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
+def run_server_checks(args, data, db_path: Path) -> int:
+    proc = start_server(db_path)
     try:
-        wait_server(base_url)
-        verify_api(base_url)
+        # 3. Verify HTML + Config + 3 Orders + sample downloads
+        c, html, _ = http_req("GET", "/")
+        for marker in [
+            b"1</span> Select Order",
+            b"2</span> AI Review &amp; Edit",
+            b"3</span> Final BOM &amp; Commit",
+            b"Offline Sandbox \xc2\xb7 Recorded Predictions",
+            b"Demo time: 2.31s",
+            b"Live Endpoint (vLLM / OpenAI API)",
+            b"Run BOMMinder Adaptation",
+            b"Proceed to Final BOM",
+            b"Commit to ERP Database",
+            b"Apply Replacement",
+            b"/api/sample_uploads/sample_case1_YE4_112M_4_4.xlsx",
+        ]:
+            assert c == 200 and marker in html, f"Missing marker in HTML: {marker!r}"
+        c, cfg_b, _ = http_req("GET", "/api/config")
+        cfg = json.loads(cfg_b)
+        assert c == 200 and cfg["app_name"] == "BOMMinder"
+        assert cfg["storage"]["erp_commits_db"] == "demo_app/data/erp_commits.db"
+        assert abs(cfg["budget_thresholds"]["10pct"]["tau_low"] - 0.0097) < 1e-6
+        assert abs(cfg["budget_thresholds"]["5pct"]["tau_low"] - 0.1645) < 1e-6
+        c, ords_b, _ = http_req("GET", "/api/orders")
+        ords = json.loads(ords_b)["orders"]
+        assert c == 200 and len(ords) == 3
+
+        for fname in ["sample_case1_YE4_112M_4_4.xlsx", "sample_case2_132S_4P_snapshot.xlsx"]:
+            c, fbytes, _ = http_req("GET", f"/api/sample_uploads/{fname}")
+            assert c == 200 and len(fbytes) > 3000, fname
+        print("[PASS] 3-step Dual-Mode HTML, /api/config, 3 preset orders, and sample .xlsx downloads verified (200 OK)")
+
+        # 4. Headless Chrome 3-page render verification at 2880x1920
+        browser = next((p for p in CHROME_PATHS if os.path.exists(p)), None)
+        if browser:
+            shot_dir = Path(args.shot_dir) if args.shot_dir else Path(tempfile.gettempdir()) / "bomminder_selftest"
+            shot_dir.mkdir(parents=True, exist_ok=True)
+            for fname, url_path in [
+                ("ui_step1_select.png", "/"),
+                ("ui_step2_review_case1.png", "/?step=2&order=ORD-2026-0801&line=1.4"),
+                ("ui_step2_review_case2.png", "/?step=2&order=ORD-2026-0802&line=1.1"),
+                ("ui_step3_final.png", "/?step=3&order=ORD-2026-0801"),
+            ]:
+                out_png = shot_dir / fname
+                cmd = [
+                    browser,
+                    "--headless=new",
+                    "--disable-gpu",
+                    "--hide-scrollbars",
+                    # Keep a 2880 x 1920 capture while fitting all 20 rows of Case 2.
+                    "--window-size=1536,1024" if fname == "ui_step2_review_case2.png" else "--window-size=1440,960",
+                    "--force-device-scale-factor=1.875" if fname == "ui_step2_review_case2.png" else "--force-device-scale-factor=2",
+                    "--virtual-time-budget=4000",
+                    f"--screenshot={out_png}",
+                    f"{BASE_URL}{url_path}",
+                ]
+                res = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+                assert res.returncode == 0 and out_png.exists() and out_png.stat().st_size > 20_000, (
+                    f"Screenshot failed ({out_png.name}): rc={res.returncode} stderr={res.stderr[:300]}"
+                )
+            print(f"[PASS] Headless Chrome 3-page renders verified in {shot_dir}")
+        else:
+            print("[WARN] No headless Chrome/Edge binary found; skipped render check")
+
+        # 5. Sandbox Mode: instant (<1s, zero fake sleep) + real route_row() 10% vs 5% re-routing
+        t0 = time.perf_counter()
+        c, r10, _ = post_json("/api/orders/ORD-2026-0801/run", {"mode": "sandbox", "audit_budget": "10pct"})
+        wall_10 = time.perf_counter() - t0
+        j10 = json.loads(r10)
+        assert c == 200 and j10["mode"] == "sandbox" and wall_10 < 1.0, f"Sandbox took {wall_10:.2f}s"
+        assert j10["route_engine"] == "bomminder.router.route_row"
+        assert abs(float(j10["recorded_latency_sec"]) - 2.31) < 0.05
+        assert j10["order"]["summary"]["green_total"] == 13
+        assert j10["order"]["summary"]["green_keep"] == 11 and j10["order"]["summary"]["green_replace"] == 2
+        assert j10["order"]["summary"]["yellow_total"] == 2
+        assert j10["order"]["summary"]["red_total"] == 2
+
+        t1 = time.perf_counter()
+        c, r5, _ = post_json("/api/orders/ORD-2026-0801/run", {"mode": "sandbox", "audit_budget": "5pct"})
+        wall_5 = time.perf_counter() - t1
+        j5 = json.loads(r5)
+        assert c == 200 and wall_5 < 1.0
+        assert j5["order"]["summary"]["green_total"] == 14
+        assert j5["order"]["summary"]["yellow_total"] == 1
+        line_112 = next(r for r in j5["order"]["rows"] if r["line_no"] == "1.12")
+        assert line_112["state"] == "green"
+        c, r10b, _ = post_json("/api/orders/ORD-2026-0801/run", {"mode": "sandbox", "audit_budget": "10pct"})
+        assert c == 200 and json.loads(r10b)["order"]["summary"]["yellow_total"] == 2
+        print(
+            f"[PASS] Sandbox run instant ({wall_10*1000:.1f}ms / {wall_5*1000:.1f}ms) & real route_row() 10%->5% re-routing verified (Yellow 2->1)"
+        )
+
+        # Verification and material changes are independent.
+        case1 = "/api/orders/ORD-2026-0801"
+        for line, idx in [("1.4", 5), ("1.12", 1)]:
+            _, rb, _ = post_json(f"{case1}/rows/{line}/override", {"action": "accept_pick", "pick_idx": idx})
+            verified = json.loads(rb)
+            assert verified["row"]["badge_en"] == "Verified · Keep"
+        s = verified["summary"]
+        assert (s["green_keep"], s["green_replace"], s["green_verified"]) == (11, 2, 2)
+        assert (s["kept_unchanged"], s["ai_replaced"], s["manual_replaced"], s["red_total"]) == (13, 2, 0, 2)
+        _, raw, _ = http_req("GET", f"{case1}/export")
+        approved = load_workbook(io.BytesIO(raw))
+        manifest = approved["Final_BOM"]
+        assert "Demo time: 2.31s" in manifest["B4"].value
+        assert "Kept=13 | AI Replace=2 | Manual Replace=0" in manifest["B5"].value
+        assert [r[6:8] for r in manifest.values if r[0] in ("1.4", "1.12")] == [("Keep", "VERIFIED (accept_pick)")] * 2
+        assert approved["Override_Log"].max_row == 3 and approved["New_Part_Requests"].max_row == 3
+        _, rb, _ = post_json(f"{case1}/rows/1.4/override", {"action": "override_pick", "pick_idx": 5})
+        assert json.loads(rb)["summary"]["manual_replaced"] == 0
+        http_req("POST", f"{case1}/reset")
+
+        # 6. Real .xlsx upload via /api/upload_order: Order_Specs + Ref_BOM parsing (Case 1 & Case 2 K=0)
+        sample1 = (ROOT / "demo_app/sample_uploads/sample_case1_YE4_112M_4_4.xlsx").read_bytes()
+        c, up1b, _ = upload_multipart("/api/upload_order", "sample_case1_YE4_112M_4_4.xlsx", sample1)
+        up1 = json.loads(up1b)
+        assert c == 200 and "YE4-112M-4-4" in up1["order"]["order_info"]["motor_model"]
+        assert "3PTC-150" in up1["order"]["order_info"]["tech_en"]
+        assert "RAL7030" in up1["order"]["order_info"]["highlight_keywords"]
+        assert "RoHS" in up1["order"]["order_info"]["highlight_keywords"]
+        assert "IE4 / IC411" in up1["order"]["order_info"]["highlight_keywords"]
+        assert len(up1["order"]["rows"]) == 17
+        assert all(r["state"] == "yellow" and r["sub_state"] == "sandbox_unscored" for r in up1["order"]["rows"])
+        assert up1["order"]["recorded_a6000_latency_sec"] is None
+        assert all(r["p_miss"] is None and r["p_pick"] is None for r in up1["order"]["rows"])
+
+        sample2 = (ROOT / "demo_app/sample_uploads/sample_case2_132S_4P_snapshot.xlsx").read_bytes()
+        c, up2b, _ = upload_multipart("/api/upload_order", "sample_case2_132S_4P_snapshot.xlsx", sample2)
+        up2 = json.loads(up2b)
+        assert c == 200 and len(up2["order"]["rows"]) == 20
+        k0_rows = [r for r in up2["order"]["rows"] if r["state"] == "red" and r["sub_state"] == "missing_k0"]
+        assert len(k0_rows) == 1 and k0_rows[0]["line_no"] == "1.9", k0_rows
+
+        # Also test .json upload via /api/upload_order
+        json_order = json.loads(json.dumps(data["orders"][0]))
+        json_order["order_id"] = "ORD-JSON-UPL-TEST"
+        c, upjb, _ = upload_multipart("/api/upload_order", "sample_order.json", json.dumps(json_order).encode("utf-8"))
+        upj = json.loads(upjb)
+        assert c == 200 and upj["order_id"] == "ORD-JSON-UPL-TEST" and len(upj["order"]["rows"]) == 17
+        print("[PASS] Real /api/upload_order verified: Order_Specs + Ref_BOM parsed (17 rows), Stage 1 K=0 (Line 1.9), JSON upload (200 OK)")
+
+        # 7. Test Page 2 ERP master database search + three-tier manual replacement + undo
+        for kw in ["RAL7030", "Endshield", "Fan Cover", "Rotor", "ERP-"]:
+            c, sb, _ = http_req("GET", f"/api/erp/search?q={urllib.parse.quote(kw)}")
+            sj = json.loads(sb)
+            assert c == 200 and sj["total"] >= 1 and len(sj["items"]) >= 1
+
+        c, rb, _ = post_json(
+            "/api/orders/ORD-2026-0801/rows/1.4/override",
+            {"action": "override_pick", "pick_idx": 2, "source": "pool", "reason": "Selected Rev-B RAL7030 fan cover"},
+        )
+        rj = json.loads(rb)
+        assert c == 200 and rj["row"]["state"] == "green" and rj["row"]["badge_en"] == "Verified · Manual Replace"
+
+        c, rb2, _ = post_json(
+            "/api/orders/ORD-2026-0801/rows/1.9/override",
+            {
+                "action": "replace_erp",
+                "source": "erp_search",
+                "part_code": "ERP-112-MF-06",
+                "reason": "Cross-pool RAL7030 frame from ERP master database",
+            },
+        )
+        rj2 = json.loads(rb2)
+        assert c == 200 and rj2["row"]["recommended_code"] == "ERP-112-MF-06"
+
+        c, rbf, _ = post_json(
+            "/api/orders/ORD-2026-0801/rows/1.3/override",
+            {"action": "flag_missing", "reason": "Requires VFD-compatible fan"},
+        )
+        rjf = json.loads(rbf)
+        assert c == 200 and rjf["row"]["state"] == "red" and rjf["row"]["badge_en"] == "Red · Missing (Manual)"
+
+        c, rbc, _ = post_json("/api/orders/ORD-2026-0801/rows/1.16/override", {"action": "confirm_missing"})
+        assert c == 200 and json.loads(rbc)["row"]["human_action"] == "confirm_missing"
+        print("[PASS] ERP search & three-tier manual replacement (pool / ERP search / flag missing) verified (200 OK)")
+
+        # 8. Test Commit to ERP -> real SQLite persistence (demo_app/data/erp_commits.db) + 3-sheet Excel export
+        c, cmb, _ = post_json("/api/commit", {"order_id": "ORD-2026-0801", "operator": "Lead Engineer"})
+        cm = json.loads(cmb)
+        assert c == 200 and cm["receipt_id"].startswith("ERP-COMMIT-")
+        assert cm.get("persisted_db") == "demo_app/data/erp_commits.db"
+        assert db_path.is_file() and db_path.stat().st_size > 0, f"SQLite DB missing: {db_path}"
+        with closing(sqlite3.connect(str(db_path))) as conn:
+            row = conn.execute(
+                "SELECT receipt_id, order_id, overrides_count, new_parts_count FROM commits WHERE receipt_id = ?",
+                (cm["receipt_id"],),
+            ).fetchone()
+        assert row and row[0] == cm["receipt_id"] and row[1] == "ORD-2026-0801", row
+        assert row[2] == 3 and row[3] == 2, row
+
+        c, hist_b, _ = http_req("GET", "/api/commits")
+        hist = json.loads(hist_b)
+        assert c == 200 and hist["commits"][0]["receipt_id"] == cm["receipt_id"]
+        assert hist["db_path"] == "demo_app/data/erp_commits.db"
+
+        c, xlsx_bytes, _ = http_req("GET", "/api/orders/ORD-2026-0801/export")
+        assert c == 200 and len(xlsx_bytes) > 5000
+        wb = load_workbook(io.BytesIO(xlsx_bytes))
+        assert wb.sheetnames == ["Final_BOM", "Override_Log", "New_Part_Requests"], wb.sheetnames
+        assert wb["Final_BOM"].max_row == 7 + 1 + 1 + 17, wb["Final_BOM"].max_row
+        assert wb["Override_Log"].max_row == 4
+        hdr_final = {c.value for c in wb["Final_BOM"][9]}
+        hdr_override = {c.value for c in wb["Override_Log"][1]}
+        hdr_newpart = {c.value for c in wb["New_Part_Requests"][1]}
+        required_headers = {"ERP Code", "Description", "Decision", "p_miss", "p_pick", "Model Reason"}
+        assert required_headers <= hdr_final, hdr_final
+        assert required_headers <= hdr_override, hdr_override
+        assert required_headers <= hdr_newpart, hdr_newpart
+        log_sources = {wb["Override_Log"].cell(row=r, column=8).value for r in range(2, 5)}
+        assert {"pool", "erp_search", "flag_missing"} == log_sources, log_sources
+        assert wb["New_Part_Requests"].max_row == 3
+        print(f"[PASS] Commit to ERP ({cm['receipt_id']}) persisted to SQLite ({db_path.stat().st_size} bytes) & 3-sheet Excel export verified")
+
+        # 9. Restart server to verify SQLite persistence survives restart/refresh
+        stop_server(proc)
+        proc = start_server(db_path)
+        c, hist_b2, _ = http_req("GET", "/api/commits")
+        hist2 = json.loads(hist_b2)
+        assert c == 200 and any(h["receipt_id"] == cm["receipt_id"] for h in hist2["commits"])
+        c, ord_after, _ = http_req("GET", "/api/orders/ORD-2026-0801")
+        assert c == 200 and json.loads(ord_after).get("commit_receipt", {}).get("receipt_id") == cm["receipt_id"]
+        print("[PASS] SQLite commit receipt & history survived server restart (persistent across refresh, 200 OK)")
+
+        # 10. Test Row Undo Override & full reset
+        c, rbu, _ = post_json("/api/orders/ORD-2026-0801/rows/1.3/override", {"action": "reset"})
+        assert c == 200 and json.loads(rbu)["row"]["state"] == "green"
+        c, rsb, _ = http_req("POST", "/api/orders/ORD-2026-0801/reset")
+        assert c == 200 and json.loads(rsb)["order"]["summary"]["yellow_total"] == 2
+        print("[PASS] Row Undo Override and Order Reset verified (200 OK)")
+
+        # 11. Live Mode endpoint validation (missing/invalid URL or model -> HTTP 400)
+        for bad_payload in [
+            {"mode": "live", "audit_budget": "10pct", "llm_base_url": "", "llm_model": "mock"},
+            {"mode": "live", "audit_budget": "10pct", "llm_base_url": "ftp://127.0.0.1/v1", "llm_model": "mock"},
+            {"mode": "live", "audit_budget": "10pct", "llm_base_url": "http://127.0.0.1:8001/v1", "llm_model": ""},
+        ]:
+            try:
+                post_json("/api/orders/ORD-2026-0801/run", bad_payload)
+                raise AssertionError(f"Expected HTTP 400 for invalid live payload {bad_payload}")
+            except urllib.error.HTTPError as herr:
+                assert herr.code == 400, herr.code
+        print("[PASS] Live Mode endpoint parameter validation verified (HTTP 400 on missing/invalid URL or model)")
+
+        # 12. Live Mode end-to-end against local mock OpenAI-compatible /v1/chat/completions
+        mock_srv = ThreadingHTTPServer(("127.0.0.1", 0), _MockLLMHandler)
+        mock_port = mock_srv.server_address[1]
+        t_mock = threading.Thread(target=mock_srv.serve_forever, daemon=True)
+        t_mock.start()
+        try:
+            try:
+                post_json(f"{case1}/run", {"mode": "live", "llm_base_url": f"http://127.0.0.1:{mock_port}/v1", "llm_model": "mock-text-only"})
+                raise AssertionError("Expected HTTP 502 for missing logprobs")
+            except urllib.error.HTTPError as err:
+                assert err.code == 502 and b"logprobs" in err.read()
+            _MockLLMHandler.calls.clear()
+            c, rlive, _ = post_json(
+                "/api/orders/ORD-2026-0801/run",
+                {
+                    "mode": "live",
+                    "audit_budget": "10pct",
+                    "llm_base_url": f"http://127.0.0.1:{mock_port}/v1",
+                    "llm_model": "mock-qwen-3.5-9b",
+                },
+            )
+            jlive = json.loads(rlive)
+            assert c == 200 and jlive["mode"] == "live", jlive
+            assert jlive["rows_llm_called"] == 17, jlive["rows_llm_called"]
+            assert jlive["rows_k0"] == 0
+            assert jlive["elapsed_sec"] > 0
+            assert len(_MockLLMHandler.calls) == 17
+            assert _MockLLMHandler.calls[0]["path"].endswith("/chat/completions")
+            assert _MockLLMHandler.calls[0]["model"] == "mock-qwen-3.5-9b"
+            assert jlive["order"]["run_mode"] == "live"
+            assert jlive["order"]["recorded_a6000_latency_sec"] is None
+            assert jlive["order"]["live_model"] == "mock-qwen-3.5-9b"
+            assert jlive["order"]["summary"]["total_rows"] == 17
+            assert all(r["p_pick"] == 0.9802 for r in jlive["order"]["rows"])
+            print(
+                f"[PASS] Live Mode real LLM pipeline verified against local mock endpoint: "
+                f"17/17 rows called, measured elapsed={jlive['elapsed_sec']:.3f}s (200 OK)"
+            )
+        finally:
+            mock_srv.shutdown()
+            mock_srv.server_close()
+
         return 0
     finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=5)
-        except Exception:
-            proc.kill()
+        stop_server(proc)
 
 
 if __name__ == "__main__":

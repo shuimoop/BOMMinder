@@ -8,5 +8,7 @@ env/
 .DS_Store
 Thumbs.db
 *.xlsx
+!demo_app/sample_uploads/*.xlsx
+demo_app/data/*.db
 *.log
 *.tmp

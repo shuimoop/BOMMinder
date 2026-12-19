@@ -1,4 +1,4 @@
-"""BOMMinder: On-Premise Neuro-Symbolic Engine for Open-World Industrial BOM Adaptation."""
+"""BOMMinder: On-premise industrial BOM part selection and missing-part detection."""
 from .guardrail import GuardResult, GuardrailConfig, apply_ow_guard_v2
 from .prompts import (
     DEFAULT_PREFIX,

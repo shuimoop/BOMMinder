@@ -1,4 +1,4 @@
-"""Decoupled Dual-Axis Tri-State Router for BOMMinder.
+"""Decoupled Confidence-Based Audit Tri-State Router for BOMMinder.
 
 Routes every BOM row into one of three workbench states using validation-frozen
 thresholds (calibrated on held-out July ow_val orders):
@@ -17,7 +17,7 @@ RouteState = Literal["green", "yellow", "red"]
 
 @dataclass(frozen=True)
 class RouterConfig:
-    """Validation-frozen dual-axis routing thresholds."""
+    """Validation-frozen confidence-based audit routing thresholds."""
 
     name: str
     tau_miss: float
@@ -49,7 +49,7 @@ class RouteDecision:
     state: RouteState
     sub_state: str  # keep_original | active_replace | audit_axis1 | audit_axis2 | audit_both | missing_k0 | missing_kge1
     audit_axis: str | None  # None | "axis1_ood" | "axis2_pick" | "both"
-    p_missing: float
+    p_miss: float
     p_pick: float
     u_sel: float
 
@@ -58,13 +58,13 @@ def route_row(
     *,
     pool_size: int,
     guarded_action: str,
-    p_missing: float,
+    p_miss: float,
     p_pick: float,
     is_ref_pick: bool = True,
     config: RouterConfig = ROUTER_PRESETS["val_10pct"],
 ) -> RouteDecision:
     """Assign a BOM row to Green (Auto-Pass), Yellow (Human Audit), or Red (Missing/OOV)."""
-    p_miss = min(1.0, max(0.0, float(p_missing)))
+    p_miss = min(1.0, max(0.0, float(p_miss)))
     p_pk = min(1.0, max(0.0, float(p_pick)))
     u_sel = max(0.0, 1.0 - p_pk)
 
@@ -74,23 +74,23 @@ def route_row(
             state="red",
             sub_state="missing_k0",
             audit_axis=None,
-            p_missing=1.0,
+            p_miss=1.0,
             p_pick=0.0,
             u_sel=1.0,
         )
 
-    # 2. Guarded Stage 2 semantic OOV interception
+    # 2. Guarded Stage 2 semantic OOV missing-part detection
     if guarded_action.upper() == "MISSING":
         return RouteDecision(
             state="red",
             sub_state="missing_kge1",
             audit_axis=None,
-            p_missing=p_miss,
+            p_miss=p_miss,
             p_pick=p_pk,
             u_sel=u_sel,
         )
 
-    # 3. Decoupled Dual-Axis Gray-Zone Audit (Yellow)
+    # 3. Decoupled Confidence-Based Audit Gray-Zone Audit (Yellow)
     axis1_hit = p_miss >= config.tau_low
     axis2_hit = pool_size >= 2 and u_sel >= config.tau_pick
     if axis1_hit and axis2_hit:
