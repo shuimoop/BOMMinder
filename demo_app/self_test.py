@@ -329,7 +329,13 @@ def run_server_checks(args, data, db_path: Path) -> int:
         assert abs(float(j10["recorded_latency_sec"]) - 2.31) < 0.05
         assert j10["order"]["summary"]["green_total"] == 13
         assert j10["order"]["summary"]["green_keep"] == 11 and j10["order"]["summary"]["green_replace"] == 2
-        assert j10["order"]["summary"]["yellow_total"] == 2
+        assert j10["order"]["summary"]["yellow_total"] == 3
+        lines = [f"1.{n}" for n in range(1, 19)]
+        assert [r["line_no"] for r in j10["order"]["rows"]] == lines
+        stator = j10["order"]["rows"][10]
+        assert stator["part_name_en"] == "Wound Stator Core" and stator["state"] == "yellow"
+        assert stator["sub_state"] == "sandbox_unscored" and stator["recommended_pick"] is None
+        assert stator["p_miss"] is None and stator["p_pick"] is None
         assert j10["order"]["summary"]["red_total"] == 2
 
         t1 = time.perf_counter()
@@ -338,13 +344,14 @@ def run_server_checks(args, data, db_path: Path) -> int:
         j5 = json.loads(r5)
         assert c == 200 and wall_5 < 1.0
         assert j5["order"]["summary"]["green_total"] == 14
-        assert j5["order"]["summary"]["yellow_total"] == 1
+        assert j5["order"]["summary"]["yellow_total"] == 2
+        assert j5["order"]["rows"][10]["sub_state"] == "sandbox_unscored"
         line_112 = next(r for r in j5["order"]["rows"] if r["line_no"] == "1.12")
         assert line_112["state"] == "green"
         c, r10b, _ = post_json("/api/orders/ORD-2026-0801/run", {"mode": "sandbox", "audit_budget": "10pct"})
-        assert c == 200 and json.loads(r10b)["order"]["summary"]["yellow_total"] == 2
+        assert c == 200 and json.loads(r10b)["order"]["summary"]["yellow_total"] == 3
         print(
-            f"[PASS] Sandbox run instant ({wall_10*1000:.1f}ms / {wall_5*1000:.1f}ms) & real route_row() 10%->5% re-routing verified (Yellow 2->1)"
+            f"[PASS] Sandbox run instant ({wall_10*1000:.1f}ms / {wall_5*1000:.1f}ms) & real route_row() 10%->5% re-routing verified (Yellow 3->2)"
         )
 
         # Verification and material changes are independent.
@@ -362,6 +369,11 @@ def run_server_checks(args, data, db_path: Path) -> int:
         assert "Demo time: 2.31s" in manifest["B4"].value
         assert "Kept=13 | AI Replace=2 | Manual Replace=0" in manifest["B5"].value
         assert [r[6:8] for r in manifest.values if r[0] in ("1.4", "1.12")] == [("Keep", "VERIFIED (accept_pick)")] * 2
+        stator_export = next(r for r in manifest.values if r[0] == "1.11")
+        assert stator_export[1] == stator["part_name_en"] and stator_export[6] == "Pending Audit"
+        assert stator_export[10:12] == (None, None)
+        _, chosen, _ = post_json(f"{case1}/rows/1.11/override", {"action": "override_pick", "pick_idx": 1, "source": "pool"})
+        assert json.loads(chosen)["row"]["final_change"] == "keep"
         assert approved["Override_Log"].max_row == 3 and approved["New_Part_Requests"].max_row == 3
         _, rb, _ = post_json(f"{case1}/rows/1.4/override", {"action": "override_pick", "pick_idx": 5})
         assert json.loads(rb)["summary"]["manual_replaced"] == 0
@@ -381,7 +393,8 @@ def run_server_checks(args, data, db_path: Path) -> int:
         assert "RAL7030" in up1["order"]["order_info"]["highlight_keywords"]
         assert "RoHS" in up1["order"]["order_info"]["highlight_keywords"]
         assert "IE4 / IC411" in up1["order"]["order_info"]["highlight_keywords"]
-        assert len(up1["order"]["rows"]) == 17
+        assert [r["line_no"] for r in up1["order"]["rows"]] == lines
+        assert up1["order"]["rows"][10]["ref_code"] == stator["ref_code"]
         assert all(r["state"] == "yellow" and r["sub_state"] == "sandbox_unscored" for r in up1["order"]["rows"])
         assert up1["order"]["recorded_a6000_latency_sec"] is None
         assert all(r["p_miss"] is None and r["p_pick"] is None for r in up1["order"]["rows"])
@@ -400,11 +413,11 @@ def run_server_checks(args, data, db_path: Path) -> int:
         json_order["rows"][1].update(p_pick=None, p_miss=None)
         c, upjb, _ = upload_multipart("/api/upload_order", "sample_order.json", json.dumps(json_order).encode("utf-8"))
         upj = json.loads(upjb)
-        assert c == 200 and upj["order_id"] == "ORD-JSON-UPL-TEST" and len(upj["order"]["rows"]) == 17
+        assert c == 200 and upj["order_id"] == "ORD-JSON-UPL-TEST" and len(upj["order"]["rows"]) == 18
         k0, unscored, recorded = upj["order"]["rows"][:3]
         assert k0["sub_state"] == "missing_k0" and k0["pool_size"] == 0
         assert unscored["sub_state"] == "sandbox_unscored" and not recorded["is_uploaded_row"]
-        print("[PASS] Real /api/upload_order verified: Order_Specs + Ref_BOM parsed (17 rows), Stage 1 K=0 (Line 1.9), JSON upload (200 OK)")
+        print("[PASS] Real /api/upload_order verified: Order_Specs + Ref_BOM parsed (18 rows), Stage 1 K=0 (Line 1.9), JSON upload (200 OK)")
 
         # 7. Test Page 2 ERP master database search + three-tier manual replacement + undo
         for kw in ["RAL7030", "Endshield", "Fan Cover", "Rotor", "ERP-"]:
@@ -465,7 +478,7 @@ def run_server_checks(args, data, db_path: Path) -> int:
         assert c == 200 and len(xlsx_bytes) > 5000
         wb = load_workbook(io.BytesIO(xlsx_bytes))
         assert wb.sheetnames == ["Final_BOM", "Override_Log", "New_Part_Requests"], wb.sheetnames
-        assert wb["Final_BOM"].max_row == 7 + 1 + 1 + 17, wb["Final_BOM"].max_row
+        assert [r[0] for r in list(wb["Final_BOM"].values)[9:]] == lines
         assert wb["Override_Log"].max_row == 4
         hdr_final = {c.value for c in wb["Final_BOM"][9]}
         hdr_override = {c.value for c in wb["Override_Log"][1]}
@@ -501,7 +514,7 @@ def run_server_checks(args, data, db_path: Path) -> int:
         c, rbu, _ = post_json("/api/orders/ORD-2026-0801/rows/1.3/override", {"action": "reset"})
         assert c == 200 and json.loads(rbu)["row"]["state"] == "green"
         c, rsb, _ = http_req("POST", "/api/orders/ORD-2026-0801/reset")
-        assert c == 200 and json.loads(rsb)["order"]["summary"]["yellow_total"] == 2
+        assert c == 200 and json.loads(rsb)["order"]["summary"]["yellow_total"] == 3
         print("[PASS] Row Undo Override and Order Reset verified (200 OK)")
 
         # 11. Live Mode endpoint validation (missing/invalid URL or model -> HTTP 400)
@@ -540,16 +553,16 @@ def run_server_checks(args, data, db_path: Path) -> int:
             )
             jlive = json.loads(rlive)
             assert c == 200 and jlive["mode"] == "live", jlive
-            assert jlive["rows_llm_called"] == 17, jlive["rows_llm_called"]
+            assert jlive["rows_llm_called"] == 18, jlive["rows_llm_called"]
             assert jlive["rows_k0"] == 0
             assert jlive["elapsed_sec"] > 0
-            assert len(_MockLLMHandler.calls) == 17
+            assert len(_MockLLMHandler.calls) == 18
             assert _MockLLMHandler.calls[0]["path"].endswith("/chat/completions")
             assert _MockLLMHandler.calls[0]["model"] == "mock-qwen-3.5-9b"
             assert jlive["order"]["run_mode"] == "live"
             assert jlive["order"]["recorded_a6000_latency_sec"] is None
             assert jlive["order"]["live_model"] == "mock-qwen-3.5-9b"
-            assert jlive["order"]["summary"]["total_rows"] == 17
+            assert jlive["order"]["summary"]["total_rows"] == 18
             assert all(r["p_pick"] == 0.9802 for r in jlive["order"]["rows"])
             _, replay, _ = post_json(f"{case1}/run", {"mode": "sandbox", "audit_budget": "10pct"})
             restored = json.loads(replay)["order"]
@@ -558,7 +571,7 @@ def run_server_checks(args, data, db_path: Path) -> int:
             assert [r["p_pick"] for r in restored["rows"]] == [r["p_pick"] for r in j10["order"]["rows"]]
             print(
                 f"[PASS] Live Mode real LLM pipeline verified against local mock endpoint: "
-                f"17/17 rows called, measured elapsed={jlive['elapsed_sec']:.3f}s (200 OK)"
+                f"18/18 rows called, measured elapsed={jlive['elapsed_sec']:.3f}s (200 OK)"
             )
         finally:
             mock_srv.shutdown()

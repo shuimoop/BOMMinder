@@ -43,12 +43,12 @@
         ]
       },
       "summary": {
-        "total_rows": 17,
+        "total_rows": 18,
         "green_total": 13,
         "green_keep": 11,
         "green_replace": 2,
-        "yellow_total": 2,
-        "yellow_pct": 11.8,
+        "yellow_total": 3,
+        "yellow_pct": 16.7,
         "red_total": 2,
         "red_k0": 0,
         "red_kge1": 2
@@ -744,6 +744,61 @@
             {
               "idx": 1,
               "code": "ERP-112-CL-01",
+              "is_ref": true,
+              "note_en": "(Standard / No Special Description)",
+              "note_zh": "（无）",
+              "diff_tags": []
+            }
+          ],
+          "human_verified": false,
+          "human_action": null,
+          "human_note": ""
+        },
+        {
+          "row_uid": "ORD-2026-0801#1.11",
+          "line_no": "1.11",
+          "part_name_en": "Wound Stator Core",
+          "part_name_zh": "有绕组定子铁心",
+          "spec": "112M-4P",
+          "material_en": "470/Class-F Magnet Wire/Class-F Insulation",
+          "material_zh": "470/F级漆包线/F级绝缘纸",
+          "style_en": "-",
+          "style_zh": "-",
+          "hard_changed": false,
+          "hard_status_en": "Reference only",
+          "hard_status_zh": "仅供参考",
+          "pool_size": 1,
+          "ref_code": "ERP-112-WSC-01",
+          "ref_note_en": "(Standard / No Special Description)",
+          "ref_note_zh": "（无）",
+          "state": "yellow",
+          "sub_state": "sandbox_unscored",
+          "badge_en": "Yellow · Unscored",
+          "badge_zh": "黄灯·未评分",
+          "audit_axis": null,
+          "recommended_pick": null,
+          "recommended_code": null,
+          "recommended_note_en": "",
+          "suggest_pick": null,
+          "suggest_code": null,
+          "p_miss": null,
+          "p_pick": null,
+          "sel_uncertainty": null,
+          "guard_badges": [
+            {
+              "code": "UNSCORED",
+              "label": "Reference only · Manual review",
+              "desc": "Check the winding and thermal protection before selecting a part.",
+              "kind": "shield"
+            }
+          ],
+          "model_reason_en": "No recorded prediction. The target part was outside the evaluation catalog.",
+          "model_reason_zh": "目标物料未收录在评测库中，无预录预测，请人工复核。",
+          "source_tag": "Reference BOM",
+          "candidates": [
+            {
+              "idx": 1,
+              "code": "ERP-112-WSC-01",
               "is_ref": true,
               "note_en": "(Standard / No Special Description)",
               "note_zh": "（无）",

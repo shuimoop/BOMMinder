@@ -2029,21 +2029,21 @@
           order_id: "ORD-2026-0801",
           tag: "Case 1",
           title: "Case 1 · YE4-112M-4-4",
-          subtitle: "17 rows · Free-Text Coating & Sensor Adaptation",
+          subtitle: "Free-Text Coating & Sensor Adaptation",
           badge_cls: "",
         },
         {
           order_id: "ORD-2026-0802",
           tag: "Case 2",
           title: "Case 2 · 132S-4P",
-          subtitle: "20 rows · Jul-31 ERP Snapshot",
+          subtitle: "Jul-31 ERP Snapshot",
           badge_cls: "manual",
         },
         {
           order_id: "ORD-2026-0803",
           tag: "Case 3",
           title: "Case 3 · YE3-355L-8-185",
-          subtitle: "35 rows · High-Protection & RTD Sensors",
+          subtitle: "High-Protection & RTD Sensors",
           badge_cls: "",
         },
       ],
@@ -2260,13 +2260,14 @@
             order_id: o.order_id,
             tag: "Uploaded",
             title: o.title_en || o.order_id,
-            subtitle: `${o.summary.total_rows} rows · Custom Uploaded BOM`,
+            subtitle: "Custom Uploaded BOM",
             badge_cls: "manual",
           });
         }
       }
       list.innerHTML = cards
         .map((c) => {
+          const count = state.ordersList.find((o) => o.order_id === c.order_id)?.summary.total_rows;
           const selected = ord && ord.order_id === c.order_id ? "selected" : "";
           return `
             <div class="order-card ${selected}" data-oid="${escapeHtml(c.order_id)}">
@@ -2276,7 +2277,7 @@
                   <span class="order-card-title">${escapeHtml(c.title)}</span>
                   <span class="src-tag ${c.badge_cls}">${escapeHtml(c.tag)}</span>
                 </div>
-                <div class="order-card-sub">${escapeHtml(c.subtitle)}</div>
+                <div class="order-card-sub">${count == null ? "" : `${escapeHtml(String(count))} rows · `}${escapeHtml(c.subtitle)}</div>
               </div>
             </div>
           `;
@@ -2320,7 +2321,7 @@
           (r) => `
           <tr>
             <td style="font-family:var(--font-mono); font-weight:700;">${escapeHtml(r.line_no)}</td>
-            <td style="font-weight:600;">${escapeHtml(r.part_name_en)}</td>
+            <td style="font-weight:600;">${escapeHtml(r.part_name_en)}${state.bilingual && r.part_name_zh ? `<span class="part-zh">${escapeHtml(r.part_name_zh)}</span>` : ""}</td>
             <td style="font-family:var(--font-mono); color:var(--text-secondary);">${escapeHtml(r.spec)}</td>
             <td style="font-family:var(--font-mono);">${escapeHtml(r.ref_code)}</td>
             <td style="color:var(--text-secondary);">${escapeHtml(r.ref_note_en)}</td>
@@ -2492,7 +2493,8 @@
 
       $("valYellow").textContent = s.yellow_total;
       $("kpiYellowPct").textContent = `${s.yellow_pct}% audit`;
-      $("subAuditNote").textContent = s.yellow_total === 0 ? "All Audited ✓" : "Confidence-Based Audit";
+      const unscored = o.rows.filter((r) => r.state === "yellow" && r.p_miss == null).length;
+      $("subAuditNote").textContent = unscored ? `${s.yellow_total - unscored} by confidence · ${unscored} unscored` : s.yellow_total === 0 ? "All Audited ✓" : "Confidence-Based Audit";
 
       $("valRed").textContent = s.red_total;
       $("kpiRedHint").textContent = s.confirmed_new_parts > 0 ? `${s.confirmed_new_parts}/${s.red_total} confirmed` : "Zero-Leak Gate";
@@ -2564,8 +2566,11 @@
           const stateCls = r.state === "red" ? "row-red" : r.state === "yellow" ? "row-yellow" : "";
 
           let recCell = "";
-          let recTitle = r.recommended_code || r.suggest_code || "NEW PART";
-          if (r.state === "red") {
+          let recTitle = r.recommended_code || r.suggest_code || (r.state === "red" ? "NEW PART" : r.ref_code);
+          if (r.state === "yellow" && !r.recommended_code) {
+            recTitle = state.bilingual ? "No recommendation · 暂无推荐，待人工复核" : "No recommendation · Pending review";
+            recCell = '<span style="color:var(--yellow-dark);white-space:normal;">Pending review</span>';
+          } else if (r.state === "red") {
             const sub = r.suggest_code
               ? ` <span style="color:var(--text-muted); font-weight:500;">${r.suggest_pick ? `(Ref #${r.suggest_pick})` : `(${escapeHtml(r.suggest_code)})`}</span>`
               : "";
@@ -2673,10 +2678,10 @@
         )
         .join("");
 
-      $("model_reasonEn").innerHTML = `<strong>Model Reason:</strong> ${escapeHtml(r.model_reason_en || "-")}`;
+      $("model_reasonEn").innerHTML = `<strong>${r.p_miss == null ? "Review note" : "Model Reason"}:</strong> ${escapeHtml(r.model_reason_en || "-")}`;
       if (state.bilingual && r.model_reason_zh) {
         $("model_reasonZh").style.display = "block";
-        $("model_reasonZh").textContent = `模型理由：${r.model_reason_zh}`;
+        $("model_reasonZh").textContent = `${r.p_miss == null ? "复核说明" : "模型理由"}：${r.model_reason_zh}`;
       } else {
         $("model_reasonZh").style.display = "none";
       }
