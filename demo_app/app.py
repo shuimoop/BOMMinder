@@ -112,29 +112,6 @@ def _load_commits_from_db(limit: int = 20) -> list[dict[str, Any]]:
     return out
 
 
-def _latest_commit_for_order(order_id: str) -> dict[str, Any] | None:
-    _init_db()
-    with _db_conn() as conn:
-        row = conn.execute(
-            "SELECT payload_json FROM commits WHERE order_id = ? ORDER BY id DESC LIMIT 1", (order_id,)
-        ).fetchone()
-    if not row:
-        return None
-    try:
-        return json.loads(row["payload_json"])
-    except Exception:
-        return None
-
-
-def _attach_latest_commit_if_any(order: dict[str, Any]) -> None:
-    if order.get("_edited_after_commit"):
-        return
-    if order.get("commit_receipt"):
-        return
-    latest = _latest_commit_for_order(order["order_id"])
-    if latest:
-        order["commit_receipt"] = latest
-
 # Resolve the bundled bomminder core library from the current workspace
 for _cand in (APP_DIR.parent, APP_DIR.parent / "release_bomguard_github"):
     if (_cand / "bomminder").is_dir() and str(_cand) not in sys.path:
@@ -383,6 +360,8 @@ def _load_initial_orders() -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
 
 SYSTEM_META, BASE_ORDERS = _load_initial_orders()
 STATE_ORDERS: dict[str, dict[str, Any]] = copy.deepcopy(BASE_ORDERS)
+# Preserve both the replay baseline and the user's sandbox edits across live runs.
+SANDBOX_ORDERS = {}
 
 
 def _build_erp_catalog() -> list[dict[str, str]]:
@@ -509,6 +488,8 @@ def _reroute_order_with_router(order: dict[str, Any], budget_key: str) -> None:
     Zero simulated latency: this function is pure deterministic logic and returns in milliseconds.
     """
     rcfg = _router_preset(budget_key)
+    if order.get("audit_budget") != budget_key:
+        order["commit_receipt"] = None
     order["audit_budget"] = budget_key
     base_order = BASE_ORDERS.get(order["order_id"])
     for idx, r in enumerate(order["rows"]):
@@ -875,6 +856,7 @@ def _collect_override_records(order: dict[str, Any]) -> list[dict[str, Any]]:
                 "final_code": final_code,
                 "action": act,
                 "source": r.get("override_source") or "pool",
+                "model_reason": r.get("model_reason_en") or "",
                 "reason": r.get("override_reason") or r.get("human_note") or "",
                 "timestamp": r.get("override_timestamp") or "",
             }
@@ -909,7 +891,7 @@ def _collect_new_part_requests(order: dict[str, Any]) -> list[dict[str, Any]]:
                 "suggest_code": r.get("suggest_code") or "(None — Create from Scratch)",
                 "suggest_note_en": sug_note or "-",
                 "confirmed": bool(r.get("human_action") in ("confirm_missing", "flag_missing")),
-                "model_reason": r.get("override_reason") if r["sub_state"] == "missing_manual" else r.get("model_reason_en", ""),
+                "model_reason": r.get("model_reason_en", ""),
             }
         )
     return reqs
@@ -931,6 +913,10 @@ def _perform_override(order_id: str, line_no: str, req: OverrideRequest) -> dict
         row["orig_recommended_code"] = row.get("recommended_code")
 
     action = req.action.strip().lower()
+    if action == "confirm_missing" and row["state"] != "red":
+        action = "flag_missing"
+    if action == "confirm_missing" and row.get("human_action") == "flag_missing":
+        return {"status": "ok", "row": row, "summary": order["summary"]}
     source = (req.source or "pool").strip().lower()
     reason = (req.reason or req.note or "").strip()
     now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
@@ -1039,7 +1025,6 @@ def _perform_override(order_id: str, line_no: str, req: OverrideRequest) -> dict
         raise HTTPException(status_code=400, detail=f"Unsupported action: {req.action}")
 
     order["commit_receipt"] = None
-    order["_edited_after_commit"] = True
     summary = recompute_summary(order)
     return {"status": "ok", "row": row, "summary": summary}
 
@@ -1151,7 +1136,6 @@ def get_order(order_id: str):
         raise HTTPException(status_code=404, detail=f"Order '{order_id}' not found")
     order = STATE_ORDERS[order_id]
     recompute_summary(order)
-    _attach_latest_commit_if_any(order)
     return order
 
 
@@ -1181,7 +1165,6 @@ def configure_order(order_id: str, req: ConfigureOrderRequest):
     budget_key = req.audit_budget if req.audit_budget in BUDGET_THRESHOLDS else "10pct"
     engine_mode = req.engine_mode if req.engine_mode in ("local_9b", "openai_api") else "local_9b"
     order["engine_mode"] = engine_mode
-    order["audit_budget"] = budget_key
     _reroute_order_with_router(order, budget_key)
     recompute_summary(order)
     return {"status": "ok", "order": order}
@@ -1200,6 +1183,9 @@ def run_order(order_id: str, req: RunRequest):
     budget_key = req.audit_budget if req.audit_budget in BUDGET_THRESHOLDS else "10pct"
 
     if mode == "sandbox":
+        if order_id in SANDBOX_ORDERS:
+            BASE_ORDERS[order_id], order = SANDBOX_ORDERS.pop(order_id)
+            STATE_ORDERS[order_id] = order
         _reroute_order_with_router(order, budget_key)
         order["run_mode"] = "sandbox"
         order["live_elapsed_sec"] = None
@@ -1229,11 +1215,13 @@ def run_order(order_id: str, req: RunRequest):
         if not model:
             raise HTTPException(status_code=400, detail="Live mode requires a Model Name.")
         # A malformed response on any line must leave the entire previous order intact.
-        order = copy.deepcopy(order)
+        order = copy.deepcopy(BASE_ORDERS[order_id])
+        order["commit_receipt"] = None
         try:
             run_info = _run_live_inference(order, budget_key, base_url, model, api_key)
         except Exception as exc:
             raise HTTPException(status_code=502, detail=f"Live LLM inference failed: {exc}") from exc
+        SANDBOX_ORDERS.setdefault(order_id, (BASE_ORDERS[order_id], STATE_ORDERS[order_id]))
         STATE_ORDERS[order_id] = order
         BASE_ORDERS[order_id] = copy.deepcopy(order)
         return {"status": "ok", "mode": "live", **run_info, "order": order}
@@ -1255,11 +1243,10 @@ def override_row_direct(req: DirectOverrideRequest):
 def reset_order(order_id: str):
     if order_id not in STATE_ORDERS:
         raise HTTPException(status_code=404, detail=f"Order '{order_id}' not found")
+    # Past receipts stay in history, not on a reset manifest.
     if order_id in BASE_ORDERS:
         STATE_ORDERS[order_id] = copy.deepcopy(BASE_ORDERS[order_id])
-        STATE_ORDERS[order_id].pop("_edited_after_commit", None)
         recompute_summary(STATE_ORDERS[order_id])
-        _attach_latest_commit_if_any(STATE_ORDERS[order_id])
     return {"status": "ok", "order": STATE_ORDERS[order_id]}
 
 
@@ -1302,7 +1289,6 @@ def commit_order_to_erp(order_id: str, req: CommitRequest | None = None):
     }
     _save_commit_to_db(receipt)
     order["commit_receipt"] = receipt
-    order["_edited_after_commit"] = False
     return receipt
 
 
@@ -1658,10 +1644,14 @@ async def upload_order(file: UploadFile = File(...)):
             obj = json.loads(raw.decode("utf-8"))
         except Exception as exc:
             raise HTTPException(status_code=400, detail=f"Invalid JSON: {exc}") from exc
-        if "orders" in obj and isinstance(obj["orders"], list) and obj["orders"]:
+        if isinstance(obj, dict) and isinstance(obj.get("orders"), list) and obj["orders"]:
             obj = obj["orders"][0]
-        if "rows" not in obj or not isinstance(obj["rows"], list):
-            raise HTTPException(status_code=400, detail="Uploaded JSON must contain a 'rows' array")
+        if not isinstance(obj, dict) or not isinstance(obj.get("rows"), list) or not obj["rows"]:
+            raise HTTPException(status_code=400, detail="Uploaded JSON must contain a non-empty 'rows' array")
+        if not isinstance(obj.get("order_info"), dict) or not obj["order_info"].get("motor_model"):
+            raise HTTPException(status_code=400, detail="Uploaded JSON requires order_info.motor_model")
+        if any(not isinstance(r, dict) or not r.get("line_no") or not isinstance(r.get("candidates"), list) for r in obj["rows"]):
+            raise HTTPException(status_code=400, detail="Each row requires line_no and candidates")
         oid = str(obj.get("order_id") or f"ORD-UPL-{len(STATE_ORDERS) + 1:02d}")
         if oid in STATE_ORDERS:
             oid = f"{oid}-U{len(STATE_ORDERS) + 1}"
@@ -1677,16 +1667,25 @@ async def upload_order(file: UploadFile = File(...)):
         obj["recorded_a6000_latency_sec"] = raw_rec_lat if raw_rec_lat > 0 else None
         obj.setdefault("engine_mode", "local_9b")
         obj.setdefault("audit_budget", "10pct")
-        obj.setdefault("run_mode", "sandbox")
+        obj["run_mode"] = "sandbox"
         obj["is_uploaded"] = True
         obj.setdefault("live_elapsed_sec", None)
         obj.setdefault("live_model", None)
         obj.setdefault("live_base_url", None)
-        obj.setdefault("commit_receipt", None)
+        obj["commit_receipt"] = None
         obj.setdefault("default_selected_line", obj["rows"][0]["line_no"] if obj["rows"] else "1.1")
         had_unscored = False
         for r in obj["rows"]:
-            if r.get("p_miss") is None or r.get("p_pick") is None:
+            r["pool_size"] = len(r["candidates"])
+            if not r["pool_size"]:
+                r.update(_make_unscored_row(
+                    line_no=r["line_no"], part=r.get("part_name_en", ""), spec=r.get("spec", ""),
+                    material=r.get("material_en", ""), style=r.get("style_en", ""), ref_code=r.get("ref_code", ""),
+                    note=r.get("ref_note_en", ""), hard_changed=r.get("hard_changed", False), candidates=[],
+                ))
+                continue
+            unscored = r.get("p_miss") is None or (r.get("state") != "red" and r.get("p_pick") is None)
+            if unscored:
                 had_unscored = True
                 r["p_miss"] = r["p_pick"] = r["sel_uncertainty"] = None
                 r["audit_axis"] = None
@@ -1707,7 +1706,7 @@ async def upload_order(file: UploadFile = File(...)):
                         }
                     ],
                 )
-            r.setdefault("is_uploaded_row", had_unscored)
+            r["is_uploaded_row"] = unscored
             r.setdefault("orig_state", r["state"])
             r.setdefault("orig_sub_state", r["sub_state"])
             r.setdefault("orig_badge_en", r["badge_en"])
@@ -1888,6 +1887,7 @@ def export_order_xlsx(order_id: str):
         "Model Reason",
         "Original ERP Code",
         "Timestamp (UTC)",
+        "Engineer Reason",
     ]
     ws2.append(cols2)
     blue_hdr = PatternFill("solid", fgColor="1E40AF")
@@ -1910,16 +1910,17 @@ def export_order_xlsx(order_id: str):
                 rec["source"],
                 rec["p_miss"],
                 rec["p_pick"],
-                rec["reason"],
+                rec["model_reason"],
                 rec["orig_code"],
                 rec["timestamp"],
+                rec["reason"],
             ]
         )
         for col_idx in range(1, len(cols2) + 1):
             c = ws2.cell(row=ws2.max_row, column=col_idx)
             c.border = border
             c.alignment = Alignment(vertical="center", wrap_text=True)
-    for i, w in enumerate([16, 9, 24, 16, 24, 34, 18, 16, 11, 11, 46, 24, 22], start=1):
+    for i, w in enumerate([16, 9, 24, 16, 24, 34, 18, 16, 11, 11, 46, 24, 22, 46], start=1):
         ws2.column_dimensions[ws2.cell(row=1, column=i).column_letter].width = w
 
     # Sheet 3: New_Part_Requests

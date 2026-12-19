@@ -103,8 +103,8 @@ def start_server(db_path: Path):
         [sys.executable, "-m", "uvicorn", "demo_app.app:app", "--host", "127.0.0.1", "--port", str(port)],
         env=env,
         cwd=str(ROOT),
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        # Inherit stderr for diagnostics; do not block the server on unread log pipes.
+        stdout=subprocess.DEVNULL,
     )
     wait_server()
     return proc
@@ -216,7 +216,7 @@ def run_sensitive_sleep_scan() -> tuple[int, int]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="BOMMinder honest dual-mode self-test")
-    parser.add_argument("--shot-dir", type=str, default="", help="Optional directory to save 2880x1920 preview PNGs")
+    parser.add_argument("--shot-dir", type=str, default="", help="Optional directory to save 2880-pixel-wide preview PNGs")
     args = parser.parse_args()
 
     # 1. Static honesty + sensitive scan
@@ -287,7 +287,7 @@ def run_server_checks(args, data, db_path: Path) -> int:
             assert c == 200 and len(fbytes) > 3000, fname
         print("[PASS] 3-step Dual-Mode HTML, /api/config, 3 preset orders, and sample .xlsx downloads verified (200 OK)")
 
-        # 4. Headless Chrome 3-page render verification at 2880x1920
+        # 4. Headless Chrome 3-page render verification
         browser = next((p for p in CHROME_PATHS if os.path.exists(p)), None)
         if browser:
             shot_dir = Path(args.shot_dir) if args.shot_dir else Path(tempfile.gettempdir()) / "bomminder_selftest"
@@ -304,8 +304,8 @@ def run_server_checks(args, data, db_path: Path) -> int:
                     "--headless=new",
                     "--disable-gpu",
                     "--hide-scrollbars",
-                    # Keep a 2880 x 1920 capture while fitting all 20 rows of Case 2.
-                    "--window-size=1536,1024" if fname == "ui_step2_review_case2.png" else "--window-size=1440,960",
+                    # Case 2 also needs room for the new-part confirmation button.
+                    "--window-size=1536,1088" if fname == "ui_step2_review_case2.png" else "--window-size=1440,960",
                     "--force-device-scale-factor=1.875" if fname == "ui_step2_review_case2.png" else "--force-device-scale-factor=2",
                     "--virtual-time-budget=4000",
                     f"--screenshot={out_png}",
@@ -367,6 +367,11 @@ def run_server_checks(args, data, db_path: Path) -> int:
         assert json.loads(rb)["summary"]["manual_replaced"] == 0
         http_req("POST", f"{case1}/reset")
 
+        _, manual, _ = post_json(f"{case1}/rows/1.4/override", {"action": "confirm_missing"})
+        row = json.loads(manual)["row"]
+        assert (row["sub_state"], row["human_action"], row["suggest_pick"]) == ("missing_manual", "flag_missing", 5)
+        http_req("POST", f"{case1}/reset")
+
         # 6. Real .xlsx upload via /api/upload_order: Order_Specs + Ref_BOM parsing (Case 1 & Case 2 K=0)
         sample1 = (ROOT / "demo_app/sample_uploads/sample_case1_YE4_112M_4_4.xlsx").read_bytes()
         c, up1b, _ = upload_multipart("/api/upload_order", "sample_case1_YE4_112M_4_4.xlsx", sample1)
@@ -391,9 +396,14 @@ def run_server_checks(args, data, db_path: Path) -> int:
         # Also test .json upload via /api/upload_order
         json_order = json.loads(json.dumps(data["orders"][0]))
         json_order["order_id"] = "ORD-JSON-UPL-TEST"
+        json_order["rows"][0].update(candidates=[], p_pick=None, p_miss=None)
+        json_order["rows"][1].update(p_pick=None, p_miss=None)
         c, upjb, _ = upload_multipart("/api/upload_order", "sample_order.json", json.dumps(json_order).encode("utf-8"))
         upj = json.loads(upjb)
         assert c == 200 and upj["order_id"] == "ORD-JSON-UPL-TEST" and len(upj["order"]["rows"]) == 17
+        k0, unscored, recorded = upj["order"]["rows"][:3]
+        assert k0["sub_state"] == "missing_k0" and k0["pool_size"] == 0
+        assert unscored["sub_state"] == "sandbox_unscored" and not recorded["is_uploaded_row"]
         print("[PASS] Real /api/upload_order verified: Order_Specs + Ref_BOM parsed (17 rows), Stage 1 K=0 (Line 1.9), JSON upload (200 OK)")
 
         # 7. Test Page 2 ERP master database search + three-tier manual replacement + undo
@@ -462,21 +472,29 @@ def run_server_checks(args, data, db_path: Path) -> int:
         hdr_newpart = {c.value for c in wb["New_Part_Requests"][1]}
         required_headers = {"ERP Code", "Description", "Decision", "p_miss", "p_pick", "Model Reason"}
         assert required_headers <= hdr_final, hdr_final
-        assert required_headers <= hdr_override, hdr_override
+        assert required_headers | {"Engineer Reason"} <= hdr_override, hdr_override
+        log = list(wb["Override_Log"].values)
+        flagged = next(dict(zip(log[0], row)) for row in log[1:] if row[1] == "1.3")
+        assert flagged["Engineer Reason"] == "Requires VFD-compatible fan"
+        assert flagged["Model Reason"] == rjf["row"]["model_reason_en"]
         assert required_headers <= hdr_newpart, hdr_newpart
         log_sources = {wb["Override_Log"].cell(row=r, column=8).value for r in range(2, 5)}
         assert {"pool", "erp_search", "flag_missing"} == log_sources, log_sources
         assert wb["New_Part_Requests"].max_row == 3
         print(f"[PASS] Commit to ERP ({cm['receipt_id']}) persisted to SQLite ({db_path.stat().st_size} bytes) & 3-sheet Excel export verified")
 
-        # 9. Restart server to verify SQLite persistence survives restart/refresh
+        _, reset, _ = http_req("POST", f"{case1}/reset")
+        assert not json.loads(reset)["order"].get("commit_receipt")
+        _, reset_export, _ = http_req("GET", f"{case1}/export")
+        assert "Not Yet Committed" in load_workbook(io.BytesIO(reset_export))["Final_BOM"]["B6"].value
+        # 9. History survives restart, but a fresh order must not inherit the receipt.
         stop_server(proc)
         proc = start_server(db_path)
         c, hist_b2, _ = http_req("GET", "/api/commits")
         hist2 = json.loads(hist_b2)
         assert c == 200 and any(h["receipt_id"] == cm["receipt_id"] for h in hist2["commits"])
         c, ord_after, _ = http_req("GET", "/api/orders/ORD-2026-0801")
-        assert c == 200 and json.loads(ord_after).get("commit_receipt", {}).get("receipt_id") == cm["receipt_id"]
+        assert c == 200 and not json.loads(ord_after).get("commit_receipt")
         print("[PASS] SQLite commit receipt & history survived server restart (persistent across refresh, 200 OK)")
 
         # 10. Test Row Undo Override & full reset
@@ -533,6 +551,11 @@ def run_server_checks(args, data, db_path: Path) -> int:
             assert jlive["order"]["live_model"] == "mock-qwen-3.5-9b"
             assert jlive["order"]["summary"]["total_rows"] == 17
             assert all(r["p_pick"] == 0.9802 for r in jlive["order"]["rows"])
+            _, replay, _ = post_json(f"{case1}/run", {"mode": "sandbox", "audit_budget": "10pct"})
+            restored = json.loads(replay)["order"]
+            assert restored["recorded_a6000_latency_sec"] == 2.31
+            assert restored["summary"] == j10["order"]["summary"]
+            assert [r["p_pick"] for r in restored["rows"]] == [r["p_pick"] for r in j10["order"]["rows"]]
             print(
                 f"[PASS] Live Mode real LLM pipeline verified against local mock endpoint: "
                 f"17/17 rows called, measured elapsed={jlive['elapsed_sec']:.3f}s (200 OK)"

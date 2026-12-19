@@ -1771,7 +1771,6 @@
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <span class="receipt-pill" id="p3ReceiptId">ERP-COMMIT-</span>
-          <button class="btn btn-sm" id="p3HistoryBtn" style="background:#fff; color:#065f46; border-color:#34d399;">View Commit History</button>
         </div>
       </div>
 
@@ -1858,7 +1857,7 @@
                   <th style="width:13%;">Decision</th>
                   <th style="width:7%;">p_miss</th>
                   <th style="width:7%;">p_pick</th>
-                  <th>Model Reason</th>
+                  <th>Engineer Reason</th>
                 </tr>
               </thead>
               <tbody id="p3OverrideTbody"></tbody>
@@ -1898,6 +1897,7 @@
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <button class="btn" id="p3BackBtn">← Back to Review &amp; Edit</button>
           <button class="btn" id="p3NewOrderBtn">Process Another Order</button>
+          <button class="btn" id="p3HistoryBtn">View Commit History</button>
         </div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-primary btn-lg" id="p3ExportBtn">
@@ -2807,7 +2807,7 @@
         </div>
       `;
       if (canConfirmMissing) {
-        $("confirmMissBtn").addEventListener("click", () => submitOverride(r.line_no, { action: "confirm_missing" }));
+        $("confirmMissBtn").addEventListener("click", () => submitOverride(r.line_no, { action: r.state === "yellow" ? "flag_missing" : "confirm_missing" }));
       }
     }
 
@@ -3074,7 +3074,7 @@
         ? redRows
             .map((r) => {
               const typ = r.sub_state === "missing_k0" ? "K=0 Hard Stop" : r.sub_state === "missing_manual" ? "Manual Flag" : "K≥1 Semantic";
-              const sug = r.suggest_code ? `${r.suggest_code}${r.suggest_pick ? ` (#${r.suggest_pick})` : ""}` : "Create from scratch (K=0)";
+              const sug = r.suggest_code ? `${r.suggest_code}${r.suggest_pick ? ` (#${r.suggest_pick})` : ""}` : r.pool_size === 0 ? "Create from scratch (K=0)" : "No reference suggested";
               const confirmed = r.human_action === "confirm_missing" || r.human_action === "flag_missing";
               const sugCand = (r.candidates || []).find((c) => c.code && c.code === r.suggest_code);
               const desc = (sugCand && sugCand.note_en) || r.suggest_note_en || "-";
